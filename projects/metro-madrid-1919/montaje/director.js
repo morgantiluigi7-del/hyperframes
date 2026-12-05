@@ -67,7 +67,10 @@ const SHOT={
 };
 const MAPSHOTS={'3':1,'8b':1,'10':1};
 let lastT=0,wallT=0;
-window.renderAt=function(t){const dt=clamp(t-lastT,0,.1);lastT=t;
+// Un paso de la simulación en el instante t. Con draw=false solo avanza la lógica
+// (cámara, visibilidad, gente, parpadeos) sin dibujar: así renderAt(t) puede
+// reproducir exactamente el estado de un render seguido desde 0.
+function frameAt(t,draw){const dt=clamp(t-lastT,0,.1);lastT=t;
  let bi=BEATS.findIndex(b=>t<b.t1+.45);if(bi<0)bi=BEATS.length-1;const b=BEATS[bi];
  const u=clamp((t-b.t0)/(b.t1+.45-b.t0),0,1);
  // world animation
@@ -92,9 +95,18 @@ window.renderAt=function(t){const dt=clamp(t-lastT,0,.1);lastT=t;
   if(st.view)view=st.view;else if(dir){dir.setY(0).normalize();const c=cam.position.clone().sub(wp).setY(0).normalize(),fd=dir.dot(c);if(fd>.6)view='front';else if(fd<-.6)view='back';else{view='side';flip=dir.dot(camR)<0}}
   if(st.walk){walk=1;P.ph+=dt*9}
   const workArm=P.work?{wave:Math.sin(t*3+P.ph)>.3}:{};
-  person(P.x,{walk,ph:P.ph,t,blink:blink||st.closed,view,flip,mouth:st.mouth||0,brow:st.brow||0,wave:st.wave||workArm.wave,look:0},P.o);P.t.needsUpdate=true}
+  if(draw){person(P.x,{walk,ph:P.ph,t,blink:blink||st.closed,view,flip,mouth:st.mouth||0,brow:st.brow||0,wave:st.wave||workArm.wave,look:0},P.o);P.t.needsUpdate=true}}
  if(isMap){const k=clamp(u*1.4,0,1);tube.geometry.setDrawRange(0,Math.floor(tubeN*k));stMarks.forEach((g,j)=>{const v=ease((k-j/7*.9)*6);let s=.001+v;if(j===4&&u>.7)s*=1+.35*Math.abs(Math.sin(t*8));g.scale.setScalar(s)})}
  else{const c=(window.__setOf?window.__setOf(b):SOL).position;sun.position.set(c.x-40,70,c.z+30);sun.target.position.set(c.x,0,c.z-20)}
+ if(!draw)return bi;
  R.render(isMap?mapS:scene,cam);
- subtitles(t,b);card(t,b);return bi};
+ subtitles(t,b);card(t,b);return bi}
+// renderAt(t) es determinista: avanza la lógica fotograma a fotograma (1/FPS) desde 0
+// hasta t y solo entonces dibuja. El resultado no depende de dónde empiece el proceso.
+// Solo admite tiempos crecientes; para volver atrás hay que recargar la página.
+const FPS=30;let simF=-1;
+window.renderAt=function(t){t=Math.max(0,t);const f=Math.floor(t*FPS+1e-6),exact=Math.abs(t*FPS-Math.round(t*FPS))<1e-6;
+ if(t<lastT-1e-9)throw new Error('renderAt: no se puede retroceder de '+lastT+' a '+t+'; recarga la página');
+ const upto=exact?f-1:f;for(let k=simF+1;k<=upto;k++)frameAt(k/FPS,false);if(upto>simF)simF=upto;
+ const bi=frameAt(t,true);if(exact)simF=Math.max(simF,f);return bi};
 const skyTex=scene.background;

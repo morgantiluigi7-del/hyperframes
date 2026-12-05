@@ -1,4 +1,6 @@
-import json,subprocess
+import json,os,subprocess
+# Rutas relativas al propio script: se puede ejecutar desde cualquier carpeta.
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 V='../voces/';M='../musica/'
 t=json.load(open('timeline.json'));END=478.0
 bs=t['beats'];ins=[];fl=[]
