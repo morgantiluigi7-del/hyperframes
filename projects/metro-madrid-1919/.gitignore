@@ -1,0 +1,5 @@
+# Salidas de render: no se versionan (demasiado grandes)
+montaje/frames/
+montaje/st_*.jpg
+salida/*
+!salida/.gitkeep

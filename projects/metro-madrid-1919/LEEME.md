@@ -1,0 +1,35 @@
+# Testigo del Pasado · Madrid 1919, el primer metro (v1)
+
+Proyecto completo del vídeo (7:58, 1920x1080, 30 fps). Todo está hecho con código: no hace falta ningún programa de pago.
+
+## Qué hay dentro
+- `montaje/world.js`: el mundo 3D (Sol, Gran Vía, Cibeles, mapa de la línea 1) y el dibujo de los personajes.
+- `montaje/director.js`: subtítulos karaoke, rótulos, cámaras del primer minuto (planos 1-8) y `renderAt(t)`.
+- `montaje/scenes.js`: escenarios y cámaras de los planos 8a-42 (ministerio, banco, túnel, andén, vestíbulo, vagón, cabina, Chamberí).
+- `montaje/timeline.json`: cada plano con su voz, tiempos y palabras (de ElevenLabs). Lo genera `timeline.py`.
+- `montaje/montaje.html`: la página que se dibuja. Se reconstruye con `bash build.sh` (une world + director + scenes + timeline).
+- `montaje/three.min.js`: Three.js r128 local.
+- `voces/`: narración de Enzo (n01-n14) y personajes (p01-p11), más los tiempos palabra a palabra.
+- `musica/`: las 8 pistas de Gemini, una por capítulo.
+
+## Cómo sacar el vídeo
+Necesita Node con Playwright (Chromium), Python 3 y ffmpeg.
+1. `cd montaje && bash build.sh`
+2. Probar fotogramas sueltos: `node still.js 2 40 120` (crea st_2.jpg, etc.).
+3. Fotogramas del vídeo (se puede repartir en varios procesos):
+   `node render.js 0 120 frames & node render.js 120 240 frames & node render.js 240 360 frames & node render.js 360 478 frames & wait`
+4. Audio: `python3 mixall.py` (voz + música con la música bajando cuando se habla).
+5. Unir: `ffmpeg -framerate 30 -i frames/f%05d.jpg -i ../salida/audio.wav -c:v libx264 -crf 20 -pix_fmt yuv420p -af loudnorm=I=-14:TP=-1.5 -c:a aac -b:a 192k -shortest ../salida/metro-madrid-1919.mp4`
+
+## Reglas del canal que hay que respetar al pulirlo
+- Arquitectura y objetos de 1919 o antes; datos verificados.
+- La gente no atraviesa edificios ni fuentes; personajes de perfil al cruzar, de frente o de espaldas, nunca deslizándose.
+- Personajes siempre con animación fluida.
+- El reloj de arena aparece exactamente 6 veces (cartel de Sol, estantería del ministerio, caja del túnel, banco del andén, portaequipajes del vagón y cuadro de Chamberí).
+- El hombre del sombrero gris sale en cada capítulo.
+- Planos prohibidos: contrapicado heroico, plano holandés, travelling lateral.
+
+## Pendiente conocido
+- En el mapa, el título "LÍNEA 1 · 1919" se cruza un momento con los subtítulos.
+- En el banco, el rótulo "19 enero 1917" queda encima del cartel del banco.
+- La boca de metro de Sol es aproximada (faltan fotos de época).
