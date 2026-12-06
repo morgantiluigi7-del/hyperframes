@@ -19,7 +19,19 @@ Prompt base usado (se cambia solo el escenario):
 Photorealistic cinematic matte painting, rich detail, eye-level camera, open ground in the
 centre foreground."
 
+## fondos/pulsastart/ (7 fondos 9:16, canal de videojuegos)
+Ciudad costera de neón, azotea nocturna, garaje con deportivo sin marca, habitación gamer,
+salón arcade, fantasía con ruinas y carretera del desierto.
+
+## fondos/vantyx/ (12 fondos 9:16, canal de anime)
+Dojo, azotea al atardecer, arena subterránea, aldea en el bosque, páramo con cráteres,
+cubierta de barco pirata, mundo de espíritus, calle con farolillos, claro de entrenamiento,
+ciudad destruida, aura de energía (para frases) y templo con cerezos.
+
+**Derechos:** fondos genéricos que evocan el ambiente sin copiar escenarios, personajes ni
+logotipos de ningún juego o anime. Se descartó uno de plataformas porque se parecía demasiado
+a un juego concreto. No generar con IA personajes de franquicias.
+
 ## Pendiente
-- Fondos verticales 9:16 para PulsaStart y Vantyx (falta definir el estilo de cada canal).
 - Personaje base en código con expresiones y vestuarios por época.
 - Biblioteca de efectos de sonido.
