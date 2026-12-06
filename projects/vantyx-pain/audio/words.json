@@ -1,0 +1,808 @@
+{
+"words": [
+{
+"text": "Este",
+"start": 1.78,
+"end": 2.02,
+"type": "word"
+},
+{
+"text": "tío",
+"start": 2.18,
+"end": 2.42,
+"type": "word"
+},
+{
+"text": "borró",
+"start": 2.5,
+"end": 2.82,
+"type": "word"
+},
+{
+"text": "una",
+"start": 2.9,
+"end": 2.98,
+"type": "word"
+},
+{
+"text": "aldea",
+"start": 3.06,
+"end": 3.3,
+"type": "word"
+},
+{
+"text": "entera…",
+"start": 3.38,
+"end": 4.22,
+"type": "word"
+},
+{
+"text": "y",
+"start": 4.5,
+"end": 4.58,
+"type": "word"
+},
+{
+"text": "ni",
+"start": 4.66,
+"end": 4.74,
+"type": "word"
+},
+{
+"text": "siquiera",
+"start": 4.78,
+"end": 5.14,
+"type": "word"
+},
+{
+"text": "estaba",
+"start": 5.26,
+"end": 5.46,
+"type": "word"
+},
+{
+"text": "allí.",
+"start": 5.54,
+"end": 6.1,
+"type": "word"
+},
+{
+"text": "Es",
+"start": 6.42,
+"end": 6.58,
+"type": "word"
+},
+{
+"text": "Pain,",
+"start": 6.66,
+"end": 7.1,
+"type": "word"
+},
+{
+"text": "de",
+"start": 7.22,
+"end": 7.3,
+"type": "word"
+},
+{
+"text": "Naruto.",
+"start": 7.34,
+"end": 7.9,
+"type": "word"
+},
+{
+"text": "De",
+"start": 8.713,
+"end": 8.74,
+"type": "word"
+},
+{
+"text": "pequeño",
+"start": 8.82,
+"end": 9.22,
+"type": "word"
+},
+{
+"text": "yo",
+"start": 9.3,
+"end": 9.38,
+"type": "word"
+},
+{
+"text": "quería",
+"start": 9.46,
+"end": 9.7,
+"type": "word"
+},
+{
+"text": "ser",
+"start": 9.78,
+"end": 9.86,
+"type": "word"
+},
+{
+"text": "él.",
+"start": 9.94,
+"end": 10.3,
+"type": "word"
+},
+{
+"text": "Llega",
+"start": 10.58,
+"end": 10.78,
+"type": "word"
+},
+{
+"text": "a",
+"start": 10.82,
+"end": 10.9,
+"type": "word"
+},
+{
+"text": "la",
+"start": 10.94,
+"end": 10.98,
+"type": "word"
+},
+{
+"text": "Aldea",
+"start": 11.06,
+"end": 11.3,
+"type": "word"
+},
+{
+"text": "de",
+"start": 11.34,
+"end": 11.38,
+"type": "word"
+},
+{
+"text": "la",
+"start": 11.42,
+"end": 11.46,
+"type": "word"
+},
+{
+"text": "Hoja",
+"start": 11.54,
+"end": 11.78,
+"type": "word"
+},
+{
+"text": "buscando",
+"start": 11.86,
+"end": 12.34,
+"type": "word"
+},
+{
+"text": "a",
+"start": 12.38,
+"end": 12.42,
+"type": "word"
+},
+{
+"text": "Naruto…",
+"start": 12.46,
+"end": 12.98,
+"type": "word"
+},
+{
+"text": "que",
+"start": 13.14,
+"end": 13.22,
+"type": "word"
+},
+{
+"text": "está",
+"start": 13.3,
+"end": 13.46,
+"type": "word"
+},
+{
+"text": "entrenando",
+"start": 13.54,
+"end": 13.94,
+"type": "word"
+},
+{
+"text": "con",
+"start": 14.02,
+"end": 14.1,
+"type": "word"
+},
+{
+"text": "sapos.",
+"start": 14.18,
+"end": 14.86,
+"type": "word"
+},
+{
+"text": "Pregunta:",
+"start": 15.46,
+"end": 15.82,
+"type": "word"
+},
+{
+"text": "¿dónde",
+"start": 16.02,
+"end": 16.26,
+"type": "word"
+},
+{
+"text": "está?",
+"start": 16.34,
+"end": 17.06,
+"type": "word"
+},
+{
+"text": "Nadie",
+"start": 17.62,
+"end": 17.94,
+"type": "word"
+},
+{
+"text": "habla.",
+"start": 18.02,
+"end": 18.58,
+"type": "word"
+},
+{
+"text": "Error.",
+"start": 18.9,
+"end": 19.74,
+"type": "word"
+},
+{
+"text": "Un",
+"start": 24.464,
+"end": 24.48,
+"type": "word"
+},
+{
+"text": "empuje.",
+"start": 24.6,
+"end": 25.2,
+"type": "word"
+},
+{
+"text": "Casas,",
+"start": 25.36,
+"end": 25.96,
+"type": "word"
+},
+{
+"text": "árboles,",
+"start": 26.0,
+"end": 26.52,
+"type": "word"
+},
+{
+"text": "el",
+"start": 26.56,
+"end": 26.72,
+"type": "word"
+},
+{
+"text": "puesto",
+"start": 26.827,
+"end": 27.04,
+"type": "word"
+},
+{
+"text": "de",
+"start": 27.08,
+"end": 27.12,
+"type": "word"
+},
+{
+"text": "ramen…",
+"start": 27.2,
+"end": 27.8,
+"type": "word"
+},
+{
+"text": "todo",
+"start": 27.84,
+"end": 28.08,
+"type": "word"
+},
+{
+"text": "vuela.",
+"start": 28.16,
+"end": 28.68,
+"type": "word"
+},
+{
+"text": "Donde",
+"start": 28.96,
+"end": 29.2,
+"type": "word"
+},
+{
+"text": "había",
+"start": 29.28,
+"end": 29.52,
+"type": "word"
+},
+{
+"text": "una",
+"start": 29.6,
+"end": 29.68,
+"type": "word"
+},
+{
+"text": "aldea,",
+"start": 29.76,
+"end": 30.44,
+"type": "word"
+},
+{
+"text": "ahora",
+"start": 30.48,
+"end": 30.72,
+"type": "word"
+},
+{
+"text": "hay",
+"start": 30.8,
+"end": 30.96,
+"type": "word"
+},
+{
+"text": "un",
+"start": 31.04,
+"end": 31.2,
+"type": "word"
+},
+{
+"text": "cráter.",
+"start": 31.28,
+"end": 31.96,
+"type": "word"
+},
+{
+"text": "Pero",
+"start": 32.229,
+"end": 32.32,
+"type": "word"
+},
+{
+"text": "lo",
+"start": 32.4,
+"end": 32.48,
+"type": "word"
+},
+{
+"text": "más",
+"start": 32.56,
+"end": 32.72,
+"type": "word"
+},
+{
+"text": "loco",
+"start": 32.8,
+"end": 33.04,
+"type": "word"
+},
+{
+"text": "viene",
+"start": 33.12,
+"end": 33.36,
+"type": "word"
+},
+{
+"text": "ahora.",
+"start": 33.44,
+"end": 34.0,
+"type": "word"
+},
+{
+"text": "Ese",
+"start": 34.32,
+"end": 34.56,
+"type": "word"
+},
+{
+"text": "Pain",
+"start": 34.6,
+"end": 35.04,
+"type": "word"
+},
+{
+"text": "no",
+"start": 35.12,
+"end": 35.2,
+"type": "word"
+},
+{
+"text": "estaba",
+"start": 35.28,
+"end": 35.68,
+"type": "word"
+},
+{
+"text": "vivo.",
+"start": 35.72,
+"end": 36.44,
+"type": "word"
+},
+{
+"text": "Era",
+"start": 36.48,
+"end": 36.56,
+"type": "word"
+},
+{
+"text": "un",
+"start": 36.64,
+"end": 36.72,
+"type": "word"
+},
+{
+"text": "cuerpo",
+"start": 36.8,
+"end": 37.12,
+"type": "word"
+},
+{
+"text": "manejado",
+"start": 37.2,
+"end": 37.6,
+"type": "word"
+},
+{
+"text": "desde",
+"start": 37.68,
+"end": 37.84,
+"type": "word"
+},
+{
+"text": "lejos",
+"start": 37.92,
+"end": 38.24,
+"type": "word"
+},
+{
+"text": "por",
+"start": 38.32,
+"end": 38.4,
+"type": "word"
+},
+{
+"text": "Nagato.",
+"start": 38.48,
+"end": 39.4,
+"type": "word"
+},
+{
+"text": "Seis",
+"start": 39.52,
+"end": 39.76,
+"type": "word"
+},
+{
+"text": "cuerpos.",
+"start": 39.84,
+"end": 40.68,
+"type": "word"
+},
+{
+"text": "Un",
+"start": 40.72,
+"end": 40.96,
+"type": "word"
+},
+{
+"text": "solo",
+"start": 41.0,
+"end": 41.28,
+"type": "word"
+},
+{
+"text": "jugador.",
+"start": 41.36,
+"end": 42.171,
+"type": "word"
+},
+{
+"text": "¿Su",
+"start": 42.229,
+"end": 42.32,
+"type": "word"
+},
+{
+"text": "plan?",
+"start": 42.4,
+"end": 43.067,
+"type": "word"
+},
+{
+"text": "Que",
+"start": 43.093,
+"end": 43.12,
+"type": "word"
+},
+{
+"text": "el",
+"start": 43.2,
+"end": 43.28,
+"type": "word"
+},
+{
+"text": "mundo",
+"start": 43.36,
+"end": 43.68,
+"type": "word"
+},
+{
+"text": "sintiera",
+"start": 43.72,
+"end": 44.16,
+"type": "word"
+},
+{
+"text": "dolor",
+"start": 44.24,
+"end": 44.56,
+"type": "word"
+},
+{
+"text": "para",
+"start": 44.64,
+"end": 44.72,
+"type": "word"
+},
+{
+"text": "entender",
+"start": 44.8,
+"end": 45.2,
+"type": "word"
+},
+{
+"text": "la",
+"start": 45.28,
+"end": 45.36,
+"type": "word"
+},
+{
+"text": "paz.",
+"start": 45.44,
+"end": 46.12,
+"type": "word"
+},
+{
+"text": "Naruto",
+"start": 46.227,
+"end": 46.56,
+"type": "word"
+},
+{
+"text": "vuelve,",
+"start": 46.64,
+"end": 47.16,
+"type": "word"
+},
+{
+"text": "le",
+"start": 47.2,
+"end": 47.28,
+"type": "word"
+},
+{
+"text": "gana…",
+"start": 47.36,
+"end": 47.88,
+"type": "word"
+},
+{
+"text": "y",
+"start": 47.92,
+"end": 47.96,
+"type": "word"
+},
+{
+"text": "luego",
+"start": 48.0,
+"end": 48.32,
+"type": "word"
+},
+{
+"text": "hace",
+"start": 48.4,
+"end": 48.56,
+"type": "word"
+},
+{
+"text": "lo",
+"start": 48.64,
+"end": 48.72,
+"type": "word"
+},
+{
+"text": "raro:",
+"start": 48.8,
+"end": 49.4,
+"type": "word"
+},
+{
+"text": "hablar",
+"start": 49.44,
+"end": 49.84,
+"type": "word"
+},
+{
+"text": "con",
+"start": 49.92,
+"end": 50.0,
+"type": "word"
+},
+{
+"text": "él.",
+"start": 50.08,
+"end": 50.651,
+"type": "word"
+},
+{
+"text": "Y",
+"start": 50.709,
+"end": 50.72,
+"type": "word"
+},
+{
+"text": "Nagato",
+"start": 50.8,
+"end": 51.12,
+"type": "word"
+},
+{
+"text": "devuelve",
+"start": 51.2,
+"end": 51.6,
+"type": "word"
+},
+{
+"text": "la",
+"start": 51.64,
+"end": 51.68,
+"type": "word"
+},
+{
+"text": "vida",
+"start": 51.76,
+"end": 52.0,
+"type": "word"
+},
+{
+"text": "a",
+"start": 52.04,
+"end": 52.08,
+"type": "word"
+},
+{
+"text": "casi",
+"start": 52.16,
+"end": 52.48,
+"type": "word"
+},
+{
+"text": "todos",
+"start": 52.64,
+"end": 52.8,
+"type": "word"
+},
+{
+"text": "los",
+"start": 52.88,
+"end": 52.96,
+"type": "word"
+},
+{
+"text": "que",
+"start": 53.04,
+"end": 53.12,
+"type": "word"
+},
+{
+"text": "cayeron.",
+"start": 53.16,
+"end": 53.96,
+"type": "word"
+},
+{
+"text": "Aunque",
+"start": 54.0,
+"end": 54.24,
+"type": "word"
+},
+{
+"text": "le",
+"start": 54.32,
+"end": 54.4,
+"type": "word"
+},
+{
+"text": "cueste",
+"start": 54.48,
+"end": 54.72,
+"type": "word"
+},
+{
+"text": "la",
+"start": 54.8,
+"end": 54.88,
+"type": "word"
+},
+{
+"text": "suya.",
+"start": 54.92,
+"end": 55.64,
+"type": "word"
+},
+{
+"text": "Dime",
+"start": 55.747,
+"end": 55.92,
+"type": "word"
+},
+{
+"text": "tú:",
+"start": 56.0,
+"end": 56.507,
+"type": "word"
+},
+{
+"text": "¿Pain",
+"start": 56.533,
+"end": 56.88,
+"type": "word"
+},
+{
+"text": "tenía",
+"start": 56.96,
+"end": 57.2,
+"type": "word"
+},
+{
+"text": "razón…",
+"start": 57.28,
+"end": 58.027,
+"type": "word"
+},
+{
+"text": "o",
+"start": 58.053,
+"end": 58.08,
+"type": "word"
+},
+{
+"text": "solo",
+"start": 58.24,
+"end": 58.48,
+"type": "word"
+},
+{
+"text": "borró",
+"start": 58.56,
+"end": 58.8,
+"type": "word"
+},
+{
+"text": "una",
+"start": 58.88,
+"end": 58.96,
+"type": "word"
+},
+{
+"text": "aldea",
+"start": 59.04,
+"end": 59.2,
+"type": "word"
+},
+{
+"text": "entera?",
+"start": 59.28,
+"end": 59.92,
+"type": "word"
+}
+]
+}

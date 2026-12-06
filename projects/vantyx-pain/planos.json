@@ -1,0 +1,31 @@
+{
+"estilo": "Vertical 9:16 frame. Highly detailed stylized 3D miniature diorama world (tilt-shift, soft clay and painted-wood textures, warm cinematic lighting, rich small details, depth of field), with the flat 2D cartoon character Vantyx composited inside it exactly as in the reference image: white round head with thick black outline, black dot eyes, one spiky black hair tuft, thin black stick limbs, navy haori jacket with white VX crest, black tee, charcoal cargo trousers, black-white sneakers, long flowing red scarf. Original characters only, no logos, no text unless specified.",
+"gato": "Respawn: a small chubby flat 2D cartoon black cat with big round yellow eyes and thick black outline",
+"pain": "Vantyx wearing a cheap costume: a spiky bright orange wig, small grey stud piercings drawn on his white face, and a long plain dark charcoal cloak over his outfit (the red scarf still visible), no symbols on the cloak",
+"naruto": "Vantyx wearing a costume: a bright orange tracksuit jacket and a plain metal forehead plate with no symbol",
+"aldea": "a cosy ninja village in the hills with red-roofed wooden houses, paper lanterns, pine trees and a small ramen stall",
+"planos": {
+"p00": "Expression sheet of Vantyx (normal outfit) on plain light grey background, 8 head-and-shoulders poses in a 2x4 grid: furious, terrified screaming, smug 'aura' smirk with half-closed eyes, laughing hard, judging side-eye, shocked jaw-drop, whispering secretively, sincere sad smile. Flat 2D, consistent design, no text.",
+"p01": "{pain} floats in the sky above {aldea}, arms open, chunks of rock levitating around him, dramatic purple dusk sky, low angle.",
+"p02": "Vantyx (normal outfit) stands in the foreground facing the camera with a deadpan 'yes, really' face, while behind him {aldea} is blasted apart by a gigantic dome-shaped shockwave, houses and roofs flying.",
+"p03": "Cosy living room diorama: child-sized Vantyx with a bath towel tied as a cape, striking a dramatic hero pose on the sofa cushion, while {gato} sits on the armrest giving him a deeply judging look.",
+"p04": "{pain} walks calmly through the wooden gate of {aldea}, villagers (simple flat 2D stick figures) peeking nervously from windows and behind barrels.",
+"p05": "On a mossy rock in a misty mountain pond, {naruto} meditates cross-legged surrounded by several fat cartoon toads; one toad sits proudly on his head.",
+"p06": "In {aldea}, a group of simple stick-figure villagers all whistle and look up at the sky pretending not to know anything; a tiny cricket sits on a fence in the foreground.",
+"p07": "Extreme close-up of {pain}'s face, trying very hard to look menacing and serious, one eye twitching, dramatic rim light, purple sky.",
+"p08": "{pain} stands in the middle of {aldea} with one arm stretched forward, palm open, a bright pale shockwave ring just starting to burst from his hand, dust lifting off the ground.",
+"p09": "A huge shockwave sweeps through {aldea}: red roof tiles, whole wooden houses, pine trees and the ramen stall flying outward through the air with debris and dust, dynamic physics, chaos.",
+"p10": "{gato} flies through the dusty sky clinging with all four paws to a giant ramen bowl, noodles trailing behind, terrified wide eyes, debris around.",
+"p11": "Top-down aerial view of a huge perfectly round crater where the village used to be, tiny {pain} standing alone in the centre, one lonely red roof tile falling from the sky.",
+"p12": "Vantyx (normal outfit) leans very close to the camera, hand beside his mouth, whispering a secret, dark moody background with a single spotlight.",
+"p13": "{pain} hangs limp like a wooden marionette from thin glowing strings coming from above, arms dangling, comedic blank face, dark background.",
+"p14": "Far away in a dark rainy tower room, a thin shadowy silhouette with long hair sits in a strange mechanical chair, holding glowing strings that stretch out of a window into the distance.",
+"p15": "Six identical copies of {pain} stand in a line in the crater striking poses, while in the foreground {gato} sits holding a game controller with intense concentration.",
+"p16": "{pain} stands in the rubble holding a handmade cardboard sign that says 'PAZ', both arms in white plaster casts, very serious face.",
+"p17": "Epic clash in the crater: {naruto} and {pain} collide fist to fist, huge impact flash, rocks and dust exploding outward, speed lines.",
+"p18": "Quiet moment: {naruto} and the thin long-haired silhouette sit facing each other on rubble at sunset, calm, talking, warm light.",
+"p19": "The ruined {aldea} slowly comes back to life: soft glowing light orbs rise from the rubble and stick-figure villagers stand back up, amazed, golden hour.",
+"p20": "The thin long-haired silhouette sits still and fades gently into floating golden light particles, peaceful, emotional, soft focus.",
+"p21": "Vantyx (normal outfit, red scarf flowing) stands on a hill pointing straight at the camera with a challenging grin, {gato} beside him, {aldea} rebuilt behind them at sunset."
+}
+}
