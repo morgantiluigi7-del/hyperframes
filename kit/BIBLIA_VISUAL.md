@@ -23,3 +23,10 @@ face. Flat hand-drawn character over 3D diorama world, high contrast, no text.
 Revisar cada plano contra los datos: p. ej. el metro de Madrid de 1919 era eléctrico
 (nada de humo de vapor) y los andenes no tenían franja amarilla de seguridad.
 Son recreaciones; nunca se presentan como documento.
+
+## El Testigo: mascota oficial (aprobado por Luis el 6-dic-2026)
+El monigote de `kit/personaje/hoja_personaje.png` es el Testigo del Pasado. Es un muñeco 2D plano con cabeza redonda blanca, contorno negro grueso, brazos y piernas de alambre, bombín negro y pajarita roja.
+- Enseña la cara y exagera las reacciones. Sale en los Shorts, en las portadas y en la marca (en el logo asoma por un reloj de bolsillo dorado).
+- Nunca: aspecto 3D o realista, quitarle la pajarita roja o el bombín, cambiarle los colores.
+- En las tomas en primera persona del documental no se le ve, porque son sus ojos.
+- Marca: dorado #D6B26E, azul noche #0A163A y rojo #CE181E. Fuentes Gloock y Montserrat ExtraBold. Piezas en `kit/marca/testigo/`.
