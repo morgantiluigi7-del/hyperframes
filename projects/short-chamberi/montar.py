@@ -96,7 +96,9 @@ run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=55:d=0.5,volume
 MUSICA = next((f"audio/{f}" for f in sorted(os.listdir("audio")) if f.startswith("musica.")), None)
 inputs = ["-i", "audio/voz.mp3", "-i", "tmp/golpe.wav"]
 if MUSICA:
-    inputs += ["-stream_loop", "-1", "-i", MUSICA]
+    # «Domingo de verbena» (Gemini): adelantada 1,8 s, el chotis entra en «1919», el golpe fuerte cae
+    # en el rebote contra la pared (38,3 s), la caja de música en los años a oscuras y la vuelta del tema en «2008».
+    inputs += ["-ss", "1.8", "-i", MUSICA]
 fx = []
 if IMPACTS:
     fx.append(f"[2]asplit={len(IMPACTS)}" + "".join(f"[gs{j}]" for j in range(len(IMPACTS))))
@@ -108,7 +110,7 @@ mezcla = "[v]" + "".join(f"[g{j}]" for j in range(len(IMPACTS)))
 n = 1 + len(IMPACTS)
 if MUSICA:
     # La música baja sola cuando habla la voz (sidechain) y se funde al final.
-    fx.append(f"[3]aresample=48000,atrim=0:{END},volume=0.30,afade=t=in:d=0.6,afade=t=out:st={END-2.5}:d=2.5[mus]")
+    fx.append(f"[3]aresample=48000,atrim=0:{END},volume=0.22,afade=t=in:d=0.6,afade=t=out:st={END-1.2}:d=1.2[mus]")
     fx.append("[mus][vkey]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mduck]")
     mezcla += "[mduck]"
     n += 1
