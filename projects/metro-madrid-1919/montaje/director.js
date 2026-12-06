@@ -53,7 +53,8 @@ function card(t,b){if(!b||!b.txt){cardEl.style.opacity=0;return}const tok=b.txt.
 function speaking(t,b,who){if(!b||b.who!==who)return 0;const w=b.words.find(w=>t>=w.s&&t<=w.e);return w?.35+.45*Math.abs(Math.sin(t*22)):0}
 // ---- shots ----
 const camF=V(0,0,0);const PRE=[];
-const LOFF=V(0,0,0);function look(p,tg){cam.position.copy(p).add(LOFF);cam.lookAt(tg.clone().add(LOFF))}
+const LOFF=V(0,0,0),LASTTG=V(0,0,0);function look(p,tg){cam.position.copy(p).add(LOFF);LASTTG.copy(tg).add(LOFF);cam.lookAt(LASTTG)}
+const POST=[]; // ganchos tras la cámara de cada plano (remaster.js: cortes y ángulos)
 const SHOT={
  '1':(u,t,b)=>{const z=-30+u*16,bob=Math.abs(Math.sin(t*9))*.12;look(V(-3+Math.sin(t*4)*.15,1.55+bob,z),V(-6,1.4,z+10));
    mujer.hide=0;mujer.a.set(-3.6+Math.sin(t*3)*.2,0,z+2.4);mujer.state={walk:1,view:'front',wave:1,mouth:speaking(t,b,'MUJER'),brow:.6}},
@@ -77,11 +78,13 @@ function frameAt(t,draw){const dt=clamp(t-lastT,0,.1);lastT=t;
  const tr=SOL.userData.tram,tr2=SOL.userData.tram2;tr.position.set(((t*5)%120)-60,0,11.5);tr2.position.set(60-((t*4+50)%120),0,17.5);tr2.rotation.y=Math.PI;
  const[hh,mh]=SOL.userData.hands;hh.rotation.z=-(10+t/600)/12*6.28;mh.rotation.z=-t/60*6.28-1;GV.userData.derrick.rotation.y=Math.sin(t*.4)*.8;
  mujer.hide=1;cobrador.hide=1;mujer.state=cobrador.state=ingeniero.state=null;PRE.forEach(f=>f(t,b,u));
- LOFF.set(0,0,0);if(window.__setOf&&window.__setOf(b)!==SOL)LOFF.copy(window.__setOf(b).position);const f=SHOT[b.pl]||SHOT['5'];f(u,t,b);cam.updateMatrixWorld();
+ LOFF.set(0,0,0);if(window.__setOf&&window.__setOf(b)!==SOL)LOFF.copy(window.__setOf(b).position);const f=SHOT[b.pl]||SHOT['5'];f(u,t,b);POST.forEach(g=>g(t,b,u,bi));cam.updateMatrixWorld();
  const isMap=!!MAPSHOTS[b.pl];
  // latigazo: flash + sky cycling
- flashEl.style.opacity=window.__flashOv!=null?window.__flashOv:b.pl==='4'?Math.max(0,1-Math.abs(u-.5)*6)*.9:(t-b.t0<.12&&bi>0?.35:0);
- scene.background=b.pl==='4'?new T.Color().setHSL((u*3)%1,.5,.55):(window.__env?window.__env(b,t,u):skyTex);
+ // Remaster: sin destello blanco en cada corte ni cielo parpadeante en el plano 4 (fotosensibilidad);
+ // solo queda el flash de la foto oficial del plano 26b.
+ flashEl.style.opacity=window.__flashOv||0;
+ scene.background=window.__env?window.__env(b,t,u):skyTex;
  const camR=new T.Vector3().setFromMatrixColumn(cam.matrixWorld,0).setY(0).normalize();
  for(const P of people){P.m.visible=!P.hide;if(P.hide)continue;
   let walk=0;

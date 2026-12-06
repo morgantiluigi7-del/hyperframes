@@ -27,12 +27,14 @@ const noShadow=o=>{o.traverse(m=>{if(m.isMesh){m.castShadow=false}});return o};
 // cada proceso de render generaba texturas distintas). No consume la secuencia de rr().
 let _ts=20251919;const srand=()=>(_ts=_ts*16807%2147483647)/2147483647;
 function cv(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t}
-const TM=(t,rx=1,ry=1,side=T.FrontSide)=>{t=t.clone();t.needsUpdate=true;t.repeat.set(rx,ry);return new T.MeshToonMaterial({map:t,gradientMap:grad,side})};
+const TM=(t,rx=1,ry=1,side=T.FrontSide)=>{const rf=(window.PHOTO&&PHOTO.rf.get(t))||1;t=t.clone();t.needsUpdate=true;t.repeat.set(rx*rf,ry*rf);return new T.MeshToonMaterial({map:t,gradientMap:grad,side})};
 const tileT=cv(256,256,(x)=>{x.fillStyle='#b9c2c6';x.fillRect(0,0,256,256);for(let j=0;j<16;j++)for(let i=0;i<8;i++){const ox=(j%2)*16;x.fillStyle='#f4f4ee';x.fillRect(i*32+ox+1,j*16+1,30,14);x.fillStyle='#ffffff';x.fillRect(i*32+ox+3,j*16+3,20,3)}});
 const brickT=cv(256,256,(x)=>{x.fillStyle='#4a2a1e';x.fillRect(0,0,256,256);for(let j=0;j<16;j++)for(let i=0;i<8;i++){const ox=(j%2)*16;x.fillStyle=['#8a4a32','#7a4030','#93533a'][(i+j)%3];x.fillRect(i*32+ox+1,j*16+1,30,14)}});
 const woodT=cv(256,256,(x)=>{x.fillStyle='#7a5234';x.fillRect(0,0,256,256);for(let i=0;i<8;i++){x.fillStyle=i%2?'#6e4a2e':'#86603e';x.fillRect(0,i*32,256,30)}x.strokeStyle='rgba(40,20,10,.35)';for(let i=0;i<40;i++){x.beginPath();const y=srand()*256;x.moveTo(0,y);x.bezierCurveTo(80,y+6,160,y-6,256,y);x.stroke()}});
 const paperT=cv(256,256,(x)=>{x.fillStyle='#6b4a3a';x.fillRect(0,0,256,256);for(let i=0;i<16;i++){x.fillStyle=i%2?'#7a5848':'#704e3e';x.fillRect(i*16,0,8,256)}x.fillStyle='#d8b878';for(let j=0;j<8;j++)for(let i=0;i<8;i++){x.beginPath();x.arc(i*32+16,j*32+16,3,0,7);x.fill()}});
 const earthT=cv(256,256,(x)=>{x.fillStyle='#5a3e2a';x.fillRect(0,0,256,256);for(let i=0;i<500;i++){x.fillStyle=`rgba(${70+srand()*60|0},${50+srand()*30|0},30,.5)`;x.fillRect(srand()*256,srand()*256,3+srand()*8,2+srand()*5)}});
+// Remaster: fotos CC0 en lugar de las texturas dibujadas (ver texturas/CREDITOS.md)
+if(window.PHOTO){PHOTO.swap(tileT,'long_white_tiles',.6);PHOTO.swap(brickT,'castle_brick_02_red',.5);PHOTO.swap(woodT,'dark_wooden_planks',.5);PHOTO.swap(earthT,'gravel_stones',1)}
 function glow(par,x,y,z,col=0xffd890,s=1){const g=new T.Mesh(new T.SphereGeometry(.16*s,10,8),new T.MeshBasicMaterial({color:col}));g.position.set(x,y,z);par.add(g);
  const sp=new T.Sprite(new T.SpriteMaterial({map:GLOWT,color:col,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.55}));sp.scale.set(2.2*s,2.2*s,1);sp.position.set(x,y,z);par.add(sp);return g}
 const GLOWT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();

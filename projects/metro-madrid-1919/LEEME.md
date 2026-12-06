@@ -28,7 +28,7 @@ Necesita Node con Playwright (Chromium), Python 3 y ffmpeg. Las fuentes van incl
 - Personajes siempre con animación fluida.
 - El reloj de arena aparece exactamente 6 veces (cartel de Sol, estantería del ministerio, caja del túnel, banco del andén, portaequipajes del vagón y cuadro de Chamberí).
 - El hombre del sombrero gris sale en cada capítulo.
-- Planos prohibidos: contrapicado heroico, plano holandés, travelling lateral.
+- Planos prohibidos: travelling lateral. (Desde la etapa 4, a petición del autor, se permiten el contrapicado y el plano holandés.)
 
 ## Pendiente conocido
 - En el mapa, el título "LÍNEA 1 · 1919" se cruza un momento con los subtítulos.
@@ -44,3 +44,11 @@ Necesita Node con Playwright (Chromium), Python 3 y ffmpeg. Las fuentes van incl
 - `timeline.py` funciona desde cualquier carpeta y reproduce exactamente `timeline.json`, incluido el recorte de p08 (la frase del conductor venía repetida) que antes estaba hecho a mano.
 - `mix.py` y `mixall.py` funcionan desde cualquier carpeta.
 - `package.json` marca la carpeta como CommonJS para poder ejecutar los scripts dentro del repositorio.
+
+
+## Etapa 4 · Remaster visual (estilo «short»)
+
+- `prelude.js`: materiales MeshStandard en lugar de toon, sin contornos en el decorado, suciedad procedimental en texturas y carga de fotos CC0 (`texturas/`, ver `texturas/CREDITOS.md`). Las texturas son genéricas (adoquín, ladrillo, madera, azulejo, balasto, cielos) y no se presentan como documento histórico.
+- `remaster.js`: tono ACES, sombras suaves, cielos fotográficos, cortes internos cada 1-2 s alineados con palabras (acercamiento, contrapicado, holandés, gran angular), subtítulo de una palabra con golpe de escala.
+- `world.js`: variantes fijas por persona (complexión, pelo, barba, chaleco con cadena, cuadros, gafas, ojeras, gorra a rayas, cejas y bocas más expresivas). Todo sale de semillas: el render sigue siendo determinista.
+- Exportación final: H.264 CRF 20, bt709, audio AAC 48 kHz normalizado a -14 LUFS.
