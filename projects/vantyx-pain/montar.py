@@ -150,7 +150,9 @@ run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=55:d=0.5,volume
 MUSICA = next((f"audio/{f}" for f in sorted(os.listdir("audio")) if f.startswith("musica.")), None)
 inputs = ["-i", "audio/voz.mp3", "-i", "tmp/golpe.wav"]
 if MUSICA:
-    inputs += ["-i", MUSICA]
+    # «Pain Naruto» (Gemini): adelantada 0,95 s para que la caída grande coincida con el estallido del
+    # Shinra Tensei (23,55 s), el golpe con el choque final (~45-46 s) y la parte cálida con la resurrección (~51 s).
+    inputs += ["-ss", "0.95", "-i", MUSICA]
 fx = [f"[2]asplit={len(IMPACTS)}" + "".join(f"[gs{j}]" for j in range(len(IMPACTS)))]
 for j, t in enumerate(IMPACTS):
     d = int(t * 1000)
