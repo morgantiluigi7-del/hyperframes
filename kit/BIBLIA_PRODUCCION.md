@@ -75,3 +75,42 @@ Presupuesto de un Short: ~18 imágenes (13,5 cr) + ~18 clips baratos (72-90 cr) 
 ## Checklist por plano
 [ ] Personaje igual que en la hoja · [ ] sombra y escala · [ ] cámara + efecto de ambiente ·
 [ ] tercio inferior libre · [ ] movimiento distinto al plano anterior · [ ] rigor histórico.
+
+## Física: la diferencia (regla obligatoria)
+Todo lo que choca, golpea, cae o se topa con algo tiene física: peso, inercia y reacción.
+Nada atraviesa nada. Los modelos de imagen a vídeo calculan la física si la acción se describe
+con peso y fuerza.
+
+Las 6 leyes:
+1. Peso: lo pesado frena y arranca despacio; al frenar, el morro se hunde.
+2. Acción-reacción: el que golpea empuja de verdad al golpeado.
+3. Rebote y asentamiento: tras el golpe, todo rebota (suspensión, objetos) y luego se queda quieto.
+4. Sacudida de cámara justo en el impacto, y después se calma.
+5. Reacción retrasada: la cara del muñeco cambia ~0,5 s DESPUÉS del golpe, no a la vez.
+6. Consecuencias: polvo, trozos, papeles o chispas que salen volando y caen con gravedad.
+
+Trucos de producción:
+1. Una sola acción física por clip (frenar, chocar o rebotar); tres a la vez sale como gelatina.
+2. La imagen inicial es el instante JUSTO ANTES del golpe (antes - golpe - después).
+3. Palabras de física en el prompt: heavy, weight, inertia, impact, recoil, bounce, settle,
+   camera shake, debris flying, dust burst.
+4. Modelo caro solo en planos de acción; diálogos y paisajes con modelo barato.
+
+Plantilla de prompt de acción:
+One physical action: [ACCIÓN con peso y fuerza]. [Reacción del objeto golpeado: empuje, rebote,
+se asienta]. [Consecuencias: polvo, trozos, papeles vuelan y caen]. Camera shakes at the impact,
+then settles. Half a second later the cartoon character reacts with [EXPRESIÓN]. The cartoon
+character stays a flat 2D stick figure with thick black outline.
+
+Checklist de física: [ ] nada atraviesa nada · [ ] el golpe empuja/mueve al golpeado ·
+[ ] hay rebote y asentamiento · [ ] sacudida de cámara en el impacto · [ ] reacción de cara
+retrasada · [ ] restos con gravedad · [ ] el muñeco sigue en 2D.
+
+## Guion: entretener primero (regla obligatoria)
+- Se CUENTA una historia con protagonista, problema, giro y remate; no es una lista de datos.
+- Divertido: humor seco del narrador, reacciones exageradas del muñeco, un chiste cada 10-15 s.
+- Fluidez: cada frase empuja a la siguiente («pero», «y entonces», «el problema es que»).
+- Cada fotograma con sentido: todo lo que sale en pantalla ilustra lo que dice la voz en ese
+  segundo; nada de relleno. Si un plano no aporta, se quita.
+- Física clara en cada contacto (ver sección Física).
+- Datos solo verificados; el humor va en el tono y en las reacciones, nunca inventando hechos.
