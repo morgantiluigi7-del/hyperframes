@@ -88,25 +88,33 @@ for i, w in enumerate(words):
     ass.append(f"Dialogue: 0,{ts(s)},{ts(e)},W,,0,0,0,,{{\\pos({W//2},{int(H*0.70)})\\fscx118\\fscy118\\t(0,90,\\fscx100\\fscy100)}}{txt}")
 open("tmp/subs.ass", "w").write("\n".join(ass) + "\n")
 
-# 3. Efectos de sonido sintetizados (sin licencias): «whoosh» en cada corte y golpes en los impactos.
-cuts = [p[0] for p in parts[1:]]
+# 3. Efecto de golpe sintetizado (sin licencias) para los impactos.
 IMPACTS = [float(x) for x in json.load(open("impactos.json"))] if os.path.exists("impactos.json") else []
-run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anoisesrc=d=0.35:c=pink:a=0.5,highpass=f=600,lowpass=f=5000,afade=t=in:d=0.12,afade=t=out:st=0.15:d=0.2", "tmp/whoosh.wav"])
 run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=f=55:d=0.5,volume=3,afade=t=out:st=0.02:d=0.48[a];anoisesrc=d=0.25:c=brown:a=0.8,afade=t=out:d=0.25[b];[a][b]amix=2", "tmp/golpe.wav"])
-inputs = ["-i", "audio/voz.mp3", "-i", "tmp/whoosh.wav", "-i", "tmp/golpe.wav"]
-# Entradas del paso final: 0 = vídeo, 1 = voz, 2 = whoosh, 3 = golpe. Cada efecto se duplica con asplit.
-fx = [f"[2]asplit={len(cuts)}" + "".join(f"[ws{j}]" for j in range(len(cuts)))]
-for j, t in enumerate(cuts):
-    d = int(max(0, t - 0.12) * 1000)
-    fx.append(f"[ws{j}]adelay={d}|{d},volume=0.22[w{j}]")
+# Entradas del paso final: 0 = vídeo, 1 = voz, 2 = golpe, 3 = música (opcional).
+# Sin «whoosh» en los cortes: a Luis no le gusta. Golpes solo en los impactos de impactos.json.
+MUSICA = next((f"audio/{f}" for f in sorted(os.listdir("audio")) if f.startswith("musica.")), None)
+inputs = ["-i", "audio/voz.mp3", "-i", "tmp/golpe.wav"]
+if MUSICA:
+    inputs += ["-stream_loop", "-1", "-i", MUSICA]
+fx = []
 if IMPACTS:
-    fx.append(f"[3]asplit={len(IMPACTS)}" + "".join(f"[gs{j}]" for j in range(len(IMPACTS))))
+    fx.append(f"[2]asplit={len(IMPACTS)}" + "".join(f"[gs{j}]" for j in range(len(IMPACTS))))
 for j, t in enumerate(IMPACTS):
     d = int(t * 1000)
     fx.append(f"[gs{j}]adelay={d}|{d},volume=0.9[g{j}]")
-labels = "".join(f"[w{j}]" for j in range(len(cuts))) + "".join(f"[g{j}]" for j in range(len(IMPACTS)))
-n = 1 + len(cuts) + len(IMPACTS)
-fc = ";".join(fx) + f";[1]volume=1.0[v];[v]{labels}amix=inputs={n}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5,aresample=48000[aout]"
+fx.append("[1]aresample=48000,asplit=2[v][vkey]")
+mezcla = "[v]" + "".join(f"[g{j}]" for j in range(len(IMPACTS)))
+n = 1 + len(IMPACTS)
+if MUSICA:
+    # La música baja sola cuando habla la voz (sidechain) y se funde al final.
+    fx.append(f"[3]aresample=48000,atrim=0:{END},volume=0.30,afade=t=in:d=0.6,afade=t=out:st={END-2.5}:d=2.5[mus]")
+    fx.append("[mus][vkey]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[mduck]")
+    mezcla += "[mduck]"
+    n += 1
+else:
+    fx.append("[vkey]anullsink")
+fc = ";".join(fx) + f";{mezcla}amix=inputs={n}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,volume=1.5dB,alimiter=limit=0.84:level=false[aout]"
 
 # 4. Final: vídeo + subtítulos + audio.
 run(["ffmpeg", "-v", "error", "-y", "-i", "tmp/video.mp4", *inputs, "-filter_complex",
