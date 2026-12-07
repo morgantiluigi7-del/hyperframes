@@ -74,6 +74,7 @@ npm run world:server     # API local 127.0.0.1:4317, token en .chrono/token (no 
 npm run world:editor     # editor visual 3D (world-editor.html)
 npm run world -- help    # CLI: list, templates, new, show, apply, run, undo/redo, log, ops, assets, validate, export
 npm run world:demo       # prueba de 8 pasos editor + IA sobre el mismo mundo
+npm run world:reel       # MP4 de demostración (todos los mundos + arrastrar y soltar); necesita ffmpeg
 ```
 
 ### Mapa
@@ -87,6 +88,7 @@ npm run world:demo       # prueba de 8 pasos editor + IA sobre el mismo mundo
 - `timeline.ts`: evaluación de pistas (easings + `spline` Catmull-Rom).
 - `render/`: solo presentación (nunca modifica el proyecto). `WorldRenderer` sincroniza datos → three.js; `buildingDetail.ts`, `streetDetail.ts`, `props.ts` y `propsWorld.ts` (atrezo: ciudad, pueblo, frente, puerto), `foliage.ts`, `characterArt.ts` (detalle procedural), `materials.ts` (PBR procedural), `kit.ts` (fusión de geometría por material), `atmosphere.ts` (cielo físico + IBL), `skyline.ts` (alrededores: ciudad, campo, costa con mar abierto), `postfx.ts` (bloom, gradación, grano, profundidad de campo, bandas, GTAO).
 - `editor/`: UI del editor; llama a `apply(operation)` igual que la IA. Soltar archivos en el visor (`dropFiles`): imágenes → `createImage` (recorte, panel en pared, calcomanía con Mayús) o `imageUri` de un personaje; `.glb/.gltf` → `importModel`; `.json` → mundo nuevo.
+- `film/` + `world-film.html`: reproductor de película a pantalla completa (solo lectura). En `?capture=1` lo maneja `scripts/world-film.mjs` fotograma a fotograma y `capture()` devuelve el JPEG del lienzo (mucho más rápido que una captura de página).
 - `server/`: HTTP local con token; `scripts/world-cli.ts`: CLI; `scripts/world/*.ts`: scripts de ejemplo.
 
 ### Reglas

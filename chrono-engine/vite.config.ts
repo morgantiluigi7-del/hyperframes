@@ -24,6 +24,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, "index.html"),
         world: resolve(import.meta.dirname, "world-editor.html"),
+        film: resolve(import.meta.dirname, "world-film.html"),
       },
       output: {
         manualChunks(id) {

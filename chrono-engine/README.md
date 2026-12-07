@@ -44,6 +44,7 @@ Además del motor 2.5D, el proyecto incluye **CHRONO WORLD** (`src/world/`, thre
 - **Muchos mundos**: plantillas listas para rodar — calle de Madrid 1919 (de día y de noche), plaza monumental, pueblo castellano, puerto de 1920 con vapor atracado y mar abierto, trinchera de 1916 en la niebla, barrio industrial y búnker — y alrededores por escena (ciudad, campo, costa o nada).
 - **Arrastrar y soltar imágenes**: suelta un PNG/JPG/WebP en el visor y queda como recorte que mira a cámara, como cuadro colgado en una pared, como calcomanía en el suelo (Mayús) o como imagen de un personaje. También se sueltan modelos `.glb`/`.gltf` y mundos `.chrono-world.json`.
 - **IA**: servidor local (solo `127.0.0.1`, con token), CLI y scripts TypeScript.
+- **Película**: `world-film.html` reproduce los planos de un mundo a pantalla completa, sin interfaz, y `npm run world:reel` renderiza fotograma a fotograma un MP4 de demostración que recorre todos los mundos y el arrastrar y soltar imágenes.
 
 ```bash
 npm run world:server   # API local
@@ -52,6 +53,7 @@ npm run world -- templates                                  # lista de mundos
 npm run world -- new "Puerto" --template puerto_1920
 npm run world -- new "Madrid 1919" --template madrid_1919
 npm run world -- apply madrid-1919 examples/world/cinematic-shots.json
+npm run world:reel     # demo en vídeo: demo-output/chrono-world-reel.mp4 (necesita ffmpeg)
 ```
 
 Documentación: [API_DOCUMENTATION.md](./API_DOCUMENTATION.md) · [SCENE_SCHEMA.md](./SCENE_SCHEMA.md) · [ASSET_LIBRARY.md](./ASSET_LIBRARY.md) · [EXAMPLES.md](./EXAMPLES.md)

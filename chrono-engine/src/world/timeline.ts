@@ -110,6 +110,25 @@ export function evaluateTimeline(timeline: Timeline, time: number): EvaluatedPos
   return pose;
 }
 
+/**
+ * Evaluates several timelines at the same time and merges the result, so a
+ * shot's camera move plays together with the characters walking in other
+ * timelines. Later timelines win where two animate the same property.
+ */
+export function evaluateTimelines(timelines: readonly Timeline[], time: number): EvaluatedPose {
+  const pose: EvaluatedPose = { cameras: new Map(), entities: new Map(), lights: new Map() };
+  for (const tl of timelines) {
+    const part = evaluateTimeline(tl, Math.min(time, tl.duration));
+    for (const key of ["cameras", "entities", "lights"] as const)
+      for (const [id, values] of part[key] as Map<string, object>)
+        (pose[key] as Map<string, object>).set(id, {
+          ...(pose[key] as Map<string, object>).get(id),
+          ...values,
+        });
+  }
+  return pose;
+}
+
 /** Returns a scene copy with the timeline applied at `time` (used for previews/exports). */
 export function sceneAtTime(
   scene: WorldScene,

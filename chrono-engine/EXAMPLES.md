@@ -187,6 +187,16 @@ En el editor basta con **arrastrar** la imagen al visor: sobre el suelo queda de
 sobre una pared se cuelga en ella, sobre un personaje le pone su imagen y con **Mayús** se pega en el
 suelo. Detalles en `API_DOCUMENTATION.md` §9.
 
+## 5b. Ver y renderizar la película
+
+```bash
+# ver en el navegador, a pantalla completa
+open "http://localhost:5173/world-film.html?world=el-puerto-1920"
+
+# MP4 de dos mundos, planos de 6 s
+npm run world:film -- --templates puerto_1920,trinchera_1916 --seconds 6 --out demo-output/frente-y-puerto.mp4
+```
+
 ## 6. Desde el editor
 
 1. Selecciona un edificio o personaje → panel **🎬 Planos de cine** → elige el plano → **Crear plano**.

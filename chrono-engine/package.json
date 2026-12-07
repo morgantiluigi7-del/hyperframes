@@ -25,7 +25,9 @@
     "world": "tsx scripts/world-cli.ts",
     "world:server": "tsx server/main.ts",
     "world:editor": "vite --open /world-editor.html",
-    "world:demo": "node scripts/demo-hybrid.mjs"
+    "world:demo": "node scripts/demo-hybrid.mjs",
+    "world:film": "node scripts/world-film.mjs",
+    "world:reel": "node scripts/world-film.mjs"
   },
   "dependencies": {
     "@types/three": "^0.187.0",

@@ -327,3 +327,51 @@ Las imágenes se reducen a 2048 px como máximo antes de guardarse en el mundo. 
 soltadas a la vez se colocan una junto a otra. El botón **🖼 Importar imagen** de la barra hace lo
 mismo con un selector de archivos, y el inspector de una imagen permite cambiar el modo, el tamaño y
 la imagen.
+
+## 10. Película y reel de demostración
+
+### Reproductor (`world-film.html`)
+
+`world-film.html?world=<id>` muestra los planos del mundo a pantalla completa, sin interfaz de
+editor, con fundidos a negro entre planos y un rótulo con el nombre del mundo. Se reproducen
+**todas** las líneas de tiempo de la escena a la vez (el movimiento de la cámara del plano, los
+personajes que caminan, las luces), porque `evaluateTimelines` las fusiona; la del plano se aplica la
+última. Los planos son la primera secuencia del proyecto o, si no hay ninguna, cada cámara movida por
+una línea de tiempo. El reproductor solo lee el proyecto; nunca lo modifica.
+
+| Parámetro     | Efecto                                                           |
+| ------------- | ---------------------------------------------------------------- |
+| `world=<id>`  | Mundo a cargar (por defecto, el primero de la lista)             |
+| `quality=<q>` | `draft`, `high` (por defecto) o `cinema`                         |
+| `capture=1`   | Sin reloj: un script avanza fotograma a fotograma (determinista) |
+
+En modo `capture`, `window.__CHRONO_FILM__` expone `shots()`, `frame(shot, t)`, `black(0..1)`,
+`title({ title, subtitle, layout: "center" | "lower", opacity })`, `pending()` (texturas aún
+cargando) y `capture(calidad)`, que devuelve el fotograma terminado (imagen, fundido y rótulo) como
+JPEG leído directamente del lienzo.
+
+### Renderizar un MP4
+
+```bash
+npm run world:reel                                   # demo: todos los mundos + arrastrar y soltar
+npm run world:film -- --templates puerto_1920,trinchera_1916 --seconds 6
+npm run world:film -- --worlds madrid-1919 --quality cinema --size 1920x1080   # con world:server en marcha
+```
+
+| Opción         | Por defecto                         |                                                     |
+| -------------- | ----------------------------------- | --------------------------------------------------- |
+| `--worlds a,b` | —                                   | Mundos existentes (requiere `npm run world:server`) |
+| `--templates`  | todas las plantillas del reel       | Mundos que se crean en un servidor aislado          |
+| `--seconds`    | `4`                                 | Duración máxima de cada plano                       |
+| `--fps`        | `24`                                |                                                     |
+| `--size`       | `1280x720`                          |                                                     |
+| `--quality`    | `high`                              | `draft`, `high` o `cinema`                          |
+| `--out`        | `demo-output/chrono-world-reel.mp4` |                                                     |
+| `--no-drop`    | —                                   | Omite el segmento de arrastrar y soltar             |
+
+Sin `--worlds`, el script arranca su propio servidor (`127.0.0.1`, token aleatorio, carpeta
+`demo-output/film-worlds`) y el editor, crea cada mundo desde su plantilla y, para el segmento de
+arrastrar y soltar, suelta archivos de imagen reales sobre el visor del editor (un cartel en una
+fachada, un recorte de figura en el suelo, una calcomanía con Mayús y una imagen sobre un
+personaje) y les añade planos con `createShot`. Necesita Chromium + Playwright y `ffmpeg` con
+libx264. Con GPU por software (SwiftShader) cada fotograma `high` a 720p tarda alrededor de 1 s.
