@@ -1,0 +1,29 @@
+{
+  "apiVersion": "1.0",
+  "label": "IA: contrapicado y travelling lento hacia la entrada",
+  "commands": [
+    {
+      "op": "createCamera",
+      "as": "cam",
+      "args": {
+        "name": "Contrapicado",
+        "position": [0, 0.45, 26],
+        "target": [0, 3.2, 0],
+        "fov": 38,
+        "makeActive": true
+      }
+    },
+    {
+      "op": "animateCamera",
+      "args": {
+        "cameraId": "$cam",
+        "timelineName": "Travelling lento",
+        "easing": "smooth",
+        "keyframes": [
+          { "time": 0, "position": [0, 0.45, 26], "target": [0, 3.2, 0], "fov": 38 },
+          { "time": 10, "position": [0, 0.75, 8], "target": [0, 3.6, 0], "fov": 44 }
+        ]
+      }
+    }
+  ]
+}

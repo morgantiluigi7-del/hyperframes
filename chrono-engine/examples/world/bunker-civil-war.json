@@ -1,0 +1,93 @@
+{
+  "apiVersion": "1.0",
+  "label": "IA: búnker de la Guerra Civil",
+  "commands": [
+    {
+      "op": "createScene",
+      "as": "bunker",
+      "args": { "name": "Búnker 1937", "environment": "interior" }
+    },
+    {
+      "op": "createRoom",
+      "as": "pasillo",
+      "args": { "sceneId": "$bunker", "assetId": "room_corridor", "name": "Pasillo", "depth": 16 }
+    },
+    {
+      "op": "createRoom",
+      "as": "mando",
+      "args": {
+        "sceneId": "$bunker",
+        "assetId": "room_bunker",
+        "name": "Sala de mando",
+        "position": [-5.6, 0, -3],
+        "doors": [{ "wall": "east", "offset": 0, "width": 1.2, "height": 2.1 }]
+      }
+    },
+    {
+      "op": "createObject",
+      "args": { "sceneId": "$bunker", "assetId": "map_table", "position": [-5.6, 0, -3] }
+    },
+    {
+      "op": "createObject",
+      "args": {
+        "sceneId": "$bunker",
+        "assetId": "wall_map",
+        "position": [-9.35, 1.5, -3],
+        "rotation": [0, 90, 0]
+      }
+    },
+    {
+      "op": "createObject",
+      "args": { "sceneId": "$bunker", "assetId": "hanging_lamp", "position": [-5.6, 2.8, -3] }
+    },
+    {
+      "op": "createObject",
+      "args": { "sceneId": "$bunker", "assetId": "hanging_lamp", "position": [0, 2.6, 2] }
+    },
+    {
+      "op": "createLight",
+      "args": {
+        "sceneId": "$bunker",
+        "type": "point",
+        "name": "Bombilla mando",
+        "color": "#ffcf8a",
+        "intensity": 6,
+        "distance": 9,
+        "position": [-5.6, 2.3, -3],
+        "castShadow": true
+      }
+    },
+    {
+      "op": "createLight",
+      "args": {
+        "sceneId": "$bunker",
+        "type": "point",
+        "name": "Bombilla pasillo",
+        "color": "#ffc46b",
+        "intensity": 3,
+        "distance": 7,
+        "position": [0, 2.2, 2]
+      }
+    },
+    {
+      "op": "createCharacter",
+      "args": {
+        "sceneId": "$bunker",
+        "assetId": "officer_1936",
+        "name": "Oficial",
+        "position": [-6.2, 0, -4]
+      }
+    },
+    {
+      "op": "createCamera",
+      "args": {
+        "sceneId": "$bunker",
+        "name": "Entrada del pasillo",
+        "position": [0, 1.6, 11],
+        "target": [0, 1.4, -8],
+        "fov": 55,
+        "makeActive": true
+      }
+    }
+  ]
+}

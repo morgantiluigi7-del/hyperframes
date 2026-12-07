@@ -1,0 +1,78 @@
+{
+  "apiVersion": "1.0",
+  "label": "IA: dos edificios y tres personajes",
+  "commands": [
+    {
+      "op": "createBuilding",
+      "as": "farmacia",
+      "args": {
+        "assetId": "building_madrid_1919",
+        "name": "Farmacia Gayoso",
+        "position": [-12.5, 0, -8],
+        "rotation": [0, 90, 0],
+        "width": 13,
+        "floors": 4,
+        "facadeColor": "#d9c3a5",
+        "shopSign": "FARMACIA",
+        "tags": ["ia", "madrid1919"]
+      }
+    },
+    {
+      "op": "createBuilding",
+      "as": "cafe",
+      "args": {
+        "assetId": "building_madrid_1919",
+        "name": "Café de Levante",
+        "position": [12.5, 0, 6],
+        "rotation": [0, -90, 0],
+        "width": 14,
+        "floors": 5,
+        "facadeColor": "#c9a27c",
+        "shopSign": "CAFÉ DE LEVANTE",
+        "seed": 42,
+        "tags": ["ia", "madrid1919"]
+      }
+    },
+    {
+      "op": "createCharacter",
+      "as": "caballero",
+      "args": {
+        "assetId": "man_suit_1919",
+        "name": "Don Ramón",
+        "position": [-5.2, 0.25, -4],
+        "tags": ["ia"]
+      }
+    },
+    {
+      "op": "createCharacter",
+      "as": "senora",
+      "args": {
+        "assetId": "woman_dress_1919",
+        "name": "Doña Elvira",
+        "position": [5.4, 0.25, 3],
+        "tags": ["ia"]
+      }
+    },
+    {
+      "op": "createCharacter",
+      "as": "obrero",
+      "args": {
+        "assetId": "worker_1919",
+        "name": "Obrero",
+        "position": [-5.6, 0.25, 9],
+        "tags": ["ia"]
+      }
+    },
+    {
+      "op": "animateEntity",
+      "args": {
+        "entityId": "$caballero",
+        "timelineName": "Paseo IA",
+        "keyframes": [
+          { "time": 0, "position": [-5.2, 0.25, -4] },
+          { "time": 8, "position": [-5.2, 0.25, 12] }
+        ]
+      }
+    }
+  ]
+}

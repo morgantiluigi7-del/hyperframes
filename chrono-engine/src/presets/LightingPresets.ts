@@ -1,0 +1,112 @@
+import type { LightingConfig } from "../core/types";
+
+export interface LightingPreset {
+  id: string;
+  name: string;
+  description: string;
+  apply: (base: LightingConfig) => LightingConfig;
+}
+
+export const LIGHTING_PRESETS: LightingPreset[] = [
+  {
+    id: "golden_afternoon_1919",
+    name: "Tarde Dorada Histórica",
+    description: "Luz cálida de tarde baja con sombras largas y contraste cinematográfico.",
+    apply: (base) => ({
+      ...base,
+      ambientColor: "#363248",
+      ambientIntensity: 0.78,
+      sunAngle: 32,
+      sunColor: "#ffcb85",
+      sunIntensity: 0.95,
+      timeOfDay: 17.5,
+      shadowsEnabled: true,
+      shadowGlobalOpacity: 0.44,
+      shadowGlobalAngle: 26,
+      gradientOverlayTop: "#1d2d44",
+      gradientOverlayBottom: "#e8a45c",
+      gradientOpacity: 0.2,
+      vignetteIntensity: 0.36,
+    }),
+  },
+  {
+    id: "nocturne_gaslight",
+    name: "Noche con Farolas de Gas",
+    description: "Atmósfera nocturna fría con puntos de luz cálida y viñeta profunda.",
+    apply: (base) => ({
+      ...base,
+      ambientColor: "#121b30",
+      ambientIntensity: 0.34,
+      sunAngle: 220,
+      sunColor: "#6f8ec7",
+      sunIntensity: 0.22,
+      timeOfDay: 22.5,
+      shadowsEnabled: true,
+      shadowGlobalOpacity: 0.55,
+      gradientOverlayTop: "#0b1020",
+      gradientOverlayBottom: "#23304c",
+      gradientOpacity: 0.25,
+      vignetteIntensity: 0.58,
+    }),
+  },
+  {
+    id: "overcast_documentary",
+    name: "Día Nublado Documental",
+    description: "Luz difusa neutra ideal para reconstrucciones bélicas o industriales.",
+    apply: (base) => ({
+      ...base,
+      ambientColor: "#4e5866",
+      ambientIntensity: 0.84,
+      sunAngle: 72,
+      sunColor: "#dbe2ea",
+      sunIntensity: 0.42,
+      timeOfDay: 11.5,
+      shadowsEnabled: true,
+      shadowGlobalOpacity: 0.26,
+      gradientOverlayTop: "#566475",
+      gradientOverlayBottom: "#8f98a3",
+      gradientOpacity: 0.16,
+      vignetteIntensity: 0.32,
+    }),
+  },
+  {
+    id: "warm_interior",
+    name: "Interior Cálido de Época",
+    description: "Iluminación tenue de interior con predominio de lámparas cálidas.",
+    apply: (base) => ({
+      ...base,
+      ambientColor: "#241b17",
+      ambientIntensity: 0.46,
+      sunAngle: 45,
+      sunColor: "#ffad5e",
+      sunIntensity: 0.4,
+      timeOfDay: 19.0,
+      shadowsEnabled: true,
+      shadowGlobalOpacity: 0.48,
+      gradientOverlayTop: "#161114",
+      gradientOverlayBottom: "#784828",
+      gradientOpacity: 0.24,
+      vignetteIntensity: 0.54,
+    }),
+  },
+  {
+    id: "dawn_mist",
+    name: "Amanecer con Bruma",
+    description: "Tonos rosados y azulados suaves de primera hora.",
+    apply: (base) => ({
+      ...base,
+      ambientColor: "#484a66",
+      ambientIntensity: 0.72,
+      sunAngle: 18,
+      sunColor: "#ffaa82",
+      sunIntensity: 0.75,
+      timeOfDay: 6.5,
+      shadowsEnabled: true,
+      shadowGlobalOpacity: 0.34,
+      gradientOverlayTop: "#314266",
+      gradientOverlayBottom: "#f2a488",
+      gradientOpacity: 0.22,
+      vignetteIntensity: 0.34,
+    }),
+  },
+];

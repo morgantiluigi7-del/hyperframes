@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.chrono/
+worlds/
+demo-output/
+*.tmp

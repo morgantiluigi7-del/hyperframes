@@ -1,0 +1,63 @@
+{
+  "apiVersion": "1.0",
+  "label": "IA: planos de cine alrededor del edificio y el paseante",
+  "commands": [
+    {
+      "op": "createBuilding",
+      "as": "casa",
+      "args": {
+        "assetId": "building_madrid_1919",
+        "position": [-8, 0, 0],
+        "rotation": [0, 90, 0],
+        "floors": 5,
+        "name": "Casa de la esquina"
+      }
+    },
+    {
+      "op": "createCharacter",
+      "as": "paseante",
+      "args": { "assetId": "man_suit_1919", "position": [-3, 0, -12], "name": "Paseante" }
+    },
+    {
+      "op": "animateEntity",
+      "args": {
+        "entityId": "$paseante",
+        "timelineName": "Paseo",
+        "keyframes": [
+          { "time": 0, "position": [-3, 0, -12] },
+          { "time": 10, "position": [-3, 0, 12] }
+        ]
+      }
+    },
+    {
+      "op": "createShot",
+      "args": { "type": "crane_up", "subjectId": "$casa", "name": "Grúa sobre la fachada" }
+    },
+    {
+      "op": "createShot",
+      "args": {
+        "type": "worms_eye",
+        "subjectId": "$casa",
+        "lens": 14,
+        "name": "Cámara subterránea"
+      }
+    },
+    {
+      "op": "createShot",
+      "args": {
+        "type": "tracking",
+        "subjectId": "$paseante",
+        "side": "left",
+        "name": "Seguimiento del paseante"
+      }
+    },
+    {
+      "op": "createShot",
+      "args": { "type": "dolly_zoom", "subjectId": "$paseante", "duration": 4, "name": "Vértigo" }
+    },
+    {
+      "op": "createCinematicSequence",
+      "args": { "subjectId": "$casa", "style": "epic", "name": "Apertura épica" }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "chrono-engine-2.5d",
+  "version": "1.0.0",
+  "description": "CHRONO ENGINE 2.5D — Motor gráfico cinematográfico ligero para mundos históricos y documentales (Testigo del Pasado)",
+  "keywords": [
+    "2.5d",
+    "cinematic",
+    "documentary",
+    "engine",
+    "history",
+    "pixijs",
+    "webgl"
+  ],
+  "license": "MIT",
+  "author": "Testigo del Pasado",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "export:mp4": "node scripts/export-mp4.mjs",
+    "world": "tsx scripts/world-cli.ts",
+    "world:server": "tsx server/main.ts",
+    "world:editor": "vite --open /world-editor.html",
+    "world:demo": "node scripts/demo-hybrid.mjs"
+  },
+  "dependencies": {
+    "@types/three": "^0.187.0",
+    "fflate": "^0.8.4",
+    "pixi.js": "^8.23.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "jsdom": "^31.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
