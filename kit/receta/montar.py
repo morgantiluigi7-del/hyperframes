@@ -12,12 +12,15 @@ Sale:  <proyecto>/<plan.salida> a 1080x1920, 30 fps, -14 LUFS aprox.
 plan.json (ver kit/receta/plan_plantilla.json):
   planos: lista de cortes EXPLÍCITOS, uno por frase/idea. Cada corte:
     desde, hasta   segundos en la voz
-    fuente         "c03" (clip) o "p03" (imagen fija, solo objetos/documentos)
+    fuente         "c03" o cualquier clips/<fuente>.mp4 (p. ej. gráfico "g01"); si no hay clip, la imagen planos/p03.png
     inicio         segundo del clip desde el que se usa (para sacar 2-3 encuadres de un clip)
     encuadre       1.0 normal · 1.2 cerrado · 1.4 muy cerrado (centrado en «foco_y», 0-1)
     entrada        "corte" seco · "barrido" lateral con desenfoque · "golpe" de zoom · "temblor"
     continuo       true solo para un movimiento de cámara que debe verse entero (dron inicial), hasta 5 s
     texto          la frase (solo documentación)
+  sonidos: efectos fijos [segundo, "audio/sfx/x.mp3", volumen, duración_máx (opcional)].
+  whoosh: {"archivo": "audio/sfx/whoosh.mp3", "volumen": 0.5}: suena solo en cada corte con
+    «barrido» (0,12 s antes del corte) y en los cortes que lleven "sfx_whoosh": true.
   Regla: nunca dos cortes seguidos con la misma fuente Y el mismo encuadre; «golpe» como mucho
   3 veces por vídeo; «barrido» solo en el bloque de exploración.
 """
@@ -84,7 +87,7 @@ for i, c in enumerate(CORTES):
     if entrada == "barrido":
         vf += ",gblur=sigma=28:sigmaV=0.01:enable='lt(t,0.17)'"
     f = c["fuente"]
-    if f.startswith("c") and os.path.exists(f"clips/{f}.mp4"):
+    if os.path.exists(f"clips/{f}.mp4"):
         src = ["-ss", f"{c.get('inicio', 0.0):.3f}", "-i", f"clips/{f}.mp4"]
     else:
         img = f"planos/p{f[1:]}.png"
@@ -165,6 +168,26 @@ if MUSICA:
     n += 1
 else:
     fx.append("[vkey]anullsink")
+# Efectos de sonido: los del plan + whoosh automático en cada barrido.
+SFX = [list(x) for x in plan.get("sonidos", [])]
+wh = plan.get("whoosh") or {}
+if wh.get("archivo"):
+    for c in CORTES:
+        if c.get("entrada") == "barrido" or c.get("sfx_whoosh"):
+            SFX.append([max(0.0, c["desde"] - 0.12), wh["archivo"], wh.get("volumen", 0.5), 1.2])
+k = 2 + (1 if MUSICA else 0)
+for j, efecto in enumerate(SFX):
+    t, archivo, vol = efecto[0], efecto[1], efecto[2]
+    dur = min(efecto[3] if len(efecto) > 3 else 6.0, END - t)
+    if not os.path.exists(archivo) or dur <= 0.05:
+        sys.exit(f"efecto de sonido que falta o fuera del vídeo: {archivo} en {t}")
+    k += 1
+    inputs += ["-i", archivo]
+    ms = int(t * 1000)
+    fx.append(f"[{k}]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{dur:.3f},"
+              f"afade=t=out:st={max(0, dur-0.4):.3f}:d=0.4,volume={vol},adelay={ms}|{ms}[s{j}]")
+    mezcla += f"[s{j}]"
+    n += 1
 fc = ";".join(fx) + (f";{mezcla}amix=inputs={n}:normalize=0:duration=first,apad,atrim=0:{END},"
                      "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,volume=4.6dB,alimiter=limit=0.84:level=false[aout]")
 

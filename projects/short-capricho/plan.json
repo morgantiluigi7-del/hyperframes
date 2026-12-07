@@ -368,7 +368,8 @@
    "encuadre": 1.0,
    "foco_y": 0.45,
    "entrada": "corte",
-   "texto": "Hasta el final de la guerra.  [GRÁFICO gratis: línea 1937 → 1939]"
+   "texto": "Hasta el final de la guerra.  [GRÁFICO gratis: línea 1937 → 1939]",
+   "sfx_whoosh": true
   },
   {
    "desde": 50.62,
@@ -398,7 +399,8 @@
    "encuadre": 1.0,
    "foco_y": 0.45,
    "entrada": "corte",
-   "texto": "Hasta 2016.  [GRÁFICO gratis: línea 1939 → 2016]"
+   "texto": "Hasta 2016.  [GRÁFICO gratis: línea 1939 → 2016]",
+   "sfx_whoosh": true
   },
   {
    "desde": 56.73,
@@ -440,5 +442,95 @@
    "entrada": "golpe",
    "texto": "¿Qué sitio oculto de Madrid quieres en la parte tres?"
   }
- ]
+ ],
+ "sonidos": [
+  [
+   3.9,
+   "audio/sfx/sirena.mp3",
+   1.6,
+   4.0
+  ],
+  [
+   9.55,
+   "audio/sfx/explosion.mp3",
+   0.7,
+   3.0
+  ],
+  [
+   14.95,
+   "audio/sfx/explosion.mp3",
+   0.45,
+   2.0
+  ],
+  [
+   15.6,
+   "audio/sfx/bombilla.mp3",
+   0.8,
+   1.2
+  ],
+  [
+   24.9,
+   "audio/sfx/patos.mp3",
+   0.35,
+   2.6
+  ],
+  [
+   29.2,
+   "audio/sfx/pala.mp3",
+   0.6,
+   0.8
+  ],
+  [
+   29.95,
+   "audio/sfx/pala.mp3",
+   0.5,
+   0.8
+  ],
+  [
+   34.25,
+   "audio/sfx/puerta.mp3",
+   0.8,
+   1.6
+  ],
+  [
+   36.1,
+   "audio/sfx/manivela.mp3",
+   0.45,
+   1.4
+  ],
+  [
+   39.95,
+   "audio/sfx/explosion.mp3",
+   0.6,
+   2.5
+  ],
+  [
+   43.5,
+   "audio/sfx/suspense.mp3",
+   0.6,
+   2.5
+  ],
+  [
+   45.7,
+   "audio/sfx/maquina.mp3",
+   0.7,
+   1.6
+  ],
+  [
+   52.6,
+   "audio/sfx/gotas.mp3",
+   0.45,
+   2.6
+  ],
+  [
+   56.7,
+   "audio/sfx/luces.mp3",
+   0.55,
+   1.5
+  ]
+ ],
+ "whoosh": {
+  "archivo": "audio/sfx/whoosh.mp3",
+  "volumen": 0.45
+ }
 }

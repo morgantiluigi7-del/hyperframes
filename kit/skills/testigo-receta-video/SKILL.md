@@ -15,7 +15,7 @@ Objetivo: que cada vídeo salga igual de bien y que **ningún error llegue a la 
 | Total | | **≈ 85, tope 95** |
 Cada clip de 5 s da 2-3 cortes (inicio distinto + encuadre distinto), así 14 clips llenan 30-35 cortes. Nada de modelos de 22-60 créditos salvo que Luis lo pida por escrito. **El tope por Short lo confirma Luis antes de empezar; si se va a superar, se para y se pregunta.**
 
-## Los 8 pasos (no se salta ninguno)
+## Los 9 pasos (no se salta ninguno)
 | # | Paso | Gasto | Control antes de seguir |
 |---|---|---|---|
 | 1 | Datos y fuentes (testigo-rigor-historico) | 0 | Tabla de datos con fuente; lo dudoso se marca o se quita |
@@ -25,7 +25,8 @@ Cada clip de 5 s da 2-3 cortes (inicio distinto + encuadre distinto), así 14 cl
 | 5 | Plan de planos `plan.json` + prompts (plantillas de abajo) | 0 | `montar.py` lo valida; **Luis ve la lista de planos** |
 | 6 | Imágenes en lotes de 6 | ≈ 15 | Hoja de contactos revisada con la lista de errores; **Luis aprueba la hoja** antes de animar |
 | 7 | Animación en lotes de 6 | ≈ 70 | Tira de 6 fotogramas por clip revisada; un clip malo se rehace 1 vez, si vuelve a fallar se resuelve en el montaje |
-| 8 | Montaje `python3 kit/receta/montar.py projects/<proyecto>` + música | 0 | −14 LUFS, revisión de fotogramas, vídeo a Luis; publicar solo con su «sí» |
+| 8 | Efectos de sonido (paso fijo, ver abajo) + gráficos gratis | 0 | 10-15 efectos colocados en `plan.json`; ninguno tapa la voz |
+| 9 | Montaje `python3 kit/receta/montar.py projects/<proyecto>` + música | 0 | −14 LUFS, revisión de fotogramas, vídeo a Luis; publicar solo con su «sí» |
 
 ## Plantilla de guion (150-165 palabras · 60-70 s · frases de 3-6 palabras)
 | Bloque | Segundos | Frases | Qué cuenta | Cámara (testigo-receta-cine) |
@@ -56,6 +57,16 @@ En `plan.json`: cada corte cambia de clip o de encuadre (1.0 / 1.2 / 1.4); `golp
 **Animación**: `model seedance_2_0_mini, duration 5, resolution 720p, bitrate_mode high, generate_audio false, genre <del bloque>`, texto = `Cinematic <movimiento del bloque>: <acción física concreta con causa y efecto>. Stylized 3D miniature, shallow depth of field.` Movimientos: A «slow drone descent», B «handheld shaky camera», C «slow push-in on his face», D «dolly forward tracking» o «crane down through the cutaway», E «slow noir dolly-in, single flickering light», F «slow floating drone glide», G «fast push-in to his face».
 **Música** (Gemini, en inglés, género Electronic; si no hay, Hip hop/Trap; nunca Pop/K-pop): `Create a <duración>-second instrumental track for a short historical mystery video about <tema>. 0–5 s: soft curious piano. 5 s: deep percussion and tense strings. <segundo del bloque D>: strong hit and faster driving rhythm. <segundo de E>: dark eerie tone. <segundo de F/G>: warm hopeful ending with a playful sting. No vocals, cinematic documentary style, punchy and modern for TikTok.`
 
+## Efectos de sonido (paso fijo, gratis con Higgsfield · Epidemic Sound)
+1. `search_sound_effects` con 1 búsqueda por momento del guion (en inglés: «air raid siren», «distant explosion», «metal door slam heavy», «light bulb switch», «shovel dig», «water drip cave», «typewriter», «eerie suspense hit», «whoosh»).
+2. `download_sound_effect` **una sola vez por sonido y vídeo** (la licencia cubre una pista en un vídeo; no reutilizar archivos de otro vídeo). Guardar en `audio/sfx/` (está en .gitignore: no se sube al repo). El servidor `pdn.epidemicsound.com` ya está permitido en el entorno.
+3. En `plan.json`: `"sonidos": [[segundo, "audio/sfx/x.mp3", volumen, duración_máx], …]` y `"whoosh": {"archivo": "audio/sfx/whoosh.mp3", "volumen": 0.45}` (suena solo en cada `barrido` y en los cortes con `"sfx_whoosh": true`, p. ej. los gráficos).
+4. Volúmenes de partida: explosión 0,45-0,7 · sirena 1,6 (viene muy baja) · puerta 0,8 · ambiente (patos, gotas) 0,35-0,45 · golpe de suspense 0,6. Un efecto por frase como mucho; el ambiente dura ≤ 2,6 s.
+Mapa típico: sirena al final del gancho · explosión en cada impacto · bombilla tras el susto · ambiente del lugar al presentarlo · herramienta al «cavan» · puerta pesada en la exploración · golpe de suspense antes del nombre en clave · máquina de escribir en el nombre en clave · gotas en el abandono · luces al reabrir.
+
+## Gráficos gratis
+Línea de tiempo (año que cuenta): `kit/receta/grafico_linea.py` con un fotograma del vídeo como fondo → `clips/g01.mp4`; 1-2 por vídeo en los saltos de fecha (fin de la guerra, reapertura). Coste 0.
+
 ## Revisión de imágenes (antes de animar)
 Rechazar y rehacer (0,75 cr) si: hay 2 Testigos o un extra con pajarita roja · el fondo no es el del lugar (p. ej. Gran Vía en El Capricho) · texto legible inventado · cara reconocible de persona real · objeto anacrónico · el Testigo no es 2D plano. Un texto correcto como «15 m» se acepta.
 
@@ -66,4 +77,6 @@ Rechazar y rehacer (0,75 cr) si: hay 2 Testigos o un extra con pajarita roja · 
 - 2026-12-07: voz de 76 s con guion de 16 frases largas → plantilla de 150-165 palabras en frases cortas; ajustar con `atempo` ≤ 1,1.
 - 2026-12-07: el modelo Seedance 2.0 completo a 1080p (60 cr) fue rechazado por el plan Plus aunque había saldo → no planificar con él.
 - 2026-12-07: Higgsfield rechaza más de 6 trabajos a la vez y a veces responde «Out of credits» por la cola; esperar a que acaben y reenviar, sin duplicar.
+- 2026-12-07: el proxy bloqueaba `pdn.epidemicsound.com` y los sonidos no bajaban → ya añadido al entorno; si vuelve a fallar con 403, pedir añadir ese servidor.
+- 2026-12-07: los efectos de Epidemic tienen licencia por vídeo → nunca subirlos al repo ni copiarlos a otro proyecto.
 - 2026-12-06 · Vantyx: carteles tapando caras → carteles de cifras a y=520 o y=1150 y revisar fotogramas.
