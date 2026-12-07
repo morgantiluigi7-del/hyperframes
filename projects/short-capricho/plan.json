@@ -1,6 +1,6 @@
 {
  "titulo": "Madrid oculto · parte 2 — El búnker de El Capricho",
- "salida": "salida/capricho-bunker-receta.mp4",
+ "salida": "salida/capricho-bunker-v3.mp4",
  "insignia": "MADRID OCULTO · PARTE 2",
  "musica": {
   "archivo": "audio/musica.mp3",
@@ -8,44 +8,59 @@
   "volumen": 0.22
  },
  "impactos": [
-  13.85,
-  36.45,
-  42.6
+  9.6,
+  15.0,
+  34.3,
+  40.0
  ],
  "carteles": [
   [
-   9.8,
-   12.6,
+   4.5,
+   7.3,
    "1937",
-   "Guerra Civil · Madrid cercada",
+   "Guerra Civil",
    520
   ],
   [
-   31.45,
-   33.95,
+   30.62,
+   31.78,
    "−15 METROS",
    "",
    520
   ],
   [
-   33.95,
-   36.4,
+   31.78,
+   33.74,
    "2.000 m²",
    "de galerías",
    520
   ],
   [
-   44.95,
-   47.2,
+   37.38,
+   39.42,
+   "200",
+   "personas",
+   520
+  ],
+  [
+   41.02,
+   43.56,
+   "100 KG",
+   "bombas que aguanta",
+   520
+  ],
+  [
+   44.62,
+   45.74,
    "POSICIÓN JACA",
    "nombre en clave",
    1150
   ],
   [
-   57.9,
-   61.55,
-   "2016",
-   "visitas guiadas gratis",
+   58.4,
+   59.13,
+   "GRATIS",
+   "",
    520
   ]
  ],
@@ -64,335 +79,366 @@
  "clave": [
   "búnker",
   "jardín",
-  "guerra",
-  "bombardean",
+  "bombas",
+  "sótano",
+  "impacto",
+  "rarísima",
   "esconderse",
+  "duquesa",
+  "patos",
+  "cavan",
   "quince",
   "galerías",
-  "estancas",
-  "bombas",
+  "acero",
+  "doscientas",
+  "cien",
   "jaca",
-  "abandonado",
+  "oscuras",
   "gratis",
-  "pisas",
+  "debajo",
   "tres"
  ],
  "planos": [
   {
    "desde": 0.0,
-   "hasta": 4.9,
-   "fuente": "c01",
-   "inicio": 0.0,
+   "hasta": 4.44,
+   "fuente": "c19",
+   "inicio": 0,
    "encuadre": 1.0,
-   "foco_y": 0.42,
+   "foco_y": 0.45,
    "entrada": "corte",
+   "texto": "Este jardín es precioso. Y debajo… hay un búnker.  [NUEVO dron sin Testigo cayendo]",
    "continuo": true
   },
   {
-   "desde": 4.9,
-   "hasta": 7.3,
-   "fuente": "c02",
-   "inicio": 0.0,
+   "desde": 4.44,
+   "hasta": 7.34,
+   "fuente": "c03",
+   "inicio": 0,
    "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "corte"
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Madrid, 1937."
   },
   {
-   "desde": 7.3,
-   "hasta": 9.7,
-   "fuente": "c02",
-   "inicio": 2.4,
+   "desde": 7.34,
+   "hasta": 8.95,
+   "fuente": "c03",
+   "inicio": 2.2,
    "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
+   "foco_y": 0.3,
+   "entrada": "corte",
+   "texto": "La ciudad está rodeada."
   },
   {
-   "desde": 9.7,
-   "hasta": 11.35,
+   "desde": 8.95,
+   "hasta": 10.4,
    "fuente": "c03",
-   "inicio": 0.0,
+   "inicio": 3.0,
    "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "temblor"
+   "foco_y": 0.45,
+   "entrada": "temblor",
+   "texto": "Cada día caen bombas."
   },
   {
-   "desde": 11.35,
-   "hasta": 13.0,
-   "fuente": "c03",
-   "inicio": 1.65,
-   "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 13.0,
-   "hasta": 14.65,
-   "fuente": "c03",
-   "inicio": 3.3,
-   "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 14.65,
-   "hasta": 16.82,
+   "desde": 10.4,
+   "hasta": 13.09,
    "fuente": "c04",
-   "inicio": 0.0,
+   "inicio": 0,
    "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "temblor"
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Y el mando que la defiende… trabaja en un sótano."
   },
   {
-   "desde": 16.82,
-   "hasta": 19.0,
+   "desde": 13.09,
+   "hasta": 14.4,
    "fuente": "c04",
-   "inicio": 2.17,
-   "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
+   "inicio": 2.5,
+   "encuadre": 1.3,
+   "foco_y": 0.4,
+   "entrada": "corte",
+   "texto": "En pleno centro."
   },
   {
-   "desde": 19.0,
-   "hasta": 20.93,
+   "desde": 14.4,
+   "hasta": 16.0,
+   "fuente": "c20",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "temblor",
+   "texto": "Un impacto… y se acabó.  [NUEVO primer plano asustado]"
+  },
+  {
+   "desde": 16.0,
+   "hasta": 18.98,
    "fuente": "c05",
-   "inicio": 0.0,
+   "inicio": 0,
    "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "golpe"
+   "foco_y": 0.45,
+   "entrada": "golpe",
+   "texto": "Así que alguien tiene una idea rarísima."
   },
   {
-   "desde": 20.93,
-   "hasta": 22.85,
-   "fuente": "c05",
-   "inicio": 1.93,
+   "desde": 18.98,
+   "hasta": 21.24,
+   "fuente": "c21",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Esconderse… bajo un jardín.  [NUEVO primer plano señalando el suelo]"
+  },
+  {
+   "desde": 21.24,
+   "hasta": 22.4,
+   "fuente": "c06",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Y no uno cualquiera."
+  },
+  {
+   "desde": 22.4,
+   "hasta": 23.42,
+   "fuente": "c19",
+   "inicio": 0,
    "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "El Capricho.  (vista aérea del dron)"
   },
   {
-   "desde": 22.85,
-   "hasta": 25.03,
+   "desde": 23.42,
+   "hasta": 24.87,
    "fuente": "c06",
-   "inicio": 0.0,
-   "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 25.03,
-   "hasta": 27.22,
-   "fuente": "c06",
-   "inicio": 2.18,
+   "inicio": 2.0,
    "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
+   "foco_y": 0.4,
+   "entrada": "corte",
+   "texto": "El jardín de una duquesa."
   },
   {
-   "desde": 27.22,
-   "hasta": 29.4,
+   "desde": 24.87,
+   "hasta": 27.42,
    "fuente": "c06",
-   "inicio": 4.37,
+   "inicio": 4.0,
    "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "corte"
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Palacio, lago… y patos."
   },
   {
-   "desde": 29.4,
-   "hasta": 31.4,
+   "desde": 27.42,
+   "hasta": 28.8,
    "fuente": "c07",
-   "inicio": 0.0,
+   "inicio": 0,
    "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "corte"
+   "foco_y": 0.4,
+   "entrada": "barrido",
+   "texto": "Arriba, la gente pasea."
   },
   {
-   "desde": 31.4,
-   "hasta": 32.67,
+   "desde": 28.8,
+   "hasta": 30.62,
+   "fuente": "c07",
+   "inicio": 3.0,
+   "encuadre": 1.15,
+   "foco_y": 0.6,
+   "entrada": "corte",
+   "texto": "Abajo… cavan."
+  },
+  {
+   "desde": 30.62,
+   "hasta": 31.78,
    "fuente": "c08",
-   "inicio": 0.0,
+   "inicio": 1.0,
    "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "barrido"
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Quince metros."
   },
   {
-   "desde": 32.67,
-   "hasta": 33.95,
-   "fuente": "c08",
-   "inicio": 1.28,
-   "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 33.95,
-   "hasta": 35.17,
+   "desde": 31.78,
+   "hasta": 33.74,
    "fuente": "c09",
-   "inicio": 0.0,
+   "inicio": 1.0,
    "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "barrido"
+   "foco_y": 0.45,
+   "entrada": "barrido",
+   "texto": "Dos mil metros cuadrados de galerías."
   },
   {
-   "desde": 35.17,
-   "hasta": 36.4,
-   "fuente": "c09",
-   "inicio": 1.22,
-   "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 36.4,
-   "hasta": 37.6,
+   "desde": 33.74,
+   "hasta": 34.98,
    "fuente": "c10",
-   "inicio": 0.0,
+   "inicio": 0,
    "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "barrido"
+   "foco_y": 0.45,
+   "entrada": "barrido",
+   "texto": "Puertas de acero."
   },
   {
-   "desde": 37.6,
-   "hasta": 38.98,
+   "desde": 34.98,
+   "hasta": 36.15,
    "fuente": "c11",
-   "inicio": 0.0,
-   "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "barrido"
-  },
-  {
-   "desde": 38.98,
-   "hasta": 40.35,
-   "fuente": "c11",
-   "inicio": 1.38,
+   "inicio": 0,
    "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 40.35,
-   "hasta": 42.62,
-   "fuente": "c12",
-   "inicio": 0.0,
-   "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "temblor"
-  },
-  {
-   "desde": 42.62,
-   "hasta": 44.9,
-   "fuente": "c12",
-   "inicio": 2.27,
-   "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 44.9,
-   "hasta": 47.2,
-   "fuente": "c13",
-   "inicio": 0.0,
-   "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 47.2,
-   "hasta": 49.5,
-   "fuente": "c14",
-   "inicio": 0.0,
-   "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 49.5,
-   "hasta": 51.8,
-   "fuente": "c14",
-   "inicio": 2.3,
-   "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 51.8,
-   "hasta": 54.1,
-   "fuente": "c15",
-   "inicio": 0.0,
-   "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 54.1,
-   "hasta": 56.4,
-   "fuente": "c15",
-   "inicio": 2.3,
-   "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 56.4,
-   "hasta": 58.12,
-   "fuente": "c16",
-   "inicio": 0.0,
-   "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 58.12,
-   "hasta": 59.83,
-   "fuente": "c16",
-   "inicio": 1.72,
-   "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 59.83,
-   "hasta": 61.55,
-   "fuente": "c16",
-   "inicio": 3.43,
-   "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 61.55,
-   "hasta": 63.8,
-   "fuente": "c17",
-   "inicio": 0.0,
-   "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 63.8,
-   "hasta": 66.05,
-   "fuente": "c17",
-   "inicio": 2.25,
-   "encuadre": 1.25,
-   "foco_y": 0.42,
-   "entrada": "corte"
-  },
-  {
-   "desde": 66.05,
-   "hasta": 67.82,
-   "fuente": "c18",
-   "inicio": 0.0,
-   "encuadre": 1.0,
-   "foco_y": 0.42,
-   "entrada": "golpe"
-  },
-  {
-   "desde": 67.82,
-   "hasta": 69.6,
-   "fuente": "c18",
-   "inicio": 1.77,
-   "encuadre": 1.12,
    "foco_y": 0.35,
-   "entrada": "corte"
+   "entrada": "barrido",
+   "texto": "Depósitos de agua."
+  },
+  {
+   "desde": 36.15,
+   "hasta": 37.38,
+   "fuente": "c11",
+   "inicio": 2.5,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Aire con bombas."
+  },
+  {
+   "desde": 37.38,
+   "hasta": 39.42,
+   "fuente": "c12",
+   "inicio": 3.0,
+   "encuadre": 1.3,
+   "foco_y": 0.75,
+   "entrada": "corte",
+   "texto": "Sitio para doscientas personas."
+  },
+  {
+   "desde": 39.42,
+   "hasta": 41.02,
+   "fuente": "c12",
+   "inicio": 0.3,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "temblor",
+   "texto": "Arriba caen las bombas."
+  },
+  {
+   "desde": 41.02,
+   "hasta": 43.56,
+   "fuente": "c12",
+   "inicio": 3.8,
+   "encuadre": 1.15,
+   "foco_y": 0.6,
+   "entrada": "corte",
+   "texto": "Abajo… aguanta hasta las de cien kilos."
+  },
+  {
+   "desde": 43.56,
+   "hasta": 45.74,
+   "fuente": "c13",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Nombre en clave: Posición Jaca."
+  },
+  {
+   "desde": 45.74,
+   "hasta": 47.56,
+   "fuente": "c14",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Aquí manda el general Miaja."
+  },
+  {
+   "desde": 47.56,
+   "hasta": 49.16,
+   "fuente": "c14",
+   "inicio": 2.5,
+   "encuadre": 1.25,
+   "foco_y": 0.4,
+   "entrada": "corte",
+   "texto": "Después, el coronel Casado."
+  },
+  {
+   "desde": 49.16,
+   "hasta": 50.62,
+   "fuente": "g01",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Hasta el final de la guerra.  [GRÁFICO gratis: línea 1937 → 1939]"
+  },
+  {
+   "desde": 50.62,
+   "hasta": 52.58,
+   "fuente": "c15",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Y luego… nadie se acuerda."
+  },
+  {
+   "desde": 52.58,
+   "hasta": 55.2,
+   "fuente": "c15",
+   "inicio": 2.2,
+   "encuadre": 1.3,
+   "foco_y": 0.6,
+   "entrada": "corte",
+   "texto": "Años a oscuras. Agua. Polvo."
+  },
+  {
+   "desde": 55.2,
+   "hasta": 56.73,
+   "fuente": "g02",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Hasta 2016.  [GRÁFICO gratis: línea 1939 → 2016]"
+  },
+  {
+   "desde": 56.73,
+   "hasta": 59.13,
+   "fuente": "c16",
+   "inicio": 1.0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Lo restauran. Y lo abren. Gratis."
+  },
+  {
+   "desde": 59.13,
+   "hasta": 61.4,
+   "fuente": "c17",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "texto": "Así que la próxima vez que pises un jardín bonito…"
+  },
+  {
+   "desde": 61.4,
+   "hasta": 63.49,
+   "fuente": "c17",
+   "inicio": 3.0,
+   "encuadre": 1.15,
+   "foco_y": 0.65,
+   "entrada": "corte",
+   "texto": "…piensa qué hay debajo."
+  },
+  {
+   "desde": 63.49,
+   "hasta": 66.1,
+   "fuente": "c18",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.4,
+   "entrada": "golpe",
+   "texto": "¿Qué sitio oculto de Madrid quieres en la parte tres?"
   }
  ]
 }

@@ -1,927 +1,847 @@
 [
 {
-"text": "¿Ves",
-"start": 0.218,
-"end": 0.436
-},
-{
-"text": "este",
-"start": 0.545,
-"end": 0.655
+"text": "Este",
+"start": 0.073,
+"end": 0.291
 },
 {
 "text": "jardín",
-"start": 0.727,
-"end": 1.091
+"start": 0.364,
+"end": 0.8
 },
 {
-"text": "tan",
-"start": 1.236,
-"end": 1.455
+"text": "es",
+"start": 0.909,
+"end": 1.018
 },
 {
-"text": "bonito?",
-"start": 1.527,
-"end": 2.255
+"text": "precioso.",
+"start": 1.091,
+"end": 2.073
 },
 {
-"text": "Debajo",
-"start": 2.691,
-"end": 3.127
+"text": "Y",
+"start": 2.444,
+"end": 2.473
 },
 {
-"text": "hay",
-"start": 3.273,
+"text": "debajo…",
+"start": 2.582,
 "end": 3.418
 },
 {
-"text": "un",
-"start": 3.491,
-"end": 3.564
-},
-{
-"text": "búnker",
-"start": 3.636,
-"end": 4.0
-},
-{
-"text": "de",
-"start": 4.036,
-"end": 4.073
-},
-{
-"text": "guerra.",
-"start": 4.145,
-"end": 4.655
-},
-{
-"text": "Madrid",
-"start": 5.018,
-"end": 5.309
-},
-{
-"text": "oculto,",
-"start": 5.382,
-"end": 5.891
-},
-{
-"text": "parte",
-"start": 6.0,
-"end": 6.182
-},
-{
-"text": "dos.",
-"start": 6.255,
-"end": 6.836
-},
-{
-"text": "Después",
-"start": 6.945,
-"end": 7.2
-},
-{
-"text": "de",
-"start": 7.236,
-"end": 7.273
-},
-{
-"text": "Chamberí…",
-"start": 7.345,
-"end": 8.0
-},
-{
-"text": "bajamos",
-"start": 8.036,
-"end": 8.509
-},
-{
-"text": "todavía",
-"start": 8.582,
-"end": 9.018
-},
-{
-"text": "más.",
-"start": 9.091,
-"end": 9.564
-},
-{
-"text": "Mil",
-"start": 9.818,
-"end": 9.891
-},
-{
-"text": "novecientos",
-"start": 9.964,
-"end": 10.473
-},
-{
-"text": "treinta",
-"start": 10.545,
-"end": 10.764
-},
-{
-"text": "y",
-"start": 10.812,
-"end": 10.861
-},
-{
-"text": "siete.",
-"start": 10.909,
-"end": 11.491
-},
-{
-"text": "Guerra",
-"start": 11.564,
-"end": 11.782
-},
-{
-"text": "Civil.",
-"start": 11.855,
-"end": 12.436
-},
-{
-"text": "Madrid",
-"start": 12.655,
-"end": 12.945
-},
-{
-"text": "está",
-"start": 13.018,
-"end": 13.127
-},
-{
-"text": "cercada",
-"start": 13.164,
-"end": 13.6
-},
-{
-"text": "y",
-"start": 13.636,
-"end": 13.673
-},
-{
-"text": "la",
-"start": 13.709,
-"end": 13.745
-},
-{
-"text": "bombardean.",
-"start": 13.818,
-"end": 14.582
-},
-{
-"text": "El",
-"start": 14.764,
-"end": 14.836
-},
-{
-"text": "mando",
-"start": 14.909,
-"end": 15.127
-},
-{
-"text": "que",
-"start": 15.164,
-"end": 15.2
-},
-{
-"text": "la",
-"start": 15.236,
-"end": 15.273
-},
-{
-"text": "defiende",
-"start": 15.345,
-"end": 15.709
-},
-{
-"text": "trabaja",
-"start": 15.782,
-"end": 16.073
-},
-{
-"text": "en",
-"start": 16.145,
-"end": 16.218
-},
-{
-"text": "los",
-"start": 16.291,
-"end": 16.364
-},
-{
-"text": "sótanos",
-"start": 16.4,
-"end": 16.727
-},
-{
-"text": "de",
-"start": 16.764,
-"end": 16.8
-},
-{
-"text": "Hacienda.",
-"start": 16.848,
-"end": 17.418
-},
-{
-"text": "Demasiado",
-"start": 17.789,
-"end": 18.109
-},
-{
-"text": "expuesto.",
-"start": 18.182,
-"end": 18.764
-},
-{
-"text": "¿Solución?",
-"start": 19.118,
-"end": 19.891
-},
-{
-"text": "Esconderse…",
-"start": 20.32,
-"end": 21.236
-},
-{
-"text": "debajo",
-"start": 21.345,
-"end": 21.673
-},
-{
-"text": "de",
-"start": 21.745,
-"end": 21.818
+"text": "hay",
+"start": 3.527,
+"end": 3.636
 },
 {
 "text": "un",
-"start": 21.891,
-"end": 21.964
+"start": 3.709,
+"end": 3.855
 },
 {
-"text": "jardín.",
-"start": 22.036,
-"end": 22.473
+"text": "búnker.",
+"start": 3.891,
+"end": 4.436
 },
 {
-"text": "El",
-"start": 22.957,
-"end": 22.982
-},
-{
-"text": "Capricho:",
-"start": 23.055,
-"end": 23.782
-},
-{
-"text": "el",
-"start": 23.855,
-"end": 23.927
-},
-{
-"text": "jardín",
-"start": 24.0,
-"end": 24.291
-},
-{
-"text": "romántico",
-"start": 24.364,
-"end": 24.8
-},
-{
-"text": "de",
-"start": 24.873,
-"end": 24.909
-},
-{
-"text": "la",
-"start": 24.945,
-"end": 24.982
-},
-{
-"text": "duquesa",
-"start": 25.018,
-"end": 25.345
-},
-{
-"text": "de",
-"start": 25.382,
-"end": 25.418
-},
-{
-"text": "Osuna,",
-"start": 25.455,
-"end": 25.891
-},
-{
-"text": "del",
-"start": 25.964,
-"end": 26.036
-},
-{
-"text": "siglo",
-"start": 26.109,
-"end": 26.327
-},
-{
-"text": "dieciocho.",
-"start": 26.4,
-"end": 27.273
-},
-{
-"text": "Palacio,",
-"start": 27.345,
-"end": 27.927
-},
-{
-"text": "lago",
-"start": 28.0,
-"end": 28.364
-},
-{
-"text": "y",
-"start": 28.436,
-"end": 28.509
-},
-{
-"text": "estatuas.",
-"start": 28.618,
-"end": 29.309
-},
-{
-"text": "Arriba,",
-"start": 29.527,
-"end": 30.0
-},
-{
-"text": "patos",
-"start": 30.109,
-"end": 30.473
-},
-{
-"text": "y",
-"start": 30.545,
-"end": 30.582
-},
-{
-"text": "paseos.",
-"start": 30.618,
-"end": 31.273
-},
-{
-"text": "Abajo…",
-"start": 31.491,
-"end": 32.218
-},
-{
-"text": "excavan",
-"start": 32.327,
-"end": 32.655
-},
-{
-"text": "a",
-"start": 32.691,
-"end": 32.727
-},
-{
-"text": "unos",
-"start": 32.836,
-"end": 32.945
-},
-{
-"text": "quince",
-"start": 33.018,
-"end": 33.236
-},
-{
-"text": "metros.",
-"start": 33.309,
-"end": 33.818
-},
-{
-"text": "Unos",
-"start": 34.036,
-"end": 34.255
-},
-{
-"text": "dos",
-"start": 34.327,
-"end": 34.4
+"text": "Madrid,",
+"start": 4.945,
+"end": 5.527
 },
 {
 "text": "mil",
-"start": 34.545,
-"end": 34.618
+"start": 5.6,
+"end": 5.673
 },
 {
-"text": "metros",
-"start": 34.691,
-"end": 34.982
+"text": "novecientos",
+"start": 5.745,
+"end": 6.255
 },
 {
-"text": "cuadrados",
-"start": 35.055,
-"end": 35.418
+"text": "treinta",
+"start": 6.327,
+"end": 6.545
 },
 {
-"text": "de",
-"start": 35.491,
-"end": 35.527
+"text": "y",
+"start": 6.582,
+"end": 6.618
 },
 {
-"text": "galerías.",
-"start": 35.564,
-"end": 36.291
+"text": "siete.",
+"start": 6.655,
+"end": 7.345
 },
 {
-"text": "Puertas",
-"start": 36.497,
-"end": 36.8
+"text": "La",
+"start": 7.382,
+"end": 7.418
 },
 {
-"text": "estancas.",
-"start": 36.873,
-"end": 37.564
+"text": "ciudad",
+"start": 7.491,
+"end": 7.855
 },
 {
-"text": "Depósitos",
-"start": 37.673,
-"end": 38.109
+"text": "está",
+"start": 7.927,
+"end": 8.073
 },
 {
-"text": "de",
-"start": 38.182,
-"end": 38.255
+"text": "rodeada.",
+"start": 8.145,
+"end": 8.945
 },
 {
-"text": "agua.",
-"start": 38.327,
-"end": 38.618
+"text": "Cada",
+"start": 8.994,
+"end": 9.091
 },
 {
-"text": "Ventilación",
-"start": 38.836,
-"end": 39.418
+"text": "día",
+"start": 9.164,
+"end": 9.382
 },
 {
-"text": "con",
-"start": 39.491,
-"end": 39.636
+"text": "caen",
+"start": 9.455,
+"end": 9.673
 },
 {
 "text": "bombas.",
-"start": 39.709,
-"end": 40.291
+"start": 9.782,
+"end": 10.4
 },
 {
-"text": "Sitio",
-"start": 40.436,
-"end": 40.727
-},
-{
-"text": "para",
-"start": 40.8,
-"end": 40.873
-},
-{
-"text": "unas",
-"start": 40.945,
-"end": 41.164
-},
-{
-"text": "doscientas",
-"start": 41.273,
-"end": 41.6
-},
-{
-"text": "personas…",
-"start": 41.673,
-"end": 42.4
-},
-{
-"text": "y",
-"start": 42.436,
-"end": 42.473
-},
-{
-"text": "aguanta",
-"start": 42.582,
-"end": 42.909
-},
-{
-"text": "bombas",
-"start": 43.018,
-"end": 43.273
-},
-{
-"text": "de",
-"start": 43.309,
-"end": 43.345
-},
-{
-"text": "hasta",
-"start": 43.382,
-"end": 43.564
-},
-{
-"text": "cien",
-"start": 43.709,
-"end": 43.855
-},
-{
-"text": "kilos.",
-"start": 44.0,
-"end": 44.582
-},
-{
-"text": "Nombre",
-"start": 44.982,
-"end": 45.018
-},
-{
-"text": "en",
-"start": 45.091,
-"end": 45.164
-},
-{
-"text": "clave:",
-"start": 45.236,
-"end": 45.818
-},
-{
-"text": "Posición",
-"start": 45.891,
-"end": 46.327
-},
-{
-"text": "Jaca.",
-"start": 46.4,
-"end": 46.945
-},
-{
-"text": "Desde",
-"start": 47.302,
-"end": 47.345
-},
-{
-"text": "aquí",
-"start": 47.418,
-"end": 47.564
-},
-{
-"text": "manda",
-"start": 47.636,
-"end": 47.855
+"text": "Y",
+"start": 10.436,
+"end": 10.473
 },
 {
 "text": "el",
-"start": 47.891,
-"end": 47.927
+"start": 10.509,
+"end": 10.545
 },
 {
-"text": "general",
-"start": 48.0,
-"end": 48.291
+"text": "mando",
+"start": 10.618,
+"end": 10.836
 },
 {
-"text": "Miaja…",
-"start": 48.327,
-"end": 48.945
+"text": "que",
+"start": 10.873,
+"end": 10.909
+},
+{
+"text": "la",
+"start": 10.982,
+"end": 11.018
+},
+{
+"text": "defiende…",
+"start": 11.055,
+"end": 11.782
+},
+{
+"text": "trabaja",
+"start": 11.818,
+"end": 12.145
+},
+{
+"text": "en",
+"start": 12.182,
+"end": 12.218
+},
+{
+"text": "un",
+"start": 12.291,
+"end": 12.364
+},
+{
+"text": "sótano.",
+"start": 12.4,
+"end": 13.091
+},
+{
+"text": "En",
+"start": 13.2,
+"end": 13.309
+},
+{
+"text": "pleno",
+"start": 13.382,
+"end": 13.6
+},
+{
+"text": "centro.",
+"start": 13.673,
+"end": 14.4
+},
+{
+"text": "Un",
+"start": 14.473,
+"end": 14.545
+},
+{
+"text": "impacto…",
+"start": 14.764,
+"end": 15.418
 },
 {
 "text": "y",
-"start": 48.97,
-"end": 48.994
+"start": 15.455,
+"end": 15.491
 },
 {
-"text": "después",
-"start": 49.018,
+"text": "se",
+"start": 15.564,
+"end": 15.636
+},
+{
+"text": "acabó.",
+"start": 15.709,
+"end": 16.0
+},
+{
+"text": "Así",
+"start": 16.436,
+"end": 16.655
+},
+{
+"text": "que",
+"start": 16.727,
+"end": 16.8
+},
+{
+"text": "alguien",
+"start": 16.873,
+"end": 17.091
+},
+{
+"text": "tiene",
+"start": 17.236,
+"end": 17.455
+},
+{
+"text": "una",
+"start": 17.527,
+"end": 17.6
+},
+{
+"text": "idea",
+"start": 17.673,
+"end": 17.964
+},
+{
+"text": "rarísima.",
+"start": 18.036,
+"end": 18.982
+},
+{
+"text": "Esconderse…",
+"start": 19.091,
+"end": 20.0
+},
+{
+"text": "bajo",
+"start": 20.036,
+"end": 20.291
+},
+{
+"text": "un",
+"start": 20.364,
+"end": 20.436
+},
+{
+"text": "jardín.",
+"start": 20.509,
+"end": 21.236
+},
+{
+"text": "Y",
+"start": 21.361,
+"end": 21.382
+},
+{
+"text": "no",
+"start": 21.455,
+"end": 21.527
+},
+{
+"text": "uno",
+"start": 21.6,
+"end": 21.745
+},
+{
+"text": "cualquiera.",
+"start": 21.782,
+"end": 22.4
+},
+{
+"text": "El",
+"start": 22.545,
+"end": 22.691
+},
+{
+"text": "Capricho.",
+"start": 22.764,
+"end": 23.418
+},
+{
+"text": "El",
+"start": 23.564,
+"end": 23.636
+},
+{
+"text": "jardín",
+"start": 23.709,
+"end": 24.0
+},
+{
+"text": "de",
+"start": 24.073,
+"end": 24.145
+},
+{
+"text": "una",
+"start": 24.218,
+"end": 24.364
+},
+{
+"text": "duquesa.",
+"start": 24.436,
+"end": 24.873
+},
+{
+"text": "Palacio,",
+"start": 25.164,
+"end": 25.891
+},
+{
+"text": "lago…",
+"start": 25.964,
+"end": 26.618
+},
+{
+"text": "y",
+"start": 26.655,
+"end": 26.691
+},
+{
+"text": "patos.",
+"start": 26.764,
+"end": 27.418
+},
+{
+"text": "Arriba,",
+"start": 27.491,
+"end": 27.927
+},
+{
+"text": "la",
+"start": 27.964,
+"end": 28.0
+},
+{
+"text": "gente",
+"start": 28.073,
+"end": 28.291
+},
+{
+"text": "pasea.",
+"start": 28.364,
+"end": 28.8
+},
+{
+"text": "Abajo…",
+"start": 29.207,
+"end": 29.891
+},
+{
+"text": "cavan.",
+"start": 29.927,
+"end": 30.618
+},
+{
+"text": "Quince",
+"start": 30.655,
+"end": 30.982
+},
+{
+"text": "metros.",
+"start": 31.055,
+"end": 31.782
+},
+{
+"text": "Dos",
+"start": 31.975,
+"end": 32.0
+},
+{
+"text": "mil",
+"start": 32.145,
+"end": 32.218
+},
+{
+"text": "metros",
+"start": 32.291,
+"end": 32.582
+},
+{
+"text": "cuadrados",
+"start": 32.655,
+"end": 33.018
+},
+{
+"text": "de",
+"start": 33.091,
+"end": 33.127
+},
+{
+"text": "galerías.",
+"start": 33.164,
+"end": 33.745
+},
+{
+"text": "Puertas",
+"start": 33.964,
+"end": 34.327
+},
+{
+"text": "de",
+"start": 34.364,
+"end": 34.4
+},
+{
+"text": "acero.",
+"start": 34.473,
+"end": 34.982
+},
+{
+"text": "Depósitos",
+"start": 35.091,
+"end": 35.491
+},
+{
+"text": "de",
+"start": 35.564,
+"end": 35.636
+},
+{
+"text": "agua.",
+"start": 35.782,
+"end": 36.145
+},
+{
+"text": "Aire",
+"start": 36.218,
+"end": 36.436
+},
+{
+"text": "con",
+"start": 36.509,
+"end": 36.655
+},
+{
+"text": "bombas.",
+"start": 36.727,
+"end": 37.382
+},
+{
+"text": "Sitio",
+"start": 37.491,
+"end": 37.745
+},
+{
+"text": "para",
+"start": 37.818,
+"end": 37.964
+},
+{
+"text": "doscientas",
+"start": 38.073,
+"end": 38.545
+},
+{
+"text": "personas.",
+"start": 38.618,
+"end": 39.418
+},
+{
+"text": "Arriba",
+"start": 39.539,
+"end": 39.782
+},
+{
+"text": "caen",
+"start": 39.927,
+"end": 40.145
+},
+{
+"text": "las",
+"start": 40.218,
+"end": 40.291
+},
+{
+"text": "bombas.",
+"start": 40.4,
+"end": 41.018
+},
+{
+"text": "Abajo…",
+"start": 41.143,
+"end": 41.673
+},
+{
+"text": "aguanta",
+"start": 41.782,
+"end": 42.109
+},
+{
+"text": "hasta",
+"start": 42.182,
+"end": 42.327
+},
+{
+"text": "las",
+"start": 42.4,
+"end": 42.473
+},
+{
+"text": "de",
+"start": 42.545,
+"end": 42.618
+},
+{
+"text": "cien",
+"start": 42.691,
+"end": 42.836
+},
+{
+"text": "kilos.",
+"start": 42.909,
+"end": 43.564
+},
+{
+"text": "Nombre",
+"start": 43.636,
+"end": 43.855
+},
+{
+"text": "en",
+"start": 43.891,
+"end": 43.927
+},
+{
+"text": "clave:",
+"start": 44.0,
+"end": 44.509
+},
+{
+"text": "Posición",
+"start": 44.618,
+"end": 45.018
+},
+{
+"text": "Jaca.",
+"start": 45.164,
+"end": 45.745
+},
+{
+"text": "Aquí",
+"start": 45.818,
+"end": 46.036
+},
+{
+"text": "manda",
+"start": 46.182,
+"end": 46.4
+},
+{
+"text": "el",
+"start": 46.436,
+"end": 46.473
+},
+{
+"text": "general",
+"start": 46.545,
+"end": 46.836
+},
+{
+"text": "Miaja.",
+"start": 46.909,
+"end": 47.564
+},
+{
+"text": "Después,",
+"start": 47.636,
+"end": 48.073
+},
+{
+"text": "el",
+"start": 48.109,
+"end": 48.145
+},
+{
+"text": "coronel",
+"start": 48.218,
+"end": 48.509
+},
+{
+"text": "Casado.",
+"start": 48.582,
+"end": 49.164
+},
+{
+"text": "Hasta",
+"start": 49.2,
 "end": 49.382
 },
 {
 "text": "el",
 "start": 49.455,
-"end": 49.527
-},
-{
-"text": "coronel",
-"start": 49.6,
-"end": 49.891
-},
-{
-"text": "Casado,",
-"start": 49.964,
-"end": 50.4
-},
-{
-"text": "hasta",
-"start": 50.436,
-"end": 50.618
-},
-{
-"text": "el",
-"start": 50.691,
-"end": 50.764
+"end": 49.491
 },
 {
 "text": "final",
-"start": 50.836,
-"end": 51.055
+"start": 49.527,
+"end": 49.818
 },
 {
 "text": "de",
-"start": 51.091,
-"end": 51.127
+"start": 49.855,
+"end": 49.891
 },
 {
 "text": "la",
-"start": 51.2,
-"end": 51.236
+"start": 49.964,
+"end": 50.0
 },
 {
 "text": "guerra.",
-"start": 51.273,
+"start": 50.036,
+"end": 50.618
+},
+{
+"text": "Y",
+"start": 50.679,
+"end": 50.691
+},
+{
+"text": "luego…",
+"start": 50.764,
+"end": 51.418
+},
+{
+"text": "nadie",
+"start": 51.527,
 "end": 51.709
 },
 {
-"text": "Cuando",
-"start": 51.913,
-"end": 52.073
+"text": "se",
+"start": 51.782,
+"end": 51.855
 },
 {
-"text": "la",
-"start": 52.145,
-"end": 52.182
+"text": "acuerda.",
+"start": 51.891,
+"end": 52.582
 },
 {
-"text": "guerra",
-"start": 52.218,
-"end": 52.436
+"text": "Años",
+"start": 52.618,
+"end": 52.945
 },
 {
-"text": "acaba,",
-"start": 52.509,
+"text": "a",
+"start": 52.982,
 "end": 53.018
 },
 {
-"text": "el",
+"text": "oscuras.",
 "start": 53.091,
-"end": 53.164
-},
-{
-"text": "búnker",
-"start": 53.2,
-"end": 53.527
-},
-{
-"text": "se",
-"start": 53.6,
-"end": 53.673
-},
-{
-"text": "queda",
-"start": 53.745,
 "end": 53.891
 },
 {
-"text": "ahí",
-"start": 53.964,
-"end": 54.073
+"text": "Agua.",
+"start": 54.0,
+"end": 54.545
 },
 {
-"text": "abajo.",
-"start": 54.109,
-"end": 54.618
-},
-{
-"text": "Abandonado",
-"start": 54.764,
-"end": 55.273
-},
-{
-"text": "durante",
-"start": 55.345,
-"end": 55.709
-},
-{
-"text": "años.",
-"start": 55.782,
-"end": 56.291
+"text": "Polvo.",
+"start": 54.618,
+"end": 55.2
 },
 {
 "text": "Hasta",
-"start": 56.509,
-"end": 56.655
-},
-{
-"text": "que",
-"start": 56.727,
-"end": 56.764
-},
-{
-"text": "Madrid",
-"start": 56.8,
-"end": 57.091
-},
-{
-"text": "lo",
-"start": 57.127,
-"end": 57.164
-},
-{
-"text": "restaura",
-"start": 57.236,
-"end": 57.673
-},
-{
-"text": "y,",
-"start": 57.818,
-"end": 57.939
-},
-{
-"text": "en",
-"start": 57.988,
-"end": 58.036
+"start": 55.273,
+"end": 55.491
 },
 {
 "text": "dos",
-"start": 58.109,
-"end": 58.182
+"start": 55.564,
+"end": 55.636
 },
 {
 "text": "mil",
-"start": 58.255,
-"end": 58.327
+"start": 55.709,
+"end": 55.782
 },
 {
-"text": "dieciséis,",
-"start": 58.4,
-"end": 58.982
+"text": "dieciséis.",
+"start": 55.855,
+"end": 56.727
+},
+{
+"text": "Lo",
+"start": 56.764,
+"end": 56.8
+},
+{
+"text": "restauran.",
+"start": 56.909,
+"end": 57.527
+},
+{
+"text": "Y",
+"start": 57.564,
+"end": 57.6
 },
 {
 "text": "lo",
-"start": 59.055,
-"end": 59.127
+"start": 57.673,
+"end": 57.745
 },
 {
-"text": "abre",
-"start": 59.2,
-"end": 59.345
-},
-{
-"text": "con",
-"start": 59.418,
-"end": 59.491
-},
-{
-"text": "visitas",
-"start": 59.564,
-"end": 59.927
-},
-{
-"text": "guiadas.",
-"start": 60.0,
-"end": 60.582
+"text": "abren.",
+"start": 57.818,
+"end": 58.327
 },
 {
 "text": "Gratis.",
-"start": 61.152,
-"end": 61.345
+"start": 58.4,
+"end": 59.127
 },
 {
 "text": "Así",
-"start": 61.652,
-"end": 61.745
+"start": 59.2,
+"end": 59.418
 },
 {
 "text": "que",
-"start": 61.818,
-"end": 61.891
+"start": 59.491,
+"end": 59.564
 },
 {
 "text": "la",
-"start": 62.036,
-"end": 62.182
+"start": 59.6,
+"end": 59.636
 },
 {
 "text": "próxima",
-"start": 62.218,
-"end": 62.545
+"start": 59.709,
+"end": 60.073
 },
 {
 "text": "vez",
-"start": 62.618,
-"end": 62.691
+"start": 60.145,
+"end": 60.218
 },
 {
 "text": "que",
-"start": 62.764,
-"end": 62.836
+"start": 60.291,
+"end": 60.364
 },
 {
-"text": "pasees",
-"start": 62.909,
-"end": 63.273
-},
-{
-"text": "por",
-"start": 63.309,
-"end": 63.345
+"text": "pises",
+"start": 60.436,
+"end": 60.727
 },
 {
 "text": "un",
-"start": 63.418,
-"end": 63.491
+"start": 60.764,
+"end": 60.8
 },
 {
 "text": "jardín",
-"start": 63.564,
-"end": 63.782
+"start": 60.873,
+"end": 61.091
 },
 {
 "text": "bonito…",
-"start": 63.855,
-"end": 64.582
+"start": 61.164,
+"end": 61.891
 },
 {
-"text": "mira",
-"start": 64.618,
-"end": 64.8
+"text": "piensa",
+"start": 61.927,
+"end": 62.255
 },
 {
-"text": "bien",
-"start": 64.873,
-"end": 65.018
+"text": "qué",
+"start": 62.4,
+"end": 62.473
 },
 {
-"text": "dónde",
-"start": 65.091,
-"end": 65.309
+"text": "hay",
+"start": 62.545,
+"end": 62.691
 },
 {
-"text": "pisas.",
-"start": 65.382,
-"end": 65.891
+"text": "debajo.",
+"start": 62.764,
+"end": 63.491
 },
 {
 "text": "¿Qué",
-"start": 66.14,
-"end": 66.182
+"start": 63.545,
+"end": 63.564
 },
 {
 "text": "sitio",
-"start": 66.255,
-"end": 66.4
+"start": 63.636,
+"end": 63.855
 },
 {
 "text": "oculto",
-"start": 66.473,
-"end": 66.8
+"start": 63.927,
+"end": 64.218
 },
 {
 "text": "de",
-"start": 66.836,
-"end": 66.873
+"start": 64.255,
+"end": 64.291
 },
 {
 "text": "Madrid",
-"start": 66.909,
-"end": 67.2
+"start": 64.364,
+"end": 64.655
 },
 {
 "text": "quieres",
-"start": 67.273,
-"end": 67.564
+"start": 64.727,
+"end": 65.018
 },
 {
 "text": "en",
-"start": 67.6,
-"end": 67.636
+"start": 65.055,
+"end": 65.091
 },
 {
 "text": "la",
-"start": 67.709,
-"end": 67.782
+"start": 65.164,
+"end": 65.2
 },
 {
 "text": "parte",
-"start": 67.855,
-"end": 68.036
+"start": 65.236,
+"end": 65.455
 },
 {
 "text": "tres?",
-"start": 68.073,
-"end": 68.655
-},
-{
-"text": "Te",
-"start": 68.691,
-"end": 68.727
-},
-{
-"text": "leo.",
-"start": 68.8,
-"end": 69.309
+"start": 65.527,
+"end": 66.109
 }
 ]
