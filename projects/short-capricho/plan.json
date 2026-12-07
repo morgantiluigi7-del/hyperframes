@@ -1,0 +1,398 @@
+{
+ "titulo": "Madrid oculto · parte 2 — El búnker de El Capricho",
+ "salida": "salida/capricho-bunker-receta.mp4",
+ "insignia": "MADRID OCULTO · PARTE 2",
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 0,
+  "volumen": 0.22
+ },
+ "impactos": [
+  13.85,
+  36.45,
+  42.6
+ ],
+ "carteles": [
+  [
+   9.8,
+   12.6,
+   "1937",
+   "Guerra Civil · Madrid cercada",
+   520
+  ],
+  [
+   31.45,
+   33.95,
+   "−15 METROS",
+   "",
+   520
+  ],
+  [
+   33.95,
+   36.4,
+   "2.000 m²",
+   "de galerías",
+   520
+  ],
+  [
+   44.95,
+   47.2,
+   "POSICIÓN JACA",
+   "nombre en clave",
+   1150
+  ],
+  [
+   57.9,
+   61.55,
+   "2016",
+   "visitas guiadas gratis",
+   520
+  ]
+ ],
+ "nombres": [
+  "madrid",
+  "chamberí",
+  "capricho",
+  "osuna",
+  "posición",
+  "jaca",
+  "miaja",
+  "casado",
+  "hacienda",
+  "civil"
+ ],
+ "clave": [
+  "búnker",
+  "jardín",
+  "guerra",
+  "bombardean",
+  "esconderse",
+  "quince",
+  "galerías",
+  "estancas",
+  "bombas",
+  "jaca",
+  "abandonado",
+  "gratis",
+  "pisas",
+  "tres"
+ ],
+ "planos": [
+  {
+   "desde": 0.0,
+   "hasta": 4.9,
+   "fuente": "c01",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte",
+   "continuo": true
+  },
+  {
+   "desde": 4.9,
+   "hasta": 7.3,
+   "fuente": "c02",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 7.3,
+   "hasta": 9.7,
+   "fuente": "c02",
+   "inicio": 2.4,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 9.7,
+   "hasta": 11.35,
+   "fuente": "c03",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "temblor"
+  },
+  {
+   "desde": 11.35,
+   "hasta": 13.0,
+   "fuente": "c03",
+   "inicio": 1.65,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 13.0,
+   "hasta": 14.65,
+   "fuente": "c03",
+   "inicio": 3.3,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 14.65,
+   "hasta": 16.82,
+   "fuente": "c04",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "temblor"
+  },
+  {
+   "desde": 16.82,
+   "hasta": 19.0,
+   "fuente": "c04",
+   "inicio": 2.17,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 19.0,
+   "hasta": 20.93,
+   "fuente": "c05",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "golpe"
+  },
+  {
+   "desde": 20.93,
+   "hasta": 22.85,
+   "fuente": "c05",
+   "inicio": 1.93,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 22.85,
+   "hasta": 25.03,
+   "fuente": "c06",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 25.03,
+   "hasta": 27.22,
+   "fuente": "c06",
+   "inicio": 2.18,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 27.22,
+   "hasta": 29.4,
+   "fuente": "c06",
+   "inicio": 4.37,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 29.4,
+   "hasta": 31.4,
+   "fuente": "c07",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 31.4,
+   "hasta": 32.67,
+   "fuente": "c08",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "barrido"
+  },
+  {
+   "desde": 32.67,
+   "hasta": 33.95,
+   "fuente": "c08",
+   "inicio": 1.28,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 33.95,
+   "hasta": 35.17,
+   "fuente": "c09",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "barrido"
+  },
+  {
+   "desde": 35.17,
+   "hasta": 36.4,
+   "fuente": "c09",
+   "inicio": 1.22,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 36.4,
+   "hasta": 37.6,
+   "fuente": "c10",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "barrido"
+  },
+  {
+   "desde": 37.6,
+   "hasta": 38.98,
+   "fuente": "c11",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "barrido"
+  },
+  {
+   "desde": 38.98,
+   "hasta": 40.35,
+   "fuente": "c11",
+   "inicio": 1.38,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 40.35,
+   "hasta": 42.62,
+   "fuente": "c12",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "temblor"
+  },
+  {
+   "desde": 42.62,
+   "hasta": 44.9,
+   "fuente": "c12",
+   "inicio": 2.27,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 44.9,
+   "hasta": 47.2,
+   "fuente": "c13",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 47.2,
+   "hasta": 49.5,
+   "fuente": "c14",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 49.5,
+   "hasta": 51.8,
+   "fuente": "c14",
+   "inicio": 2.3,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 51.8,
+   "hasta": 54.1,
+   "fuente": "c15",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 54.1,
+   "hasta": 56.4,
+   "fuente": "c15",
+   "inicio": 2.3,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 56.4,
+   "hasta": 58.12,
+   "fuente": "c16",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 58.12,
+   "hasta": 59.83,
+   "fuente": "c16",
+   "inicio": 1.72,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 59.83,
+   "hasta": 61.55,
+   "fuente": "c16",
+   "inicio": 3.43,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 61.55,
+   "hasta": 63.8,
+   "fuente": "c17",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 63.8,
+   "hasta": 66.05,
+   "fuente": "c17",
+   "inicio": 2.25,
+   "encuadre": 1.25,
+   "foco_y": 0.42,
+   "entrada": "corte"
+  },
+  {
+   "desde": 66.05,
+   "hasta": 67.82,
+   "fuente": "c18",
+   "inicio": 0.0,
+   "encuadre": 1.0,
+   "foco_y": 0.42,
+   "entrada": "golpe"
+  },
+  {
+   "desde": 67.82,
+   "hasta": 69.6,
+   "fuente": "c18",
+   "inicio": 1.77,
+   "encuadre": 1.12,
+   "foco_y": 0.35,
+   "entrada": "corte"
+  }
+ ]
+}
