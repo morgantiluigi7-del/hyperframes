@@ -28,17 +28,11 @@ import {
 } from "../src/world/document";
 import { createEmptyProject, parseProject } from "../src/world/project";
 import { ChronoWorldAPI } from "../src/world/api";
-import {
-  buildBunkerInterior,
-  buildingEntrance,
-  buildMadridStreet1919,
-  lowAngleTravelling,
-} from "../src/world/generators";
+import { buildTemplate, type TemplateName } from "../src/world/templates";
 import { isValidId } from "../src/world/validation";
 import type { WorldProject } from "../src/world/schema";
 
-export const TEMPLATES = ["empty", "madrid_1919", "bunker"] as const;
-export type TemplateName = (typeof TEMPLATES)[number];
+export { TEMPLATE_IDS as TEMPLATES, type TemplateName } from "../src/world/templates";
 
 const HISTORY_LIMIT = 50;
 
@@ -209,18 +203,7 @@ export class WorldStore {
     writeAtomic(this.projectFile(id), JSON.stringify(project, null, 2));
     const doc = this.open(id);
     const api = new ChronoWorldAPI(doc, { source: "system" });
-    if (opts.template === "madrid_1919") {
-      const street = buildMadridStreet1919(api);
-      const entrance = buildingEntrance(api, street.buildings[2]);
-      lowAngleTravelling(api, {
-        target: entrance.point,
-        direction: entrance.direction,
-        from: 9,
-        to: 3,
-      });
-    } else if (opts.template === "bunker") {
-      buildBunkerInterior(api);
-    }
+    if (opts.template) buildTemplate(api, opts.template);
     return doc;
   }
 

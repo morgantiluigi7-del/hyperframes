@@ -169,9 +169,14 @@ function buildTerrain(e: TerrainEntity): BuiltEntity {
   const surface: PbrSurface =
     e.material.texture !== "none" ? e.material.texture : p.surface === "none" ? "dirt" : p.surface;
   const kit = new Kit();
-  const m = pbr(surface, p.color, { normalScale: 1.2 });
+  const water = surface === "water";
+  const m = water
+    ? pbr("water", p.color, { normalScale: 0.6, roughness: 1, metalness: 0.1 })
+    : pbr(surface, p.color, { normalScale: 1.2 });
   m.userData.tintable = true;
-  kit.box(m, -p.width / 2, p.width / 2, 0, 0.06, -p.depth / 2, p.depth / 2);
+  // Water is a thin sheet just above the ground plane (quays and piers stand above it).
+  if (water) kit.box(m, -p.width / 2, p.width / 2, 0, 0.02, -p.depth / 2, p.depth / 2);
+  else kit.box(m, -p.width / 2, p.width / 2, 0, 0.06, -p.depth / 2, p.depth / 2);
   const g = kit.build();
   g.traverse((o) => {
     o.castShadow = false;

@@ -35,6 +35,7 @@ import {
 import { evaluateTimeline } from "../timeline";
 import { SHOT_TYPES, lensToFov, shotInfo, type ShotType } from "../cinematography";
 import { WorldRenderer } from "../render/WorldRenderer";
+import { WORLD_TEMPLATES } from "../templates";
 import { RENDER_QUALITIES, type RenderQuality } from "../render/postfx";
 import {
   ServerWorldClient,
@@ -1354,20 +1355,21 @@ export class WorldEditor {
       dataset: { testid: "new-world-name" },
     });
     let template: TemplateName = "empty";
+    const hint = h("p", { class: "hint" }, WORLD_TEMPLATES[0].description);
     wrap.append(
       section(
         "Nuevo mundo",
         name,
         select<TemplateName>(
           "empty",
-          [
-            { value: "empty", label: "Vacío" },
-            { value: "madrid_1919", label: "Calle de Madrid 1919" },
-            { value: "bunker", label: "Búnker Guerra Civil" },
-          ],
-          (v) => (template = v),
+          WORLD_TEMPLATES.map((t) => ({ value: t.id, label: t.name })),
+          (v) => {
+            template = v;
+            hint.textContent = WORLD_TEMPLATES.find((t) => t.id === v)?.description ?? "";
+          },
           "new-world-template",
         ),
+        hint,
         button(
           "Crear y abrir",
           async () => {

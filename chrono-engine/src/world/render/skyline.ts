@@ -146,6 +146,15 @@ function hazeMaterial(
   return m;
 }
 
+export type Backdrop = "city" | "countryside" | "coast" | "none";
+
+/** Shoreline for coastal scenes: land for z < z, sea level y, scene water ends at far. */
+export interface SeaLine {
+  z: number;
+  y: number;
+  far: number;
+}
+
 export interface ContentBounds {
   minX: number;
   maxX: number;
@@ -159,6 +168,8 @@ export class Skyline {
   private readonly roofMat: THREE.MeshStandardMaterial;
   private readonly domeMat: THREE.MeshStandardMaterial;
   private readonly hillMat: THREE.MeshStandardMaterial;
+  private readonly treeMat: THREE.MeshStandardMaterial;
+  private readonly seaMat = pbr("water", "#3b5a5d", { normalScale: 0.6, metalness: 0.1 });
   private readonly uniforms = {
     uHaze: { value: new THREE.Color("#b9c6d2") },
     uHazeAmount: { value: 0.6 },
@@ -194,6 +205,10 @@ export class Skyline {
       this.uniforms,
     );
     this.hillMat = hazeMaterial({ color: "#7d8a72", roughness: 1 }, this.uniforms);
+    this.treeMat = hazeMaterial(
+      { color: "#4f6238", roughness: 1, flatShading: true },
+      this.uniforms,
+    );
     this.group.matrixAutoUpdate = false;
   }
 
@@ -201,7 +216,7 @@ export class Skyline {
    * Lays the city out around the scene's own content: a street grid of blocks
    * right up to the content's bounds, then sparser rings towards the horizon.
    */
-  layout(bounds: ContentBounds): void {
+  layout(bounds: ContentBounds, backdrop: Backdrop = "city", sea: SeaLine | null = null): void {
     const pad = 9;
     const b = {
       minX: bounds.minX - pad,
@@ -209,13 +224,18 @@ export class Skyline {
       minZ: bounds.minZ - pad,
       maxZ: bounds.maxZ + pad,
     };
-    const key = [b.minX, b.maxX, b.minZ, b.maxZ].map((n) => Math.round(n / 6)).join(",");
+    const key =
+      [b.minX, b.maxX, b.minZ, b.maxZ].map((n) => Math.round(n / 6)).join(",") +
+      `|${backdrop}|${sea ? [sea.z, sea.y, sea.far].map((n) => Math.round(n)).join(",") : ""}`;
     if (key === this.key) return;
     this.key = key;
     for (const child of [...this.group.children]) {
       this.group.remove(child);
       (child as THREE.Mesh).geometry.dispose();
     }
+    if (backdrop === "none") return;
+    // On a coast, nothing is built on the sea side of the shoreline.
+    const onLand = (z: number, margin = 6) => !sea || z < sea.z - margin;
     const r = rng(1919);
     const wallsG: THREE.BufferGeometry[] = [];
     const roofsG: THREE.BufferGeometry[] = [];
@@ -265,10 +285,11 @@ export class Skyline {
         domesG.push(withHaze(top, haze, new THREE.Color("#ffffff")));
       }
     };
+    const city = backdrop !== "countryside";
     // 1) street grid: 30 m cells = 22 m block + 8 m street, two buildings per block
     const cell = 30;
     const street = 8;
-    const n = Math.ceil(gridRadius / cell);
+    const n = city ? Math.ceil(gridRadius / cell) : -1;
     for (let i = -n; i <= n; i++) {
       for (let j = -n; j <= n; j++) {
         const x0 = cx + i * cell - cell / 2 + street / 2;
@@ -279,7 +300,7 @@ export class Skyline {
         const mx = (x0 + x1) / 2;
         const mz = (z0 + z1) / 2;
         const dist = Math.hypot(mx - cx, mz - cz);
-        if (dist > gridRadius) continue;
+        if (dist > gridRadius || !onLand(z1)) continue;
         const near = dist < inner + 60;
         const hMin = near ? 13 : 15;
         const hMax = near ? 20 : 28;
@@ -298,15 +319,18 @@ export class Skyline {
       }
     }
     // 2) sparse rings beyond the grid: the city fading to the horizon
-    for (const ring of [
-      { radius: gridRadius + 30, depth: 120, spacing: 22, hMin: 16, hMax: 36 },
-      { radius: gridRadius + 170, depth: 200, spacing: 30, hMin: 18, hMax: 44 },
-    ]) {
+    for (const ring of city
+      ? [
+          { radius: gridRadius + 30, depth: 120, spacing: 22, hMin: 16, hMax: 36 },
+          { radius: gridRadius + 170, depth: 200, spacing: 30, hMin: 18, hMax: 44 },
+        ]
+      : []) {
       const count = Math.round((Math.PI * 2 * ring.radius) / ring.spacing);
       for (let i = 0; i < count; i++) {
         const a = (i / count) * Math.PI * 2 + r() * 0.03;
         const dist = ring.radius + r() * ring.depth;
         const h = Math.round((ring.hMin + r() * (ring.hMax - ring.hMin)) / 3.25) * 3.25;
+        if (!onLand(cz + Math.cos(a) * dist, 20)) continue;
         building(
           cx + Math.sin(a) * dist,
           cz + Math.cos(a) * dist,
@@ -317,11 +341,96 @@ export class Skyline {
         );
       }
     }
+    // 3) open country: scattered farmsteads, a distant village with its church,
+    //    lines of poplars and copses, rolling hills much closer in.
+    const trees: THREE.BufferGeometry[] = [];
+    const greens = ["#ffffff", "#e4ecd6", "#cbd6b8", "#f0e6c8"].map((c) => new THREE.Color(c));
+    const copse = (x: number, z: number, count: number, spread: number) => {
+      for (let k = 0; k < count; k++) {
+        const tx = x + (r() - 0.5) * spread;
+        const tz = z + (r() - 0.5) * spread;
+        const rad = 3 + r() * 3;
+        const crown = new THREE.IcosahedronGeometry(rad, 1).toNonIndexed();
+        crown.deleteAttribute("uv");
+        crown.scale(1, 0.8 + r() * 0.4, 1);
+        crown.translate(tx, rad * 0.9 + 1.5, tz);
+        trees.push(withHaze(crown, hazeAt(tx, tz), greens[Math.floor(r() * greens.length)]));
+      }
+    };
+    const poplars = (x: number, z: number, a: number, count: number) => {
+      for (let k = 0; k < count; k++) {
+        const tx = x + Math.sin(a) * k * 7;
+        const tz = z + Math.cos(a) * k * 7;
+        const h = 14 + r() * 6;
+        const cone = new THREE.ConeGeometry(2 + r() * 0.6, h, 7).toNonIndexed();
+        cone.deleteAttribute("uv");
+        cone.translate(tx, h / 2 + 1, tz);
+        trees.push(withHaze(cone, hazeAt(tx, tz), greens[1]));
+      }
+    };
+    if (!city) {
+      const farms = 46;
+      for (let i = 0; i < farms; i++) {
+        const a = r() * Math.PI * 2;
+        const dist = inner + 50 + r() * 520;
+        const x = cx + Math.sin(a) * dist;
+        const z = cz + Math.cos(a) * dist;
+        const rot = r() * Math.PI;
+        building(x, z, 9 + r() * 6, 7 + r() * 3, 5 + Math.floor(r() * 2) * 3, rot);
+        if (r() < 0.6) building(x + Math.cos(rot) * 14, z - Math.sin(rot) * 14, 12, 8, 4.5, rot); // barn
+        if (r() < 0.7)
+          copse(x + (r() - 0.5) * 30, z + (r() - 0.5) * 30, 2 + Math.floor(r() * 4), 18);
+      }
+      for (let i = 0; i < 26; i++) {
+        const a = r() * Math.PI * 2;
+        const dist = inner + 40 + r() * 480;
+        poplars(
+          cx + Math.sin(a) * dist,
+          cz + Math.cos(a) * dist,
+          r() * Math.PI,
+          5 + Math.floor(r() * 8),
+        );
+      }
+      for (let i = 0; i < 40; i++) {
+        const a = r() * Math.PI * 2;
+        const dist = inner + 30 + r() * 600;
+        copse(cx + Math.sin(a) * dist, cz + Math.cos(a) * dist, 3 + Math.floor(r() * 8), 40);
+      }
+      // the village on the horizon, clustered round a church tower
+      const va = r() * Math.PI * 2;
+      const vx = cx + Math.sin(va) * (inner + 420);
+      const vz = cz + Math.cos(va) * (inner + 420);
+      for (let k = 0; k < 40; k++)
+        building(
+          vx + (r() - 0.5) * 120,
+          vz + (r() - 0.5) * 90,
+          8 + r() * 6,
+          8 + r() * 4,
+          6 + Math.floor(r() * 3) * 3,
+          r() * 0.3,
+        );
+      const haze = hazeAt(vx, vz);
+      wallsG.push(walls(8, 30, 8, vx, vz, 0, haze, tints[0]));
+      const spire = new THREE.ConeGeometry(5, 12, 4, 1, false, Math.PI / 4).toNonIndexed();
+      spire.deleteAttribute("uv");
+      spire.translate(vx, 36, vz);
+      domesG.push(withHaze(spire, haze, new THREE.Color("#ffffff")));
+    } else {
+      for (let i = 0; i < 18; i++) {
+        const a = r() * Math.PI * 2;
+        const dist = gridRadius + 60 + r() * 300;
+        const x = cx + Math.sin(a) * dist;
+        const z = cz + Math.cos(a) * dist;
+        if (onLand(z, 20)) copse(x, z, 4 + Math.floor(r() * 6), 50);
+      }
+    }
     // distant hills on the horizon
     const hills: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < 28; i++) {
-      const a = (i / 28) * Math.PI * 2 + r() * 0.1;
-      const dist = gridRadius + 480 + r() * 120;
+    const hillCount = city ? 28 : 40;
+    for (let i = 0; i < hillCount; i++) {
+      const a = (i / hillCount) * Math.PI * 2 + r() * 0.1;
+      const dist = city ? gridRadius + 480 + r() * 120 : inner + 620 + r() * 200;
+      if (!onLand(cz + Math.cos(a) * dist, 150)) continue;
       const hill = new THREE.SphereGeometry(
         140 + r() * 120,
         18,
@@ -338,6 +447,7 @@ export class Skyline {
       hills.push(withHaze(hill, 1.05, new THREE.Color("#ffffff")));
     }
     const add = (list: THREE.BufferGeometry[], mat: THREE.Material) => {
+      if (list.length === 0) return;
       const mesh = new THREE.Mesh(mergeGeometries(list, false)!, mat);
       mesh.castShadow = false;
       mesh.receiveShadow = false;
@@ -349,6 +459,19 @@ export class Skyline {
     add(roofsG, this.roofMat);
     add(domesG, this.domeMat);
     add(hills, this.hillMat);
+    add(trees, this.treeMat);
+    if (sea) {
+      // open sea from the far edge of the scene's own water to the horizon
+      const g = new THREE.PlaneGeometry(9000, 4500);
+      g.rotateX(-Math.PI / 2);
+      g.translate(cx, sea.y - 0.005, sea.far + 2250 - 0.5);
+      planarUV(g);
+      const mesh = new THREE.Mesh(g, this.seaMat);
+      mesh.receiveShadow = true;
+      mesh.matrixAutoUpdate = false;
+      mesh.raycast = () => {};
+      this.group.add(mesh);
+    }
   }
 
   /** Haze colour/amount from the environment; lit windows from the night-glow factor. */

@@ -2,7 +2,8 @@
  * chrono world CLI — the command-line door for Claude Code and other agents.
  *
  *   npm run world -- list
- *   npm run world -- new "Madrid 1919" [--template empty|madrid_1919|bunker]
+ *   npm run world -- templates
+ *   npm run world -- new "Madrid 1919" [--template <plantilla>]
  *   npm run world -- show <worldId> [--json]
  *   npm run world -- apply <worldId> <commands.json> [--dry-run]
  *   npm run world -- run <worldId> <script.ts> [--dry-run]
@@ -27,6 +28,7 @@ import { WorldDocument, type ChangeSource, type TransactionResult } from "../src
 import { ChronoWorldAPI } from "../src/world/api";
 import { describeOperations } from "../src/world/operations";
 import { ASSET_CATALOG } from "../src/world/assets";
+import { WORLD_TEMPLATES } from "../src/world/templates";
 import { checkProject } from "../src/world/project";
 import { WORLD_API_VERSION, type WorldProject } from "../src/world/schema";
 import { formatIssues } from "../src/world/validation";
@@ -142,7 +144,7 @@ async function main(): Promise<void> {
   const online = await serverUp();
   const store = online ? null : new WorldStore();
   const source = (typeof flags.source === "string" ? flags.source : "ai") as ChangeSource;
-  if (!online && command && !["ops", "assets", "validate", "help"].includes(command)) {
+  if (!online && command && !["ops", "assets", "templates", "validate", "help"].includes(command)) {
     console.error(`(sin servidor en ${baseUrl}: trabajando directamente sobre ${store!.root})`);
   }
 
@@ -298,6 +300,11 @@ async function main(): Promise<void> {
       const ops = describeOperations().filter((o) => !rest[0] || o.name === rest[0]);
       if (rest[0]) console.log(JSON.stringify(ops[0], null, 2));
       else for (const o of ops) console.log(`${o.name.padEnd(18)} [${o.category}] ${o.summary}`);
+      return;
+    }
+    case "templates": {
+      for (const t of WORLD_TEMPLATES)
+        console.log(`${t.id.padEnd(20)} ${t.name} — ${t.description}`);
       return;
     }
     case "assets": {

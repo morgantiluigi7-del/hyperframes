@@ -34,7 +34,8 @@ export type SurfaceTexture =
   | "wood"
   | "dirt"
   | "grass"
-  | "metal";
+  | "metal"
+  | "water";
 
 export interface MaterialSpec {
   color: string;
@@ -199,8 +200,18 @@ export interface LightDef {
 
 export type EnvironmentPreset = "day" | "golden_hour" | "dusk" | "night" | "overcast" | "interior";
 
+/**
+ * What surrounds the scene out to the horizon: a city (default), open
+ * countryside with farms and hills, a coast (sea beyond the scene's water,
+ * land behind it) or nothing at all.
+ */
+export type Backdrop = "city" | "countryside" | "coast" | "none";
+export const BACKDROPS: readonly Backdrop[] = ["city", "countryside", "coast", "none"];
+
 export interface Environment {
   preset: EnvironmentPreset;
+  /** Distant surroundings; absent means "city". */
+  backdrop?: Backdrop;
   skyColor: string;
   horizonColor: string;
   fogColor: string;
@@ -312,6 +323,7 @@ export const SURFACE_TEXTURES: readonly SurfaceTexture[] = [
   "dirt",
   "grass",
   "metal",
+  "water",
 ];
 
 export const transformSchema = v.object({
@@ -484,6 +496,7 @@ export const ENVIRONMENT_PRESETS: readonly EnvironmentPreset[] = [
 
 export const environmentSchema: Schema<Environment> = v.object({
   preset: v.enum(ENVIRONMENT_PRESETS),
+  backdrop: v.optional(v.enum(BACKDROPS)),
   skyColor: color,
   horizonColor: color,
   fogColor: color,

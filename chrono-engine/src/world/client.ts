@@ -15,16 +15,11 @@ import {
   type CommandBatch,
   type TransactionResult,
 } from "./document";
-import {
-  buildBunkerInterior,
-  buildingEntrance,
-  buildMadridStreet1919,
-  lowAngleTravelling,
-} from "./generators";
+import { buildTemplate, type TemplateName } from "./templates";
 import { createEmptyProject, parseProject } from "./project";
 import type { WorldProject } from "./schema";
 
-export type TemplateName = "empty" | "madrid_1919" | "bunker";
+export type { TemplateName };
 
 export interface WorldSummary {
   id: string;
@@ -250,16 +245,7 @@ export class LocalWorldClient implements WorldClient {
     const p = project ? { ...parseProject(project), id, name } : createEmptyProject({ id, name });
     const doc = new WorldDocument(p);
     const api = new ChronoWorldAPI(doc, { source: "system" });
-    if (template === "madrid_1919") {
-      const s = buildMadridStreet1919(api);
-      const entrance = buildingEntrance(api, s.buildings[2]);
-      lowAngleTravelling(api, {
-        target: entrance.point,
-        direction: entrance.direction,
-        from: 9,
-        to: 3,
-      });
-    } else if (template === "bunker") buildBunkerInterior(api);
+    buildTemplate(api, template);
     this.persist(doc);
     return { project: doc.toJSON(), revision: doc.revision };
   }

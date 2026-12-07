@@ -24,7 +24,8 @@ export type PbrSurface =
   | "dirt"
   | "grass"
   | "metal"
-  | "zinc";
+  | "zinc"
+  | "water";
 
 /** Metres covered by one texture tile. */
 export const TILE_METRES: Record<PbrSurface, number> = {
@@ -43,6 +44,7 @@ export const TILE_METRES: Record<PbrSurface, number> = {
   grass: 4,
   metal: 1.5,
   zinc: 1.5,
+  water: 9,
 };
 
 const SIZE = 512;
@@ -291,6 +293,18 @@ function painterFor(kind: PbrSurface): Painter {
           rough: kind === "zinc" ? 0.55 : 0.4 + (n(x, y) - 0.5) * 0.3,
         }),
       };
+    case "water": {
+      // Wind-driven ripples: two crossing wave trains plus fine chop.
+      const chop = fbm(77, 4, 16);
+      return {
+        height: (x, y) =>
+          0.5 +
+          Math.sin((x / SIZE) * Math.PI * 2 * 6 + n(x, y) * 4) * 0.18 +
+          Math.sin(((x + y) / SIZE) * Math.PI * 2 * 9 + fine(x, y) * 3) * 0.12 +
+          chop(x, y) * 0.2,
+        shade: (x, y) => ({ tone: 0.85 + (n(x, y) - 0.5) * 0.12, rough: 0.06 }),
+      };
+    }
     case "plaster":
     default: {
       const streaks = fbm(51, 3, 6);

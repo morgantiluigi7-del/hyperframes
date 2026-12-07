@@ -8,34 +8,13 @@ import { labelTexture, mapTexture, surfaceTexture } from "./textures";
 import { Kit } from "./kit";
 import { pbr } from "./materials";
 import { seededRandom } from "../generators";
+import { leafClusterTexture } from "./foliage";
+import { buildWorldProp } from "./propsWorld";
 
 function hashId(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return h >>> 0;
-}
-
-let leafTex: THREE.Texture | null = null;
-/** A cluster of small acacia leaves painted on a transparent card. */
-function leafClusterTexture(): THREE.Texture {
-  if (leafTex) return leafTex;
-  const c = document.createElement("canvas");
-  c.width = 256;
-  c.height = 256;
-  const g = c.getContext("2d")!;
-  const rand = seededRandom(404);
-  for (let i = 0; i < 260; i++) {
-    const x = 128 + (rand() - 0.5) * 220 * Math.sqrt(rand());
-    const y = 128 + (rand() - 0.5) * 220 * Math.sqrt(rand());
-    const l = 0.28 + rand() * 0.22;
-    g.fillStyle = `hsl(${88 + rand() * 30}, ${38 + rand() * 20}%, ${l * 100}%)`;
-    g.beginPath();
-    g.ellipse(x, y, 7 + rand() * 4, 3 + rand() * 2, rand() * Math.PI, 0, Math.PI * 2);
-    g.fill();
-  }
-  leafTex = new THREE.CanvasTexture(c);
-  leafTex.colorSpace = THREE.SRGBColorSpace;
-  return leafTex;
 }
 
 const mats = new Map<string, THREE.MeshStandardMaterial>();
@@ -630,8 +609,9 @@ export function buildProp(assetId: string): PropResult {
       break;
     }
     default: {
+      const extra = buildWorldProp(assetId, lights);
       // Unknown in this renderer version: visible magenta placeholder.
-      g.add(box(1, 1, 1, mat("#ff00ff"), 0, 0.5, 0));
+      g.add(extra ?? box(1, 1, 1, mat("#ff00ff"), 0, 0.5, 0));
     }
   }
   markGlow();

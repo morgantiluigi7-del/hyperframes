@@ -44,6 +44,7 @@ export const SURFACE_TILE_METRES: Record<SurfaceTexture, number> = {
   dirt: 6,
   grass: 6,
   metal: 2,
+  water: 8,
 };
 
 export function surfaceTexture(kind: SurfaceTexture, base: string): THREE.Texture {

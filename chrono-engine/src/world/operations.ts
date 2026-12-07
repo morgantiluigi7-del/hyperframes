@@ -13,6 +13,7 @@ import {
   BUILDING_STYLES,
   EASINGS,
   ENVIRONMENT_PRESETS,
+  BACKDROPS,
   LIGHT_TYPES,
   SURFACE_TEXTURES,
   TRACK_PROPERTIES,
@@ -424,6 +425,9 @@ const environmentPatch = {
   exposure: v.optional(v.number({ min: 0.1, max: 4 })),
   groundColor: v.optional(v.color()),
   showGround: v.optional(v.boolean()),
+  backdrop: v
+    .optional(v.enum(BACKDROPS))
+    .doc("Entorno lejano: city (ciudad), countryside (campo), coast (mar), none"),
 };
 
 const keyframeArg = v.object({

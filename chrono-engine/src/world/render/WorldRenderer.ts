@@ -11,10 +11,26 @@ import type { EvaluatedPose } from "../timeline";
 import { buildEntity, type BuiltEntity } from "./entities";
 import { Atmosphere } from "./atmosphere";
 import { pbr, planarUV } from "./materials";
-import { Skyline, type ContentBounds } from "./skyline";
+import { Skyline, type ContentBounds, type SeaLine } from "./skyline";
 import { CinemaPipeline, type LensState, type RenderQuality } from "./postfx";
 
 const DEG = Math.PI / 180;
+
+/** Shoreline from the scene's water terrains (land on the -Z side of it). */
+function seaLine(scene: WorldScene): SeaLine {
+  let z = Infinity;
+  let far = -Infinity;
+  let y = -1.2;
+  for (const e of scene.entities)
+    if (e.kind === "terrain" && e.params.surface === "water") {
+      const [, py, pz] = e.transform.position;
+      z = Math.min(z, pz - (e.params.depth / 2) * e.transform.scale[2]);
+      far = Math.max(far, pz + (e.params.depth / 2) * e.transform.scale[2]);
+      y = py;
+    }
+  if (!Number.isFinite(z)) return { z: 0, y, far: 0 };
+  return { z, y, far };
+}
 
 /** Horizontal bounds (m) of the scene's own entities, so the distant city starts right beyond them. */
 function contentBounds(scene: WorldScene): ContentBounds {
@@ -101,7 +117,7 @@ export class WorldRenderer {
     this.editorCamera = new THREE.PerspectiveCamera(50, 1, 0.1, 5000);
     this.editorCamera.position.set(30, 22, 40);
     this.editorCamera.lookAt(0, 0, 0);
-    const groundGeom = new THREE.PlaneGeometry(1200, 1200);
+    const groundGeom = new THREE.PlaneGeometry(4000, 4000);
     groundGeom.rotateX(-Math.PI / 2);
     planarUV(groundGeom);
     this.ground = new THREE.Mesh(groundGeom, pbr("dirt", "#6f6a5e"));
@@ -175,7 +191,11 @@ export class WorldRenderer {
       env.fogDensity > 0 ? new THREE.FogExp2(env.fogColor, env.fogDensity * 0.55) : null;
     this.renderer.toneMappingExposure = env.exposure;
     this.ground.visible = env.showGround;
-    this.skyline.layout(contentBounds(scene));
+    const backdrop = env.backdrop ?? "city";
+    const sea = backdrop === "coast" ? seaLine(scene) : null;
+    // On a coast the ground stops at the shoreline so the sea shows beyond it.
+    this.ground.position.z = sea ? sea.z - 2000 : 0;
+    this.skyline.layout(contentBounds(scene), backdrop, sea);
     this.skyline.update(
       env.horizonColor,
       this.atmosphere.glow,
