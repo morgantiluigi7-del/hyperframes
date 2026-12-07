@@ -43,3 +43,28 @@ Unas 165 palabras a 2,5 por segundo: 64-66 s.
 
 Descartado por no estar claro: «30 metros y kilómetros de galerías» (El Cronista, contradice al resto); «57 peldaños» (una sola guía); «refugio de civiles» (El Salto, contradice a la mayoría).
 Pendiente: no pude abrir las páginas del Ayuntamiento (red bloqueada); las cifras de 100 kg, 200 personas y 2016 vienen de los extractos del buscador. Comprobar en la visita o en madrid.es antes de publicar.
+
+---
+
+# Versión 2 (mezcla con el guion de ChatGPT) — propuesta para producir
+
+Narra El Testigo en tercera persona, como en Chamberí. Del guion de ChatGPT se toman el enlace con Chamberí, la enumeración rápida de la parte técnica y más cortes.
+
+1. ¿Ves este jardín tan bonito? Debajo hay un búnker de guerra.
+2. Madrid oculto, parte dos. Después de Chamberí… bajamos todavía más.
+3. Mil novecientos treinta y siete. Guerra Civil. Madrid está cercada y la bombardean.
+4. El mando que la defiende trabaja en los sótanos de Hacienda. Demasiado expuesto.
+5. ¿Solución? Esconderse… debajo de un jardín.
+6. El Capricho: el jardín romántico de la duquesa de Osuna, del siglo dieciocho. Palacio, lago y estatuas.
+7. Arriba, patos y paseos. Abajo… excavan a unos quince metros.
+8. Unos dos mil metros cuadrados de galerías.
+9. Puertas estancas. Depósitos de agua. Ventilación con bombas.
+10. Sitio para unas doscientas personas… y aguanta bombas de hasta cien kilos.
+11. Nombre en clave: Posición Jaca.
+12. Desde aquí manda el general Miaja… y después el coronel Casado, hasta el final de la guerra.
+13. Cuando la guerra acaba, el búnker se queda ahí abajo. Abandonado durante años.
+14. Hasta que Madrid lo restaura y, en dos mil dieciséis, lo abre con visitas guiadas. Gratis.
+15. Así que la próxima vez que pasees por un jardín bonito… mira bien dónde pisas.
+16. ¿Qué sitio oculto de Madrid quieres en la parte tres? Te leo.
+
+Unas 175 palabras: 68-72 s.
