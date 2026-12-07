@@ -117,6 +117,24 @@ export interface CharacterParams {
   imageUri: string;
 }
 
+/**
+ * How an image stands in the world: `billboard` turns to face the camera
+ * around Y (cut-out people, trees, props), `upright` is a fixed vertical
+ * panel (posters, paintings, signs, backdrops), `ground` lies flat (decals,
+ * rugs, maps, puddles).
+ */
+export type ImageMode = "billboard" | "upright" | "ground";
+export const IMAGE_MODES: readonly ImageMode[] = ["billboard", "upright", "ground"];
+
+export interface ImageParams {
+  /** data:image/png|jpeg|webp|gif;base64,…, /images/file.png, or an http(s) URL. */
+  uri: string;
+  /** Size in metres; for `ground` the height is the depth along Z. */
+  width: number;
+  height: number;
+  mode: ImageMode;
+}
+
 export type GroupParams = Record<string, never>;
 
 interface EntityCommon {
@@ -137,6 +155,7 @@ export type TerrainEntity = EntityCommon & { kind: "terrain"; params: TerrainPar
 export type ObjectEntity = EntityCommon & { kind: "object"; params: ObjectParams };
 export type ModelEntity = EntityCommon & { kind: "model"; params: ModelParams };
 export type CharacterEntity = EntityCommon & { kind: "character"; params: CharacterParams };
+export type ImageEntity = EntityCommon & { kind: "image"; params: ImageParams };
 export type GroupEntity = EntityCommon & { kind: "group"; params: GroupParams };
 
 export type Entity =
@@ -147,6 +166,7 @@ export type Entity =
   | ObjectEntity
   | ModelEntity
   | CharacterEntity
+  | ImageEntity
   | GroupEntity;
 
 export type EntityKind = Entity["kind"];
@@ -158,6 +178,7 @@ export const ENTITY_KINDS: readonly EntityKind[] = [
   "object",
   "model",
   "character",
+  "image",
   "group",
 ];
 
@@ -425,6 +446,20 @@ export const characterParamsSchema = v.object({
     .doc("Opcional: PNG/WebP como data: URI o /characters/archivo.png. Vacío = silueta procedural"),
 });
 
+export const IMAGE_URI =
+  /^(data:image\/(png|jpeg|webp|gif);base64,|\/images\/|images\/|https?:\/\/)/;
+/** ~20 MB of base64 text. */
+export const IMAGE_URI_MAX = 28_000_000;
+
+export const imageParamsSchema = v.object({
+  uri: v
+    .string({ min: 1, max: IMAGE_URI_MAX, pattern: IMAGE_URI })
+    .doc("PNG/JPEG/WebP/GIF como data: URI (base64), ruta /images/archivo.png o URL http(s)"),
+  width: v.number({ min: 0.05, max: 500 }),
+  height: v.number({ min: 0.05, max: 500 }),
+  mode: v.enum(IMAGE_MODES),
+});
+
 const common = {
   id: v.id(),
   name: v.name(),
@@ -444,6 +479,7 @@ export const entitySchema: Schema<Entity> = v.union<Entity>("kind", {
   object: v.object({ ...common, kind: v.literal("object"), params: objectParamsSchema }),
   model: v.object({ ...common, kind: v.literal("model"), params: modelParamsSchema }),
   character: v.object({ ...common, kind: v.literal("character"), params: characterParamsSchema }),
+  image: v.object({ ...common, kind: v.literal("image"), params: imageParamsSchema }),
   group: v.object({ ...common, kind: v.literal("group"), params: v.object({}) }),
 });
 

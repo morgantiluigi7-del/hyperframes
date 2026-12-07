@@ -26,7 +26,9 @@ import {
   SURFACE_TEXTURES,
   WORLD_API_VERSION,
   type CameraDef,
+  type Backdrop,
   type Entity,
+  type ImageMode,
   type LightDef,
   type Vec3,
   type WorldProject,
@@ -34,7 +36,7 @@ import {
 } from "../schema";
 import { evaluateTimeline } from "../timeline";
 import { SHOT_TYPES, lensToFov, shotInfo, type ShotType } from "../cinematography";
-import { WorldRenderer } from "../render/WorldRenderer";
+import { WorldRenderer, type SurfaceHit } from "../render/WorldRenderer";
 import { WORLD_TEMPLATES } from "../templates";
 import { RENDER_QUALITIES, type RenderQuality } from "../render/postfx";
 import {
@@ -66,6 +68,65 @@ type GizmoMode = "translate" | "rotate" | "scale";
 const DEG = Math.PI / 180;
 const round = (n: number) => Math.round(n * 1000) / 1000;
 const v3 = (v: THREE.Vector3): Vec3 => [round(v.x), round(v.y), round(v.z)];
+
+interface PreparedImage {
+  uri: string;
+  /** width / height */
+  aspect: number;
+}
+
+/** Largest side of an image stored in a world (keeps projects light). */
+const MAX_IMAGE_SIDE = 2048;
+
+/**
+ * Reads a dropped image, scales it down to at most 2048 px and re-encodes it
+ * as a data: URI — PNG when it may have transparency, JPEG otherwise.
+ */
+async function prepareImage(file: File): Promise<PreparedImage> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(bitmap.width, bitmap.height));
+  const w = Math.max(1, Math.round(bitmap.width * scale));
+  const h = Math.max(1, Math.round(bitmap.height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, w, h);
+  bitmap.close();
+  const opaque = file.type === "image/jpeg" || /\.jpe?g$/i.test(file.name);
+  const uri = opaque ? canvas.toDataURL("image/jpeg", 0.9) : canvas.toDataURL("image/png");
+  return { uri, aspect: w / h };
+}
+
+function imageAspect(url: string): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img.naturalWidth / Math.max(1, img.naturalHeight));
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+/** Of an entity's four horizontal axes (yaw in degrees), the one facing back along the view ray. */
+function facadeNormal(yawDeg: number, ray: THREE.Vector3): THREE.Vector3 {
+  const yaw = (yawDeg * Math.PI) / 180;
+  const front = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
+  if (front.dot(ray) < -0.15) return front; // the main facade, whenever it is in view
+  let best = new THREE.Vector3(0, 0, 1);
+  let score = Infinity;
+  for (let k = 0; k < 4; k++) {
+    const a = yaw + (k * Math.PI) / 2;
+    const n = new THREE.Vector3(Math.sin(a), 0, Math.cos(a));
+    const d = n.dot(ray);
+    if (d < score) {
+      score = d;
+      best = n;
+    }
+  }
+  return best;
+}
+
+const baseName = (file: string) => file.replace(/\.[a-z0-9]+$/i, "").slice(0, 60) || "Imagen";
 
 export class WorldEditor {
   client!: WorldClient;
@@ -545,14 +606,35 @@ export class WorldEditor {
     this.el.viewport.addEventListener("dragover", (e) => {
       e.preventDefault();
       if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+      this.el.viewport.classList.add("drop-target");
+    });
+    this.el.viewport.addEventListener("dragleave", (e) => {
+      if (!this.el.viewport.contains(e.relatedTarget as Node | null))
+        this.el.viewport.classList.remove("drop-target");
     });
     this.el.viewport.addEventListener("drop", (e) => {
       e.preventDefault();
-      const assetId = e.dataTransfer?.getData("text/chrono-asset");
+      this.el.viewport.classList.remove("drop-target");
+      const data = e.dataTransfer;
+      if (!data) return;
+      const assetId = data.getData("text/chrono-asset");
       const asset = ASSET_CATALOG.find((a) => a.id === assetId);
-      if (!asset) return;
-      const point = this.renderer.groundPoint(this.ndc(e));
-      this.addAsset(asset, point ?? undefined);
+      if (asset) {
+        const point = this.renderer.groundPoint(this.ndc(e));
+        this.addAsset(asset, point ?? undefined);
+        return;
+      }
+      const surface = this.renderer.surfaceAt(this.ndc(e));
+      const files = [...data.files];
+      if (files.length) {
+        void this.dropFiles(files, surface, e.shiftKey);
+        return;
+      }
+      // an image dragged from another browser tab or a web page
+      const url = (data.getData("text/uri-list") || data.getData("text/plain"))
+        .split(/\r?\n/)
+        .find((l) => /^https?:\/\/\S+$/i.test(l.trim()));
+      if (url) void this.dropImageUrl(url.trim(), surface, e.shiftKey);
     });
   }
 
@@ -961,6 +1043,7 @@ export class WorldEditor {
           testId: "camera-from-view",
         }),
         button("📦 Importar glTF", () => this.importModel(), { testId: "import-model" }),
+        button("🖼 Importar imagen", () => this.importImage(), { testId: "import-image" }),
       ),
       h(
         "div",
@@ -1084,7 +1167,7 @@ export class WorldEditor {
       h(
         "p",
         { class: "hint" },
-        "Arrastra un asset al visor o haz clic para colocarlo en el centro de la vista.",
+        "Arrastra un asset al visor o haz clic para colocarlo en el centro de la vista. También puedes soltar imágenes (PNG, JPG, WebP), modelos .glb/.gltf o un .chrono-world.json: una imagen sobre el suelo queda como recorte, sobre una pared como cuadro, sobre un personaje le pone cara, y con Mayús como calcomanía en el suelo.",
       ),
       grid,
     );
@@ -1191,6 +1274,7 @@ export class WorldEditor {
           object: "📦",
           model: "🧊",
           character: "🧍",
+          image: "🖼",
           group: "▣",
         }[e.kind];
         const item = h(
@@ -1502,7 +1586,22 @@ export class WorldEditor {
             ),
           ),
         );
-      } else if (key === "style")
+      } else if (key === "mode" && e.kind === "image")
+        paramRows.push(
+          row(
+            "Modo",
+            select(
+              String(value) as ImageMode,
+              [
+                { value: "billboard", label: "Recorte (mira a cámara)" },
+                { value: "upright", label: "Panel vertical" },
+                { value: "ground", label: "Calcomanía en el suelo" },
+              ],
+              commit,
+            ),
+          ),
+        );
+      else if (key === "style")
         paramRows.push(row("Estilo", select(String(value), BUILDING_STYLES, commit)));
       else if (key === "surface")
         paramRows.push(
@@ -1540,6 +1639,11 @@ export class WorldEditor {
     }
     if (e.kind === "character") {
       paramRows.push(button("🖼 Usar imagen PNG/WebP…", () => this.pickCharacterImage(e)));
+    }
+    if (e.kind === "image") {
+      paramRows.push(
+        button("🖼 Cambiar imagen…", () => this.replaceImage(e), { testId: "replace-image" }),
+      );
     }
     if (paramRows.length) out.push(section("Parámetros", ...paramRows));
     out.push(this.cinemaSection(e));
@@ -1963,6 +2067,20 @@ export class WorldEditor {
           select(env.preset, ENVIRONMENT_PRESETS, (preset) => up({ preset }), "env-preset"),
         ),
         row(
+          "Alrededores",
+          select<Backdrop>(
+            env.backdrop ?? "city",
+            [
+              { value: "city", label: "Ciudad" },
+              { value: "countryside", label: "Campo" },
+              { value: "coast", label: "Costa y mar" },
+              { value: "none", label: "Nada" },
+            ],
+            (backdrop) => up({ backdrop }),
+            "env-backdrop",
+          ),
+        ),
+        row(
           "Cielo",
           colorInput(env.skyColor, (skyColor) => up({ skyColor })),
         ),
@@ -2332,10 +2450,7 @@ export class WorldEditor {
     const file = await this.pickFile(".json,application/json");
     if (!file) return;
     try {
-      const project = JSON.parse(await file.text()) as WorldProject;
-      const created = await this.client.create(project.name ?? file.name, "empty", project);
-      await this.openWorld(created.project.id);
-      toast("Mundo importado", "ok");
+      await this.importProjectFile(file);
     } catch (err) {
       toast(`No se pudo importar: ${(err as Error).message}`, "error", 8000);
     }
@@ -2351,7 +2466,157 @@ export class WorldEditor {
 
   async importModel(): Promise<void> {
     const file = await this.pickFile(".glb,.gltf");
+    if (file) await this.importModelFile(file);
+  }
+
+  /* --------------------------- images & drops --------------------------- */
+
+  /**
+   * Files dropped on the viewport: images become cut-outs, wall panels or
+   * floor decals (or a character's picture), glTF/GLB files are imported as
+   * models and a .chrono-world.json opens as a new world.
+   */
+  async dropFiles(files: File[], surface: SurfaceHit | null, flat: boolean): Promise<void> {
+    let offset = 0;
+    for (const file of files) {
+      const name = file.name.toLowerCase();
+      try {
+        if (/\.(glb|gltf)$/.test(name)) await this.importModelFile(file, surface?.point);
+        else if (name.endsWith(".json")) await this.importProjectFile(file);
+        else if (file.type.startsWith("image/") || /\.(png|jpe?g|webp|gif)$/.test(name)) {
+          const image = await prepareImage(file);
+          offset += await this.placeImage(image, baseName(file.name), surface, flat, offset);
+        } else toast(`Tipo de archivo no admitido: ${file.name}`, "error");
+      } catch (err) {
+        toast(`No se pudo usar ${file.name}: ${(err as Error).message}`, "error", 8000);
+      }
+    }
+  }
+
+  private async dropImageUrl(
+    url: string,
+    surface: SurfaceHit | null,
+    flat: boolean,
+  ): Promise<void> {
+    try {
+      const aspect = await imageAspect(url);
+      const name = baseName(decodeURIComponent(new URL(url).pathname.split("/").pop() || "Imagen"));
+      await this.placeImage({ uri: url, aspect }, name || "Imagen", surface, flat, 0);
+    } catch {
+      toast("No se pudo cargar la imagen arrastrada (el sitio puede bloquearla)", "error", 8000);
+    }
+  }
+
+  /**
+   * Creates the image entity for a drop. Returns the width used, so several
+   * images dropped together line up side by side.
+   */
+  private async placeImage(
+    image: PreparedImage,
+    name: string,
+    surface: SurfaceHit | null,
+    flat: boolean,
+    offset: number,
+  ): Promise<number> {
+    const target = surface?.entityId
+      ? this.scene.entities.find((x) => x.id === surface.entityId)
+      : undefined;
+    if (
+      !flat &&
+      offset === 0 &&
+      target?.kind === "character" &&
+      image.uri.startsWith("data:image/")
+    ) {
+      this.updateEntity(target, { params: { imageUri: image.uri } }, "Imagen de personaje");
+      toast(`Imagen aplicada a ${target.name}`, "ok");
+      return 0;
+    }
+    const point = (surface?.point ?? this.orbit.target.clone().setY(0)).clone();
+    let normal = surface?.normal ?? new THREE.Vector3(0, 1, 0);
+    // A drop on a building above street level (a sill, a balcony, a cornice)
+    // still means "hang it on this facade": use the facade facing the viewer.
+    if (
+      Math.abs(normal.y) >= 0.5 &&
+      surface?.ray &&
+      point.y > 0.8 &&
+      (target?.kind === "building" || target?.kind === "room" || target?.kind === "model")
+    )
+      normal = facadeNormal(target.transform.rotation[1], surface.ray);
+    let mode: ImageMode;
+    let width: number;
+    let height: number;
+    let yaw = 0;
+    if (flat) {
+      mode = "ground";
+      width = image.aspect >= 1 ? 3 : 3 * image.aspect;
+      height = width / image.aspect;
+      point.y += 0.005;
+    } else if (Math.abs(normal.y) < 0.5) {
+      // dropped on a wall: hang it flat against the surface, centred on the cursor
+      mode = "upright";
+      width = image.aspect >= 1 ? 2 : 2 * image.aspect;
+      height = width / image.aspect;
+      const n = new THREE.Vector3(normal.x, 0, normal.z).normalize();
+      point.addScaledVector(n, 0.03);
+      point.y = Math.max(0, point.y - height / 2);
+      yaw = (Math.atan2(n.x, n.z) * 180) / Math.PI;
+    } else {
+      // dropped on the ground: a cut-out standing up and turning to the camera
+      mode = "billboard";
+      height = image.aspect < 1 ? 1.8 : 3 / image.aspect;
+      width = height * image.aspect;
+    }
+    const right = new THREE.Vector3(
+      Math.cos((yaw * Math.PI) / 180),
+      0,
+      -Math.sin((yaw * Math.PI) / 180),
+    );
+    point.addScaledVector(right, offset);
+    const r = this.apply(
+      {
+        op: "createImage",
+        args: {
+          sceneId: this.scene.id,
+          id: this.newId("img"),
+          name,
+          uri: image.uri,
+          mode,
+          width: round(width),
+          height: round(height),
+          position: v3(point),
+          rotation: [0, round(yaw), 0],
+        },
+      },
+      "Soltar imagen",
+    );
+    if (r.ok) this.select({ type: "entity", id: r.results[0].created[0] });
+    return width + 0.4;
+  }
+
+  async importImage(): Promise<void> {
+    const file = await this.pickFile("image/png,image/jpeg,image/webp,image/gif");
     if (!file) return;
+    const surface: SurfaceHit = {
+      point: this.orbit.target.clone().setY(0),
+      normal: new THREE.Vector3(0, 1, 0),
+      entityId: null,
+    };
+    await this.dropFiles([file], surface, false);
+  }
+
+  private async replaceImage(e: Entity): Promise<void> {
+    if (e.kind !== "image") return;
+    const file = await this.pickFile("image/png,image/jpeg,image/webp,image/gif");
+    if (!file) return;
+    const image = await prepareImage(file);
+    this.updateEntity(
+      e,
+      { params: { uri: image.uri, height: round(e.params.width / image.aspect) } },
+      "Cambiar imagen",
+    );
+  }
+
+  private async importModelFile(file: File, at?: THREE.Vector3): Promise<void> {
     const isGltf = file.name.toLowerCase().endsWith(".gltf");
     const uri = `data:${isGltf ? "model/gltf+json" : "model/gltf-binary"};base64,${await this.readAsBase64(file)}`;
     const r = this.apply(
@@ -2363,12 +2628,19 @@ export class WorldEditor {
           name: file.name.replace(/\.(glb|gltf)$/i, ""),
           uri,
           format: isGltf ? "gltf" : "glb",
-          position: v3(this.orbit.target.clone().setY(0)),
+          position: v3((at ?? this.orbit.target).clone().setY(at ? at.y : 0)),
         },
       },
       "Importar modelo",
     );
     if (r.ok) this.select({ type: "entity", id: r.results[0].created[0] });
+  }
+
+  private async importProjectFile(file: File): Promise<void> {
+    const project = JSON.parse(await file.text()) as WorldProject;
+    const created = await this.client.create(project.name ?? file.name, "empty", project);
+    await this.openWorld(created.project.id);
+    toast("Mundo importado", "ok");
   }
 
   private async pickCharacterImage(e: Entity): Promise<void> {

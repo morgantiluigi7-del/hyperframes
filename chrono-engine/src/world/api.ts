@@ -139,6 +139,7 @@ export class ChronoWorldAPI {
   createTerrain = (args: OperationArgs<"createTerrain">) => this.create("createTerrain", args);
   createObject = (args: OperationArgs<"createObject">) => this.create("createObject", args);
   importModel = (args: OperationArgs<"importModel">) => this.create("importModel", args);
+  createImage = (args: OperationArgs<"createImage">) => this.create("createImage", args);
   createCharacter = (args: OperationArgs<"createCharacter">) =>
     this.create("createCharacter", args);
 

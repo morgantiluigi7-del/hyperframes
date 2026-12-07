@@ -16,6 +16,14 @@ import { CinemaPipeline, type LensState, type RenderQuality } from "./postfx";
 
 const DEG = Math.PI / 180;
 
+export interface SurfaceHit {
+  point: THREE.Vector3;
+  normal: THREE.Vector3;
+  entityId: string | null;
+  /** Direction of the view ray that found the surface. */
+  ray?: THREE.Vector3;
+}
+
 /** Shoreline from the scene's water terrains (land on the -Z side of it). */
 function seaLine(scene: WorldScene): SeaLine {
   let z = Infinity;
@@ -555,6 +563,38 @@ export class WorldRenderer {
       }
     }
     return null;
+  }
+
+  /** First surface under the cursor with its world normal and owning entity (for drops). */
+  surfaceAt(ndc: THREE.Vector2): SurfaceHit | null {
+    this.raycaster.setFromCamera(ndc, this.activeThreeCamera());
+    const hit = this.raycaster
+      .intersectObjects([this.root], true)
+      .find((h) => h.object.visible && !h.object.userData.isCeiling);
+    if (hit) {
+      const normal = hit.face
+        ? hit.face.normal.clone().transformDirection(hit.object.matrixWorld)
+        : new THREE.Vector3(0, 1, 0);
+      if (normal.dot(this.raycaster.ray.direction) > 0) normal.negate(); // double-sided faces
+      let entityId: string | null = null;
+      for (let o: THREE.Object3D | null = hit.object; o && !entityId; o = o.parent)
+        if (o.userData.entityId) entityId = o.userData.entityId as string;
+      return {
+        point: hit.point.clone(),
+        normal,
+        entityId,
+        ray: this.raycaster.ray.direction.clone(),
+      };
+    }
+    const out = new THREE.Vector3();
+    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    if (!this.raycaster.ray.intersectPlane(plane, out)) return null;
+    return {
+      point: out,
+      normal: new THREE.Vector3(0, 1, 0),
+      entityId: null,
+      ray: this.raycaster.ray.direction.clone(),
+    };
   }
 
   /** Point on the ground plane (y = 0) or on the first surface under the cursor. */

@@ -72,7 +72,7 @@ Módulo `src/world/` (three.js). **Un solo motor y un solo formato** (`.chrono-w
 ```bash
 npm run world:server     # API local 127.0.0.1:4317, token en .chrono/token (no exponer a Internet)
 npm run world:editor     # editor visual 3D (world-editor.html)
-npm run world -- help    # CLI: list, new, show, apply, run, undo/redo, log, ops, assets, validate, export
+npm run world -- help    # CLI: list, templates, new, show, apply, run, undo/redo, log, ops, assets, validate, export
 npm run world:demo       # prueba de 8 pasos editor + IA sobre el mismo mundo
 ```
 
@@ -82,10 +82,11 @@ npm run world:demo       # prueba de 8 pasos editor + IA sobre el mismo mundo
 - `operations.ts`: **única forma de modificar un mundo**. Cada operación valida argumentos, dependencias y recursos. `defineOp` + entrada en `api.ts`; aparece sola en `/api/operations` y `npm run world -- ops`.
 - `document.ts`: transacciones atómicas, deshacer/rehacer, registro de cambios con origen (`editor`, `ai`, `script`), control de conflictos por `revision`.
 - `api.ts`: `ChronoWorldAPI` tipada para scripts e IA. `generators.ts`: calle de Madrid 1919, búnker, travelling.
+- `templates.ts`: **registro único de mundos** (Madrid de día y de noche, plaza monumental, pueblo castellano, puerto 1920, trinchera 1916, barrio industrial, búnker). Servidor, CLI, cliente y editor lo leen; una plantilla nueva es una entrada más aquí (y su id en `TEMPLATE_IDS`).
 - `cinematography.ts`: planificador puro de planos de cine (grúa, cámara subterránea, dron, vértigo, seguimiento…), con evitación de obstáculos. Lo usan `createShot` y `createCinematicSequence`.
 - `timeline.ts`: evaluación de pistas (easings + `spline` Catmull-Rom).
-- `render/`: solo presentación (nunca modifica el proyecto). `WorldRenderer` sincroniza datos → three.js; `buildingDetail.ts`, `streetDetail.ts`, `props.ts`, `characterArt.ts` (detalle procedural), `materials.ts` (PBR procedural), `kit.ts` (fusión de geometría por material), `atmosphere.ts` (cielo físico + IBL), `skyline.ts` (ciudad lejana), `postfx.ts` (bloom, gradación, grano, profundidad de campo, bandas, GTAO).
-- `editor/`: UI del editor; llama a `apply(operation)` igual que la IA.
+- `render/`: solo presentación (nunca modifica el proyecto). `WorldRenderer` sincroniza datos → three.js; `buildingDetail.ts`, `streetDetail.ts`, `props.ts` y `propsWorld.ts` (atrezo: ciudad, pueblo, frente, puerto), `foliage.ts`, `characterArt.ts` (detalle procedural), `materials.ts` (PBR procedural), `kit.ts` (fusión de geometría por material), `atmosphere.ts` (cielo físico + IBL), `skyline.ts` (alrededores: ciudad, campo, costa con mar abierto), `postfx.ts` (bloom, gradación, grano, profundidad de campo, bandas, GTAO).
+- `editor/`: UI del editor; llama a `apply(operation)` igual que la IA. Soltar archivos en el visor (`dropFiles`): imágenes → `createImage` (recorte, panel en pared, calcomanía con Mayús) o `imageUri` de un personaje; `.glb/.gltf` → `importModel`; `.json` → mundo nuevo.
 - `server/`: HTTP local con token; `scripts/world-cli.ts`: CLI; `scripts/world/*.ts`: scripts de ejemplo.
 
 ### Reglas

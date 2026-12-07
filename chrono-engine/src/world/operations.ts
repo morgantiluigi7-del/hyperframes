@@ -19,6 +19,10 @@ import {
   TRACK_PROPERTIES,
   WALL_SIDES,
   MODEL_URI,
+  IMAGE_URI,
+  IMAGE_URI_MAX,
+  IMAGE_MODES,
+  entitySchema,
   type BuildingParams,
   type CameraDef,
   type Easing,
@@ -1131,6 +1135,42 @@ export const OPERATIONS = {
       });
     },
   }),
+  createImage: defineOp({
+    name: "createImage",
+    category: "construccion",
+    summary:
+      "Coloca una imagen en el mundo: recorte que mira a cámara (billboard), panel vertical (upright) o calcomanía en el suelo (ground).",
+    args: v.object({
+      ...placement,
+      uri: v
+        .string({ min: 1, max: IMAGE_URI_MAX, pattern: IMAGE_URI })
+        .doc("PNG/JPEG/WebP/GIF como data: URI (base64), ruta /images/archivo.png o URL http(s)"),
+      width: v.optional(v.number({ min: 0.05, max: 500 })).doc("Ancho en metros (por defecto 2)"),
+      height: v
+        .optional(v.number({ min: 0.05, max: 500 }))
+        .doc("Alto en metros (en modo ground, fondo en Z); por defecto, el del ancho"),
+      mode: v.optional(v.enum(IMAGE_MODES)).doc("billboard (por defecto), upright o ground"),
+    }),
+    apply(ctx, args) {
+      const scene = findScene(ctx.project, args.sceneId);
+      const width = args.width ?? 2;
+      const params = {
+        uri: args.uri,
+        width,
+        height: args.height ?? width,
+        mode: args.mode ?? "billboard",
+      };
+      const base = baseFields(
+        ctx,
+        scene,
+        args,
+        "img",
+        args.name ?? "Imagen",
+        defaultMaterial("#ffffff"),
+      );
+      return insert(scene, { ...base, kind: "image", params });
+    },
+  }),
   createCharacter: defineOp({
     name: "createCharacter",
     category: "construccion",
@@ -1193,10 +1233,13 @@ export const OPERATIONS = {
               ...streetParamPatch,
               ...roomParamPatch,
               assetId: v.optional(v.id()),
-              height: v.optional(v.number({ min: 0.3, max: 10 })),
+              width: v.optional(v.number({ min: 0.05, max: 500 })),
+              height: v.optional(v.number({ min: 0.05, max: 500 })),
               color: v.optional(v.color()),
               surface: v.optional(v.enum(SURFACE_TEXTURES)),
               imageUri: v.optional(v.string({ max: 20_000_000 })),
+              uri: v.optional(v.string({ min: 1, max: IMAGE_URI_MAX, pattern: IMAGE_URI })),
+              mode: v.optional(v.enum(IMAGE_MODES)),
             },
             { strict: true },
           ),
@@ -1243,6 +1286,18 @@ export const OPERATIONS = {
         if (entity.kind === "character" && args.params.assetId)
           requireAsset(entity.params.assetId, "character");
         if (entity.kind === "room") validateRoomDoors(entity.params);
+        // The patch is shared by every kind; the entity's own schema has the last word.
+        const issues: Issue[] = [];
+        if (entity.kind !== "image")
+          for (const key of ["width", "height"] as const) {
+            const n = (args.params as Record<string, unknown>)[key];
+            const min = key === "width" ? 1 : 0.3;
+            if (typeof n === "number" && n < min)
+              issues.push({ path: `params.${key}`, message: `mínimo ${min} para ${entity.kind}` });
+          }
+        entitySchema.parse(entity, "", issues);
+        if (issues.length)
+          throw new OperationError(`Parámetros no válidos para ${entity.kind}`, issues);
       }
       return { created: [], touched: [entity.id] };
     },

@@ -344,6 +344,10 @@ export function subjectOf(scene: WorldScene, entityId: string): Subject | null {
       height = e.params.height * s[1];
       radius = 0.4;
       break;
+    case "image":
+      height = (e.params.mode === "ground" ? 0.5 : e.params.height) * s[1];
+      radius = (e.params.width / 2) * Math.max(s[0], s[2]);
+      break;
     case "object": {
       const asset = ASSET_CATALOG.find((a) => a.id === e.params.assetId);
       const size = asset?.size ?? [1, 1, 1];
@@ -827,6 +831,8 @@ export function obstaclesOf(scene: WorldScene, exclude: ReadonlySet<string>): Bo
       } else footprint(position, yaw, sx / 2, sz / 2, 0, sy);
     } else if (e.kind === "character") {
       footprint(position, yaw, 0.25, 0.25, 0, e.params.height * sc[1]);
+    } else if (e.kind === "image" && e.params.mode === "upright") {
+      footprint(position, yaw, (e.params.width / 2) * sc[0], 0.05, 0, e.params.height * sc[1]);
     }
   }
   return boxes;

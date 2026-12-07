@@ -16,6 +16,7 @@ No existe ningún otro camino para cambiar un mundo: todo cambio es una **operac
 ```bash
 npm run world:server            # servidor local en http://127.0.0.1:4317 (solo localhost)
 npm run world:editor            # editor visual (Vite) — se conecta al servidor si está activo
+npm run world -- templates       # mundos listos para rodar
 npm run world -- new "Madrid 1919" --template madrid_1919
 npm run world -- apply <worldId> examples/world/cinematic-shots.json
 npm run world -- run <worldId> scripts/world/cinematic-sequence.ts
@@ -53,6 +54,15 @@ const casa = world.createBuilding({
 const calle = world.createStreet({ assetId: "street_cobblestone_1919", length: 80 });
 const farola = world.createObject({ assetId: "lamp_post_1919", position: [-6.2, 0, 4] });
 const paseante = world.createCharacter({ assetId: "man_suit_1919", position: [-3, 0, -12] });
+// Imágenes: recorte que mira a cámara, panel en una pared o calcomanía en el suelo
+const cartel = world.createImage({
+  uri: "/images/cartel.png", // o data:image/png;base64,… o https://…
+  mode: "upright",
+  width: 1.2,
+  height: 1.8,
+  position: [-7.95, 1.2, 3],
+  rotation: [0, 90, 0],
+});
 world.animateEntity({
   entityId: paseante,
   keyframes: [
@@ -84,36 +94,37 @@ Consultas: `world.project`, `world.scene(sceneId?)`, `world.entity(id)`.
 Todas aceptan `sceneId` opcional (por defecto, la escena activa) e `id` explícito opcional.
 `npm run world -- ops <nombre>` o `GET /api/operations` devuelven el esquema JSON exacto de argumentos.
 
-| Operación                                                            | Categoría    | Descripción                                                                                    |
-| -------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------- |
-| `createScene`                                                        | escena       | Crea una escena nueva (con cámara, sol y cielo por defecto) y opcionalmente la activa.         |
-| `duplicateScene`                                                     | escena       | Duplica una escena completa con ids nuevos.                                                    |
-| `renameScene`                                                        | escena       | Cambia el nombre de una escena.                                                                |
-| `deleteScene`                                                        | escena       | Elimina una escena (no la última) y los planos de secuencia que la usan.                       |
-| `setActiveScene`                                                     | escena       | Activa una escena.                                                                             |
-| `setEnvironment`                                                     | escena       | Cielo, niebla, exposición, suelo; `preset`: day, golden_hour, dusk, night, overcast, interior. |
-| `setProjectInfo`                                                     | escena       | Nombre y descripción del mundo.                                                                |
-| `createBuilding`                                                     | construcción | Edificio procedural detallado (fachadas, balcones, comercios, cornisas, tejados).              |
-| `createStreet`                                                       | construcción | Calle con calzada, aceras, bordillos, alcantarillas y vías de tranvía con catenaria.           |
-| `createRoom`                                                         | construcción | Sala interior con muros, huecos de puerta, rodapiés, molduras y techo opcional.                |
-| `createTerrain`                                                      | construcción | Terreno plano (plaza, explanada, campo).                                                       |
-| `createObject`                                                       | construcción | Objeto de la biblioteca (farolas, tranvía, árboles, mobiliario, atrezo…).                      |
-| `importModel`                                                        | construcción | Modelo glTF/GLB (data: URI, `/models/…` o URL http(s)).                                        |
-| `createCharacter`                                                    | construcción | Personaje 2D pintado (billboard orientado a cámara).                                           |
-| `updateEntity`                                                       | entidades    | Nombre, transformación, material, visibilidad o parámetros.                                    |
-| `placeCharacter`                                                     | entidades    | Mueve/orienta un personaje.                                                                    |
-| `deleteEntity`                                                       | entidades    | Elimina una entidad (y sus hijos) y sus pistas.                                                |
-| `duplicateEntity`                                                    | entidades    | Duplica una entidad desplazada por `offset`.                                                   |
-| `groupEntities` / `ungroup`                                          | entidades    | Agrupar / desagrupar.                                                                          |
-| `createCamera` / `updateCamera` / `deleteCamera` / `setActiveCamera` | cámaras      | Cámaras con óptica de cine (ver §5).                                                           |
-| `createShot`                                                         | cámaras      | **Plano de cine completo** (ver §5).                                                           |
-| `createCinematicSequence`                                            | secuencias   | **Secuencia de varios planos de cine** alrededor de un sujeto.                                 |
-| `createLight` / `updateLight` / `deleteLight`                        | luces        | directional, point, spot, ambient, hemisphere.                                                 |
-| `createTimeline` / `updateTimeline` / `deleteTimeline`               | animación    | Líneas de tiempo.                                                                              |
-| `animateCamera`                                                      | animación    | Keyframes de `position`, `target`, `fov`, `roll`, `focusDistance`.                             |
-| `animateEntity`                                                      | animación    | Keyframes de `position`, `rotation`, `scale`.                                                  |
-| `animateLight`                                                       | animación    | Keyframes de `position`, `target`, `intensity`.                                                |
-| `createSequence` / `deleteSequence`                                  | secuencias   | Lista ordenada de planos (escena + cámara + línea de tiempo + duración).                       |
+| Operación                                                            | Categoría    | Descripción                                                                                                                                              |
+| -------------------------------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createScene`                                                        | escena       | Crea una escena nueva (con cámara, sol y cielo por defecto) y opcionalmente la activa.                                                                   |
+| `duplicateScene`                                                     | escena       | Duplica una escena completa con ids nuevos.                                                                                                              |
+| `renameScene`                                                        | escena       | Cambia el nombre de una escena.                                                                                                                          |
+| `deleteScene`                                                        | escena       | Elimina una escena (no la última) y los planos de secuencia que la usan.                                                                                 |
+| `setActiveScene`                                                     | escena       | Activa una escena.                                                                                                                                       |
+| `setEnvironment`                                                     | escena       | Cielo, niebla, exposición, suelo; `preset`: day, golden_hour, dusk, night, overcast, interior; `backdrop` (alrededores): city, countryside, coast, none. |
+| `setProjectInfo`                                                     | escena       | Nombre y descripción del mundo.                                                                                                                          |
+| `createBuilding`                                                     | construcción | Edificio procedural detallado (fachadas, balcones, comercios, cornisas, tejados).                                                                        |
+| `createStreet`                                                       | construcción | Calle con calzada, aceras, bordillos, alcantarillas y vías de tranvía con catenaria.                                                                     |
+| `createRoom`                                                         | construcción | Sala interior con muros, huecos de puerta, rodapiés, molduras y techo opcional.                                                                          |
+| `createTerrain`                                                      | construcción | Terreno plano (plaza, explanada, campo); `surface: "water"` para mar, río o dársena.                                                                     |
+| `createObject`                                                       | construcción | Objeto de la biblioteca (farolas, tranvía, árboles, mobiliario, atrezo…).                                                                                |
+| `importModel`                                                        | construcción | Modelo glTF/GLB (data: URI, `/models/…` o URL http(s)).                                                                                                  |
+| `createCharacter`                                                    | construcción | Personaje 2D pintado (billboard orientado a cámara).                                                                                                     |
+| `createImage`                                                        | construcción | Imagen PNG/JPEG/WebP/GIF: `billboard` (recorte), `upright` (panel) o `ground` (calcomanía).                                                              |
+| `updateEntity`                                                       | entidades    | Nombre, transformación, material, visibilidad o parámetros.                                                                                              |
+| `placeCharacter`                                                     | entidades    | Mueve/orienta un personaje.                                                                                                                              |
+| `deleteEntity`                                                       | entidades    | Elimina una entidad (y sus hijos) y sus pistas.                                                                                                          |
+| `duplicateEntity`                                                    | entidades    | Duplica una entidad desplazada por `offset`.                                                                                                             |
+| `groupEntities` / `ungroup`                                          | entidades    | Agrupar / desagrupar.                                                                                                                                    |
+| `createCamera` / `updateCamera` / `deleteCamera` / `setActiveCamera` | cámaras      | Cámaras con óptica de cine (ver §5).                                                                                                                     |
+| `createShot`                                                         | cámaras      | **Plano de cine completo** (ver §5).                                                                                                                     |
+| `createCinematicSequence`                                            | secuencias   | **Secuencia de varios planos de cine** alrededor de un sujeto.                                                                                           |
+| `createLight` / `updateLight` / `deleteLight`                        | luces        | directional, point, spot, ambient, hemisphere.                                                                                                           |
+| `createTimeline` / `updateTimeline` / `deleteTimeline`               | animación    | Líneas de tiempo.                                                                                                                                        |
+| `animateCamera`                                                      | animación    | Keyframes de `position`, `target`, `fov`, `roll`, `focusDistance`.                                                                                       |
+| `animateEntity`                                                      | animación    | Keyframes de `position`, `rotation`, `scale`.                                                                                                            |
+| `animateLight`                                                       | animación    | Keyframes de `position`, `target`, `intensity`.                                                                                                          |
+| `createSequence` / `deleteSequence`                                  | secuencias   | Lista ordenada de planos (escena + cámara + línea de tiempo + duración).                                                                                 |
 
 Easings: `linear`, `easeIn`, `easeOut`, `easeInOut`, `cubic`, `smooth`, `spline` (Catmull-Rom: trayectorias de cámara suaves).
 
@@ -228,7 +239,7 @@ Estilos: `epic` (dron, grúa descendente, subterránea, travelling lateral, acer
 | `GET /api/catalog`                         | Biblioteca de assets.                                                   |
 | `POST /api/validate`                       | Valida un `.chrono-world.json`.                                         |
 | `GET /api/worlds`                          | Lista de mundos.                                                        |
-| `POST /api/worlds`                         | Crea `{ name, template?: empty \| madrid_1919 \| bunker }`.             |
+| `POST /api/worlds`                         | Crea `{ name, template? }` (ver plantillas en §8).                      |
 | `GET /api/worlds/:id`                      | Proyecto completo y revisión.                                           |
 | `PUT /api/worlds/:id`                      | Reemplaza el proyecto (`baseRevision` opcional → 409 si hay conflicto). |
 | `DELETE /api/worlds/:id`                   | Borra el mundo.                                                         |
@@ -249,7 +260,8 @@ curl -s -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
 
 ```
 npm run world -- list
-npm run world -- new "Nombre" [--template empty|madrid_1919|bunker]
+npm run world -- templates
+npm run world -- new "Nombre" [--template <plantilla>]
 npm run world -- show <worldId> [--json]
 npm run world -- apply <worldId> <commands.json> [--dry-run]
 npm run world -- run <worldId> <script.ts> [--dry-run]
@@ -263,3 +275,55 @@ npm run world -- export <worldId> <out.chrono-world.json>
 
 Con el servidor activo, la CLI habla con él (el editor ve los cambios al instante); si no, trabaja sobre `worlds/`.
 `run` ejecuta un script `export default (world: ChronoWorldAPI) => …` sobre una copia local y envía las operaciones grabadas como **un único lote** validado.
+
+---
+
+## 8. Plantillas de mundos
+
+`src/world/templates.ts` es el único registro: lo usan el servidor (`POST /api/worlds`), la CLI
+(`--template`), el cliente del navegador y el diálogo **Nuevo mundo** del editor. Cada plantilla se
+construye solo con la API pública, en una transacción (un paso de deshacer), y deja dos cámaras de
+cine listas (la segunda activa).
+
+| Plantilla           | Mundo                                                                                    | Luz / alrededores          |
+| ------------------- | ---------------------------------------------------------------------------------------- | -------------------------- |
+| `empty`             | Mundo vacío con una cámara                                                               | día / ciudad               |
+| `madrid_1919`       | Calle con tranvía, comercios, farolas, acacias, vehículos y transeúntes; travelling bajo | hora dorada / ciudad       |
+| `madrid_noche`      | La misma calle de noche con cuatro transeúntes                                           | noche / ciudad             |
+| `plaza_monumental`  | Plaza con monumento de bronce, dos fuentes, setos, bancos y palacios clásicos            | día / ciudad               |
+| `pueblo_castellano` | Plaza de pueblo con ayuntamiento, fuente, pozo, mercado, almiares, cercas y camino real  | hora dorada / campo        |
+| `puerto_1920`       | Muelle de granito, grúas, almacenes, vapor atracado, embarcadero con botes y mar abierto | atardecer / costa          |
+| `trinchera_1916`    | Trinchera con parapeto, pasarela, alambradas, cañón de campaña y campamento              | nublado con niebla / campo |
+| `barrio_industrial` | Fábricas, corralas obreras, postes de telégrafo y calle de tierra                        | nublado / ciudad           |
+| `bunker`            | Interior de búnker con pasillo, sala de mando y dormitorios                              | interior                   |
+
+### Alrededores (`environment.backdrop`)
+
+- `city` (por defecto): ciudad lejana en retícula alrededor del contenido, torres, cúpulas y colinas.
+- `countryside`: campo abierto — granjas con pajar, choperas, sotos, un pueblo con campanario en el horizonte y colinas cercanas.
+- `coast`: la línea de costa la marca el borde del terreno de agua (`surface: "water"`) más cercano; el suelo y la ciudad quedan del lado de tierra y el mar abierto sigue hasta el horizonte.
+- `none`: nada más allá de la escena.
+
+## 9. Imágenes y arrastrar y soltar
+
+`createImage({ uri, width?, height?, mode? })` — `uri` admite `data:image/(png|jpeg|webp|gif);base64,…`
+(hasta ~20 MB), `/images/archivo.png` (servido por el proyecto) o una URL `http(s)`. El origen está en
+la base de la imagen (en `ground`, en el centro). Los PNG con transparencia proyectan la sombra de su
+propia silueta.
+
+En el editor, suelta archivos sobre el visor:
+
+| Qué sueltas                      | Dónde           | Resultado                                                |
+| -------------------------------- | --------------- | -------------------------------------------------------- |
+| Imagen (PNG, JPG, WebP, GIF)     | Suelo           | Recorte de pie que mira a cámara (`billboard`)           |
+| Imagen                           | Pared o fachada | Cuadro/cartel colgado y orientado a la pared (`upright`) |
+| Imagen + **Mayús**               | Cualquier sitio | Calcomanía en el suelo (`ground`)                        |
+| Imagen                           | Un personaje    | Sustituye la figura pintada por la imagen (`imageUri`)   |
+| Imagen arrastrada desde otra web | Cualquier sitio | Igual, con la URL http(s) original                       |
+| `.glb` / `.gltf`                 | Cualquier sitio | `importModel` en ese punto                               |
+| `.chrono-world.json`             | Cualquier sitio | Se abre como mundo nuevo                                 |
+
+Las imágenes se reducen a 2048 px como máximo antes de guardarse en el mundo. Varias imágenes
+soltadas a la vez se colocan una junto a otra. El botón **🖼 Importar imagen** de la barra hace lo
+mismo con un selector de archivos, y el inspector de una imagen permite cambiar el modo, el tamaño y
+la imagen.

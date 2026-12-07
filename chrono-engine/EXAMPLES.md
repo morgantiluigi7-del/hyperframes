@@ -151,7 +151,43 @@ export default function (world: ChronoWorldAPI) {
 }
 ```
 
-## 5. Desde el editor
+## 5. Otros mundos e imágenes
+
+```bash
+npm run world -- templates
+npm run world -- new "Puerto" --template puerto_1920
+npm run world -- new "Frente" --template trinchera_1916
+```
+
+```ts
+// Un pueblo propio, con campo alrededor y un cartel colgado en una fachada
+export default (world: ChronoWorldAPI) =>
+  world.transaction("Mi pueblo", () => {
+    world.setEnvironment({ preset: "golden_hour", backdrop: "countryside" });
+    world.createTerrain({ position: [0, 0, 0], width: 40, depth: 40, surface: "dirt" });
+    world.createObject({ assetId: "fountain", position: [0, 0, 0] });
+    world.createObject({ assetId: "well", position: [-8, 0, 6] });
+    const casa = world.createBuilding({
+      assetId: "building_modest",
+      position: [0, 0, -14],
+      facadeColor: "#efe7d6",
+    });
+    world.createImage({
+      uri: "/images/bando.png",
+      mode: "upright",
+      width: 0.8,
+      height: 1.1,
+      position: [2, 1.3, -9.95],
+    });
+    world.createShot({ type: "crane_down", subjectId: casa });
+  });
+```
+
+En el editor basta con **arrastrar** la imagen al visor: sobre el suelo queda de pie mirando a cámara,
+sobre una pared se cuelga en ella, sobre un personaje le pone su imagen y con **Mayús** se pega en el
+suelo. Detalles en `API_DOCUMENTATION.md` §9.
+
+## 6. Desde el editor
 
 1. Selecciona un edificio o personaje → panel **🎬 Planos de cine** → elige el plano → **Crear plano**.
    El visor pasa a mirar por la nueva cámara y reproduce el movimiento.
@@ -159,7 +195,7 @@ export default function (world: ChronoWorldAPI) {
 3. Selecciona una cámara → **Óptica de cine**: objetivo en mm, inclinación, foco, diafragma, cámara en mano y formato.
 4. Barra superior → **Calidad**: Borrador (rápido), Alta (bloom, grado, profundidad de campo, bandas), Cine (además GTAO y sombras 4K).
 
-## 6. HTTP directo
+## 7. HTTP directo
 
 ```bash
 TOKEN=$(cat .chrono/token)

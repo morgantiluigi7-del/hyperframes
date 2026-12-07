@@ -48,7 +48,8 @@ grados Euler `[x, y, z]`. Colores `#rrggbb`. Ids: letras, números, `_` y `-`.
 | `skyColor`, `horizonColor`, `fogColor`, `groundColor` | color                                                                   | `horizonColor` también tiñe la bruma de la ciudad lejana                    |
 | `fogDensity`                                          | 0 … 0.2                                                                 | Niebla exponencial                                                          |
 | `exposure`                                            | 0.1 … 4                                                                 | Exposición del tone mapping ACES                                            |
-| `showGround`                                          | boolean                                                                 | Suelo infinito y ciudad lejana                                              |
+| `showGround`                                          | boolean                                                                 | Suelo infinito y alrededores                                                |
+| `backdrop`                                            | `city` \| `countryside` \| `coast` \| `none` (opcional, `city`)         | Alrededores hasta el horizonte; `coast` usa el agua de la escena como costa |
 
 ## Entity
 
@@ -65,9 +66,10 @@ Campos comunes: `id`, `name`, `kind`, `parentId` (grupo o `null`), `transform { 
 | `object`    | `assetId`                                                                                                                                                                                                                     |
 | `model`     | `uri` (data: URI, `/models/…`, http(s)), `format` (`glb`, `gltf`), `assetId`                                                                                                                                                  |
 | `character` | `assetId`, `height`, `color`, `imageUri` (PNG/WebP opcional)                                                                                                                                                                  |
+| `image`     | `uri` (`data:image/png\|jpeg\|webp\|gif;base64,…`, `/images/…`, http(s)), `width`, `height` (0.05 … 500 m), `mode` (`billboard`, `upright`, `ground`)                                                                         |
 | `group`     | `{}`                                                                                                                                                                                                                          |
 
-`material.texture`: `none`, `plaster`, `brick`, `stone`, `cobblestone`, `asphalt`, `concrete`, `wood`, `dirt`, `grass`, `metal`.
+`material.texture` y `terrain.surface`: `none`, `plaster`, `brick`, `stone`, `cobblestone`, `asphalt`, `concrete`, `wood`, `dirt`, `grass`, `metal`, `water` (oleaje procedural; un terreno de agua bajo el nivel del suelo hace de mar, río o dársena).
 
 ## CameraDef
 

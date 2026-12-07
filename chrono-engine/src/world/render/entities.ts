@@ -10,6 +10,7 @@ import type {
   BuildingEntity,
   CharacterEntity,
   Entity,
+  ImageEntity,
   MaterialSpec,
   RoomEntity,
   StreetEntity,
@@ -216,21 +217,24 @@ function buildCharacter(e: CharacterEntity, onTexture: (t: THREE.Texture) => voi
     side: THREE.DoubleSide,
     roughness: 0.9,
   });
+  const plane = markTint(new THREE.Mesh(geom, material));
+  plane.castShadow = true;
+  const depth = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking,
+    map: material.map,
+    alphaTest: 0.5,
+  });
+  plane.customDepthMaterial = depth;
   if (p.imageUri) {
     new THREE.TextureLoader().load(p.imageUri, (t) => {
       t.colorSpace = THREE.SRGBColorSpace;
       material.map = t;
       material.needsUpdate = true;
+      depth.map = t; // the shadow follows the image's own silhouette
+      depth.needsUpdate = true;
       onTexture(t);
     });
   }
-  const plane = markTint(new THREE.Mesh(geom, material));
-  plane.castShadow = true;
-  plane.customDepthMaterial = new THREE.MeshDepthMaterial({
-    depthPacking: THREE.RGBADepthPacking,
-    map: material.map,
-    alphaTest: 0.5,
-  });
   g.add(plane);
   const blob = new THREE.Mesh(
     new THREE.CircleGeometry(width * 0.6, 20),
@@ -245,6 +249,95 @@ function buildCharacter(e: CharacterEntity, onTexture: (t: THREE.Texture) => voi
   blob.position.y = 0.02;
   g.add(blob);
   return { object: g, lightAnchors: [], billboard: plane };
+}
+
+/* --------------------------------- image --------------------------------- */
+
+let placeholder: THREE.Texture | null = null;
+/** Grey checkerboard shown while an image loads (or if it fails to). */
+function placeholderTexture(): THREE.Texture {
+  if (placeholder) return placeholder;
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d")!;
+  for (let y = 0; y < 8; y++)
+    for (let x = 0; x < 8; x++) {
+      g.fillStyle = (x + y) % 2 ? "#8a8a8a" : "#b5b5b5";
+      g.fillRect(x * 8, y * 8, 8, 8);
+    }
+  placeholder = new THREE.CanvasTexture(c);
+  placeholder.colorSpace = THREE.SRGBColorSpace;
+  return placeholder;
+}
+
+const imageCache = new Map<string, Promise<THREE.Texture>>();
+function loadImageTexture(uri: string): Promise<THREE.Texture> {
+  let hit = imageCache.get(uri);
+  if (!hit) {
+    hit = new Promise((resolve, reject) => {
+      const loader = new THREE.TextureLoader();
+      loader.setCrossOrigin("anonymous");
+      loader.load(
+        uri,
+        (t) => {
+          t.colorSpace = THREE.SRGBColorSpace;
+          t.anisotropy = 8;
+          resolve(t);
+        },
+        undefined,
+        reject,
+      );
+    });
+    imageCache.set(uri, hit);
+    hit.catch(() => imageCache.delete(uri));
+  }
+  return hit;
+}
+
+/**
+ * An image placed in the world. Cut-outs and panels use alpha testing so a PNG
+ * with transparency casts a shadow of its own silhouette; ground decals blend
+ * softly over the floor.
+ */
+function buildImage(e: ImageEntity, onTexture: () => void): BuiltEntity {
+  const p = e.params;
+  const g = new THREE.Group();
+  const ground = p.mode === "ground";
+  const geom = new THREE.PlaneGeometry(p.width, p.height);
+  if (ground) {
+    geom.rotateX(-Math.PI / 2);
+    geom.translate(0, 0.02, 0);
+  } else geom.translate(0, p.height / 2, 0);
+  const material = new THREE.MeshStandardMaterial({
+    map: placeholderTexture(),
+    side: THREE.DoubleSide,
+    roughness: 0.9,
+    ...(ground
+      ? { transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }
+      : { alphaTest: 0.5 }),
+  });
+  const plane = markTint(new THREE.Mesh(geom, material));
+  plane.name = "image";
+  plane.castShadow = !ground;
+  plane.receiveShadow = true;
+  const depth = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking,
+    map: material.map,
+    alphaTest: 0.5,
+  });
+  if (!ground) plane.customDepthMaterial = depth;
+  g.add(plane);
+  loadImageTexture(p.uri).then(
+    (t) => {
+      material.map = t;
+      material.needsUpdate = true;
+      depth.map = t;
+      depth.needsUpdate = true;
+      onTexture();
+    },
+    () => console.warn(`[chrono] no se pudo cargar la imagen de ${e.id}`),
+  );
+  return { object: g, lightAnchors: [], billboard: p.mode === "billboard" ? plane : undefined };
 }
 
 /* --------------------------------- model --------------------------------- */
@@ -311,6 +404,9 @@ export function buildEntity(e: Entity, onAsyncChange: () => void): BuiltEntity {
       break;
     case "model":
       built = buildModel(e.params.uri, onAsyncChange);
+      break;
+    case "image":
+      built = buildImage(e, onAsyncChange);
       break;
     case "group":
     default:

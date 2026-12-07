@@ -41,11 +41,15 @@ Además del motor 2.5D, el proyecto incluye **CHRONO WORLD** (`src/world/`, thre
 
 - **Detalle procedural**: fachadas con balcones de forja, comercios con rótulo y escaparate, cornisas, mansardas; calles con adoquín, bordillos de granito, alcantarillas y tranvía con catenaria; materiales PBR, cielo físico, ciudad lejana y ciclo día/noche con ventanas encendidas.
 - **Cinematografía**: 20 tipos de plano en un comando — grúa, cámara subterránea a ras de suelo, dron, travelling, órbita, seguimiento, efecto vértigo, cámara en mano, cenital, sobre el hombro, cambio de foco, holandés, barrido, steadicam… — con objetivos en mm, profundidad de campo real, bandas 2.39:1, trayectorias spline y evitación de obstáculos. Secuencias completas (`epic`, `documentary`, `thriller`, `intimate`).
+- **Muchos mundos**: plantillas listas para rodar — calle de Madrid 1919 (de día y de noche), plaza monumental, pueblo castellano, puerto de 1920 con vapor atracado y mar abierto, trinchera de 1916 en la niebla, barrio industrial y búnker — y alrededores por escena (ciudad, campo, costa o nada).
+- **Arrastrar y soltar imágenes**: suelta un PNG/JPG/WebP en el visor y queda como recorte que mira a cámara, como cuadro colgado en una pared, como calcomanía en el suelo (Mayús) o como imagen de un personaje. También se sueltan modelos `.glb`/`.gltf` y mundos `.chrono-world.json`.
 - **IA**: servidor local (solo `127.0.0.1`, con token), CLI y scripts TypeScript.
 
 ```bash
 npm run world:server   # API local
 npm run world:editor   # editor visual 3D
+npm run world -- templates                                  # lista de mundos
+npm run world -- new "Puerto" --template puerto_1920
 npm run world -- new "Madrid 1919" --template madrid_1919
 npm run world -- apply madrid-1919 examples/world/cinematic-shots.json
 ```

@@ -160,6 +160,20 @@ button.icon {
   min-height: 0;
   outline: none;
 }
+.viewport.drop-target::after {
+  content: "Suelta aquí: imagen, modelo .glb/.gltf o mundo .json";
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 15px;
+  pointer-events: none;
+}
 .viewport-canvas {
   position: absolute;
   inset: 0;
