@@ -15,6 +15,12 @@ Objetivo: que cada vídeo salga igual de bien y que **ningún error llegue a la 
 | Total | | **≈ 85, tope 95** |
 Cada clip de 5 s da 2-3 cortes (inicio distinto + encuadre distinto), así 14 clips llenan 30-35 cortes. Nada de modelos de 22-60 créditos salvo que Luis lo pida por escrito. **El tope por Short lo confirma Luis antes de empezar; si se va a superar, se para y se pregunta.**
 
+## Generaciones gratis guardadas (usar en el vídeo 3)
+- Luis tiene en Higgsfield 5 generaciones gratis: **2 de Isekai y 3 de Genjutsu** (anotado el 7-dic-2026).
+- Se usan en el **tercer vídeo** («Madrid oculto · parte 3»), con `use_free_gens: true` y sin pasar nunca a créditos si se rechazan.
+- Antes de planificar: comprobar con Higgsfield que siguen disponibles y qué hace cada una. Genjutsu sirve para mover un personaje con el movimiento de otro vídeo o para cambiar un objeto. Reservarlas para los 2-3 planos más espectaculares (gancho y remate), no para relleno.
+- Al gastarlas, borrar esta nota.
+
 ## Los 9 pasos (no se salta ninguno)
 | # | Paso | Gasto | Control antes de seguir |
 |---|---|---|---|
