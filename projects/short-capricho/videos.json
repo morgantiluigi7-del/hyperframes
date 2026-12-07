@@ -1,0 +1,21 @@
+{
+"_nota": "Prompts de animación (Higgsfield seedance_2_0_mini, 9:16, 720p, sin audio). c01 usa p01 como fotograma inicial y p01b como final.",
+"c01": {"d": 5, "prompt": "Continuous vertical camera move: starts perfectly top-down high above the garden map, then descends straight down fast, diving through the lawn, the grass and the brown soil layers as if the ground were a cutaway, and arrives inside the underground bunker revealed in cross-section. Smooth, no cuts, miniature diorama style."},
+"c02": {"d": 5, "prompt": "The cartoon character walks down the long staircase holding the lantern; the lantern swings and its warm light flickers on the damp walls; the camera follows him down. Stylized 3D miniature."},
+"c03": {"d": 5, "prompt": "Searchlight beams sweep the smoky dusk sky, the small biplanes fly over, a distant explosion flashes and smoke rises; the cartoon character in the street flinches and holds his hat. Stylized 3D miniature."},
+"c04": {"d": 5, "prompt": "The ceiling shakes hard: plaster and dust fall onto the map table, the hanging bulb swings, papers jump; the officers duck and the cartoon character looks up worried. Stylized 3D miniature."},
+"c05": {"d": 5, "prompt": "The light bulb above the cartoon character's head flashes on brightly, he grins slyly and drives the shovel into the ground with one strong push, earth flies. Stylized 3D miniature."},
+"c06": {"d": 7, "prompt": "Gentle golden-hour camera glide through the romantic garden: the rowing boat slides along the canal, leaves sway, the cartoon character strolls admiring the palace and statues. Stylized 3D miniature."},
+"c07": {"d": 5, "prompt": "Above ground the couples stroll and ducks paddle by the canal; below the grass, in the cutaway, the workers swing their picks and earth falls into the cart. Stylized 3D miniature."},
+"c08": {"d": 5, "prompt": "Camera tilts up slowly along the tall measuring pole and the vertical shaft toward the tiny circle of daylight far above, while workers dig and dust floats in the bulb light. Stylized 3D miniature."},
+"c09": {"d": 5, "prompt": "Slow top-down push-in over the bunker plan: the corridors and rooms light up one after another, glowing lines tracing the galleries. Stylized 3D miniature."},
+"c10": {"d": 5, "prompt": "The heavy round steel door swings shut with a violent slam, a burst of dust; the cartoon character leaps back and his bowler hat flies into the air and spins. Stylized 3D miniature."},
+"c11": {"d": 5, "prompt": "The cartoon character cranks the ventilation pump fast, the fan spins, air rushes so his red bow tie flaps wildly; water ripples in the tanks. Stylized 3D miniature."},
+"c12": {"d": 5, "prompt": "A bomb falls onto the garden surface and explodes in a big burst of dirt and smoke; below, inside the intact bunker, only a little dust drops from the ceiling, the stick figures stay calm and the cartoon character gives a thumbs up. Stylized 3D miniature."},
+"c13": {"d": 5, "prompt": "Slow push-in toward the cartoon character as he leans closer to the camera whispering a secret; the single bulb flickers in the dark corridor. Stylized 3D miniature."},
+"c14": {"d": 5, "prompt": "The stick-figure commander taps the big map firmly and gives orders, officers nod and pick up field telephones, a typewriter clacks; the cartoon character watches from the doorway. Stylized 3D miniature."},
+"c15": {"d": 5, "prompt": "Slow eerie camera drift through the abandoned corridor: dust motes float in the single light beam, a drop falls into a puddle, a broken bulb sways. Stylized 3D miniature."},
+"c16": {"d": 6, "prompt": "The tour group walks through the restored bunker following the guide; the cartoon character at the front jumps with joy and claps. Stylized 3D miniature."},
+"c17": {"d": 5, "prompt": "The cartoon character moves the big magnifying glass across the path, freezes, then looks up suspiciously at the camera; the couple strolls past behind him. Stylized 3D miniature."},
+"c18": {"d": 5, "prompt": "The cartoon character points straight at the camera with a challenging grin, then taps his bowler hat and winks; leaves fall in the golden light. Stylized 3D miniature."}
+}
