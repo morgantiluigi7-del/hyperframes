@@ -37,6 +37,12 @@ Dron que desciende · órbita 15-30° · acercamiento lento · seguimiento a ras
 inserto de detalle · contrapicado · plano general que avanza.
 Nunca dos planos seguidos con el mismo movimiento. Corte con cada idea de la voz.
 9:16, acción centrada, tercio inferior limpio para el subtítulo.
+**Actualizado 7-dic-2026 (receta Rick's Clips, skill `kit/skills/testigo-receta-cine`):** cada
+corte cambia de TIPO de plano (general → primerísimo plano → ras de suelo → inclinado → por encima
+del hombro), objeto desenfocado en primer término, muchos primeros planos del Testigo con cara
+distinta en cada corte, un estilo de cámara por bloque del guion (dron / al hombro / travelling y
+barridos / cine negro / dron flotando / acercamiento final). Prohibido el mismo zoom pequeño en
+todos los cortes y el Testigo cayendo en picado en planos aéreos.
 
 ## Estructura de 60 s
 0-3 gancho (la acción más rara, ya en movimiento) · 3-10 situación (dron + general) ·
@@ -114,3 +120,10 @@ retrasada · [ ] restos con gravedad · [ ] el muñeco sigue en 2D.
   segundo; nada de relleno. Si un plano no aporta, se quita.
 - Física clara en cada contacto (ver sección Física).
 - Datos solo verificados; el humor va en el tono y en las reacciones, nunca inventando hechos.
+
+## Guion hipnótico (7-dic-2026, receta Rick's Clips)
+Historia de UNA persona o rol, no de un tema · frases de 3-6 palabras en presente, una por plano ·
+cada frase deja algo abierto («pero…», «hasta que…», «así que…») · frases gemelas de contraste
+(«Arriba, la gente pasea. Abajo… cavan.») · cifras solas en frase corta con cartel · gancho que
+contradice la imagen y remate que vuelve a él. Detalle completo en la skill
+`kit/skills/testigo-receta-cine/SKILL.md`.
