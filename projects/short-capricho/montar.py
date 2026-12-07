@@ -47,7 +47,7 @@ CARTELES = [
 ]
 # Tramos que no se parten en dos tomas (la bajada inicial debe verse entera).
 SIN_CORTE = {1}
-SIN_ZOOM = set()
+SIN_ZOOM = {13, 18}  # primeros planos: la toma más cerrada cortaría el sombrero
 # Golpes (s): «bombardean», la puerta estanca, la bomba sobre el jardín.
 IMPACTS = [13.85, 36.45, 42.60]
 
