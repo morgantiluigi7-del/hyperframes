@@ -211,8 +211,10 @@ export class CinemaPipeline {
   setMood(glow: number, preset: string): void {
     if (this.bloom) {
       // Thresholds are in linear HDR: only real light sources (lamps, sun glints) bloom.
-      this.bloom.strength = 0.12 + glow * 0.45;
-      this.bloom.threshold = glow > 0.5 ? 0.9 : 2.6;
+      this.bloom.strength = preset === "night" ? 0.12 + glow * 0.45 : 0.12 + glow * 0.25;
+      // A bright dusk sky must not bloom: only lamps and lit windows do.
+      this.bloom.threshold =
+        preset === "night" || preset === "interior" ? 0.9 : preset === "dusk" ? 2.2 : 2.6;
       this.bloom.radius = 0.5;
     }
     if (this.grade) {
