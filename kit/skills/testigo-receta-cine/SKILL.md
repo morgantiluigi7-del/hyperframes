@@ -47,6 +47,23 @@ Cada bloque del guion tiene su propia «gramática»; así el vídeo no se sient
 3. Transcribir la voz (ElevenLabs creative_transcribe_audio) y medir: palabras por frase, conectores que dejan algo abierto, dónde va cada dato.
 4. Añadir lo nuevo a esta skill (sección «Hallazgos») en vez de dejarlo en la conversación.
 
+## 6. Plantilla maestra (8-dic-2026): lo que se adopta
+Análisis traído por Luis sobre @ricksclips3000. Se adopta lo que se puede hacer con nuestras herramientas (imagen + Seedance + motor `montar.py`); lo demás queda como referencia.
+**Luz (lo que hace que no parezca barato):** en cada prompt de imagen, luz direccional marcada con haces de luz (god rays), sombras suaves en el suelo, brillos en metal, zonas en penumbra; y en el Testigo **luz de borde (rim light) del color de la luz del sitio** (naranja con velas/antorchas, azul en noche) + **sombra de contacto bajo los pies**.
+**3 capas:** objeto desenfocado delante (ya estaba) + Testigo nítido + fondo con desenfoque suave (bokeh). Los brazos del Testigo pasan por delante y por detrás de los objetos.
+**Actuación:** el Testigo no se pasea; se queda en su sitio y actúa con microgestos rápidos (señalar, arquear una ceja, mirar a cámara con complicidad). Los personajes históricos lo ignoran (recurso cómico fijo).
+**Anclaje en el contraplano:** al cortar 180° entre dos personajes, el objeto compartido (mesa, mapa, vasija) sigue en el encuadre. Mirada coherente: si el otro está a la derecha, el Testigo mira a la derecha.
+**Guion:** giro de retención hacia el segundo 25-26 («Pero había un problema que nadie calculó…»); historia real con un detalle o error pequeño que lo cambia todo; la última frase enlaza con la primera para que el vídeo haga bucle.
+**Apertura alternativa al dron:** primerísimo plano de un objeto clave que se abre en 0,4 s (sube la cámara, se aleja y cambia el foco) para revelar la sala. Usar cuando el gancho es un objeto y no un lugar.
+**Sonido:** whoosh en barridos (ya en el motor), sonidos reales de objetos y una capa de ambiente de época muy baja todo el vídeo (fuego, viento, multitud, eco).
+**Clímax:** el Testigo inmóvil en medio del caos, con el objeto del principio.
+
+**No se adopta (o ya lo tenemos mejor):**
+- 20-24 planos: mantenemos 30-35 cortes; el ritmo actual ha dado 100.000+ en Instagram.
+- Crash zoom 0,2 s y whip pan 0,15-0,25 s: ya son `golpe` y `barrido` del motor.
+- Personaje recurrente con rasgo fijo: ya lo es (bombín negro + pajarita roja); no añadir gabardina ni otros rasgos.
+- Datos sin fuente de la plantilla («4 veces más visitas», «hecho con Blender/Three.js») no se usan como hechos.
+
 ## Hallazgos guardados
 - 2026-12-07 · vías del tren: plano general de grupo → primer plano de cara → primerísimo plano que llena la pantalla → plano a ras de suelo desde las vías → plano inclinado con cara de rabia. Narración en tercera persona sobre un solo trabajador («He's the youngest on the job. His boss…»).
 - 2026-12-07 · emperador y vasija: plano general del trono con vasija desenfocada delante → plano medio del personaje junto al objeto; la expresión cambia en cada corte (desconfiado → ojos abiertos → sudor). Frase partida en golpes: «told the emperor… if this ever falls out… run.»
