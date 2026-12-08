@@ -18,6 +18,7 @@ plan.json (ver kit/receta/plan_plantilla.json):
     entrada        "corte" seco · "barrido" lateral con desenfoque · "golpe" de zoom · "temblor"
     continuo       true solo para un movimiento de cámara que debe verse entero (dron inicial), hasta 5 s
     texto          la frase (solo documentación)
+  grado: "rick" para el color medido de Rick's Clips (más luz, sombras violeta); sin él, color original.
   sonidos: efectos fijos [segundo, "audio/sfx/x.mp3", volumen, duración_máx (opcional)].
   whoosh: {"archivo": "audio/sfx/whoosh.mp3", "volumen": 0.5}: suena solo en cada corte con
     «barrido» (0,12 s antes del corte) y en los cortes que lleven "sfx_whoosh": true.
@@ -76,7 +77,8 @@ for i, c in enumerate(CORTES):
         x += f"+(iw-{W})/2*max(0\\,1-t/0.2)"
     if entrada == "temblor" or any(c["desde"] <= t < c["hasta"] for t in IMPACTS):
         t0 = next((t - c["desde"] for t in IMPACTS if c["desde"] <= t < c["hasta"]), 0.0)
-        sh = f"+12*sin(t*47)*max(0\\,1-abs(t-{t0:.3f})/0.45)"
+        # temblor medido en Rick's Clips: cambia de lado cada fotograma y se apaga en 6-8 fotogramas
+        sh = f"+7*cos(t*{FPS}*PI)*max(0\\,1-abs(t-{t0:.3f})/0.26)"
         if z < 1.04:
             z, zexpr = 1.04, ("(1.04+0.12*max(0\\,1-t/0.2))" if entrada == "golpe" else "1.04")
         x += sh
@@ -191,8 +193,13 @@ for j, efecto in enumerate(SFX):
 fc = ";".join(fx) + (f";{mezcla}amix=inputs={n}:normalize=0:duration=first,apad,atrim=0:{END},"
                      "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,volume=4.6dB,alimiter=limit=0.84:level=false[aout]")
 
+# Grado de color opcional ("grado": "rick"): sube los medios (luz mediana 0,31 -> 0,43) y enfría las
+# sombras de marrón a violeta, como los vídeos medidos de Rick's Clips. Va antes de los subtítulos.
+GRADOS = {"rick": "curves=all='0/0 0.25/0.35 0.5/0.62 0.8/0.87 1/1',"
+                  "colorbalance=rs=-0.18:gs=-0.06:bs=0.28:rm=-0.04:bm=0.05,eq=saturation=0.92,"}
+GRADO = GRADOS.get(plan.get("grado", ""), "")
 run(["ffmpeg", "-v", "error", "-y", "-i", "tmp/video.mp4", *inputs, "-filter_complex",
-     f"[0]subtitles=tmp/subs.ass:fontsdir=fonts,trim=0:{END},setpts=PTS-STARTPTS[vout];{fc}",
+     f"[0]{GRADO}subtitles=tmp/subs.ass:fontsdir=fonts,trim=0:{END},setpts=PTS-STARTPTS[vout];{fc}",
      "-map", "[vout]", "-map", "[aout]", "-t", f"{END}", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
      "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
      "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", plan["salida"]])

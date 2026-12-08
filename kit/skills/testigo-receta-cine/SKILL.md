@@ -64,6 +64,15 @@ Análisis traído por Luis sobre @ricksclips3000. Se adopta lo que se puede hace
 - Personaje recurrente con rasgo fijo: ya lo es (bombín negro + pajarita roja); no añadir gabardina ni otros rasgos.
 - Datos sin fuente de la plantilla («4 veces más visitas», «hecho con Blender/Three.js») no se usan como hechos.
 
+## 7. Mediciones de Rick's Clips (repositorios analizados el 8-dic-2026; detalle en `kit/referencias/analisis_repos_2026-12-08.md`)
+- **Color**: más luz y sombras violeta, no marrones. Prompt: «bright exposure, warm key light, cool blue-violet shadows». En el montaje `"grado": "rick"` (nuestro búnker medía luz 0,31 contra 0,43-0,57 de Rick, y sombras marrones).
+- **La luz cuenta la historia**: mediodía → atardecer → noche azul cuando llega la explicación.
+- **Cámara a la altura de los ojos del personaje** en la mayoría de planos; inclinada (holandés) en caídas y sustos.
+- **Voz más rápida**: Rick va a 3,6 palabras/s; nosotros a 2,6. Guion de 185-200 palabras para 60-66 s.
+- **Guion**: 1.ª frase = el acto raro con un detalle exacto · presente desde la 2.ª · el objeto se describe sin nombrarlo hasta el final · un burlón con un chiste · una regla con número que se rompe · escalada en pasos con fecha · «Verás…» al principio (4-11 %) o en el último tercio (65-94 %), nunca en medio · la última frase es la respuesta y se corta (bucle).
+- **Transiciones**: mejor seguir un objeto de un sujeto al siguiente, barrido o fundido corto al cambiar de sitio, que un corte seco entre dos planos sin relación.
+- **Estilo de época para 2-3 planos «documento»** (manuscrito iluminado en la Edad Media, grabado en Florencia, mapa impreso en guerras); el resto, nuestro diorama.
+
 ## Hallazgos guardados
 - 2026-12-07 · vías del tren: plano general de grupo → primer plano de cara → primerísimo plano que llena la pantalla → plano a ras de suelo desde las vías → plano inclinado con cara de rabia. Narración en tercera persona sobre un solo trabajador («He's the youngest on the job. His boss…»).
 - 2026-12-07 · emperador y vasija: plano general del trono con vasija desenfocada delante → plano medio del personaje junto al objeto; la expresión cambia en cada corte (desconfiado → ojos abiertos → sudor). Frase partida en golpes: «told the emperor… if this ever falls out… run.»
