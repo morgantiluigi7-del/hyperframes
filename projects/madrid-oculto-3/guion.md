@@ -1,4 +1,4 @@
-# Madrid oculto 3 · Guion (borrador mezclado, pendiente de aprobación de Luis)
+# Madrid oculto 3 · Guion (APROBADO por Luis 2026-12-08)
 
 Madrid tiene un secreto… y está debajo de toda la ciudad. Kilómetros de túneles. Y no son del metro.
 Siglo nueve. Un emir levanta aquí una fortaleza: Mayrit. Y su nombre, según la teoría más aceptada, habla de agua. Pero aquí no hay un gran río. Solo arroyos… y tierra seca.
