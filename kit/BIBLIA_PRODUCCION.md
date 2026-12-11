@@ -176,7 +176,7 @@ Uso previsto en Testigo:
 Condición: es código de terceros → se instala y ejecuta solo con el «sí» de Luis (por npm `sculta-3d` o compilando el repo).
 
 ## Sonido en cada acción (11-dic-2026 · decisión de Luis)
-Librería propia en `kit/sonidos/` (28 efectos sintetizados, sin derechos, reutilizables en todos los vídeos; ver su README).
+Librería propia en `kit/sonidos/` (68 efectos en dos tandas; ya no hace falta Epidemic para efectos sintetizados, sin derechos, reutilizables en todos los vídeos; ver su README).
 - Un efecto en **cada acción física y cada corte importante**, sincronizado al fotograma con la física de la escena (portazo, rebote, salto, aparición).
 - **Reyes:** `campana` cuando aparecen o mandan; `trompeta-comica` en sus gags y en los fracasos cómicos.
 - **Gags:** `boing` en saltos y bombines, `rebote` en objetos que botan, `pop` en apariciones, `golpe-seco` en impactos.

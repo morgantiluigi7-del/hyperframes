@@ -1,6 +1,6 @@
 {
  "titulo": "Reyes vs Papá Noel — especial",
- "salida": "salida/reyes-vs-papanoel-v1.mp4",
+ "salida": "salida/reyes-vs-papanoel-v2.mp4",
  "insignia": "ESPECIAL NAVIDAD",
  "musica": {
   "archivo": "audio/musica.mp3",
@@ -51,13 +51,13 @@
  "sonidos": [
   [
    0.2,
-   "audio/sfx/cascabeles.mp3",
+   "../../kit/sonidos/cascabeles-largo.wav",
    0.35,
    3.6
   ],
   [
    4.42,
-   "audio/sfx/portazo.mp3",
+   "../../kit/sonidos/portazo.wav",
    0.9,
    1.4
   ],
@@ -86,9 +86,21 @@
    3
   ],
   [
+   8.75,
+   "../../kit/sonidos/estrellitas.wav",
+   0.3,
+   3
+  ],
+  [
    11.15,
    "../../kit/sonidos/pop.wav",
    0.45,
+   3
+  ],
+  [
+   12.35,
+   "../../kit/sonidos/papel-desplegar.wav",
+   0.35,
    3
   ],
   [
@@ -110,6 +122,12 @@
    3
   ],
   [
+   13.7,
+   "../../kit/sonidos/fanfarria-corta.wav",
+   0.35,
+   3
+  ],
+  [
    13.95,
    "../../kit/sonidos/pop.wav",
    0.4,
@@ -123,7 +141,7 @@
   ],
   [
    17.3,
-   "../../kit/sonidos/latigazo.wav",
+   "../../kit/sonidos/papel-rasgar.wav",
    0.5,
    3
   ],
@@ -140,8 +158,14 @@
    3
   ],
   [
+   19.2,
+   "../../kit/sonidos/gota-sudor.wav",
+   0.5,
+   3
+  ],
+  [
    20.45,
-   "audio/sfx/llamar.mp3",
+   "../../kit/sonidos/llamar-puerta.wav",
    0.7,
    1.0
   ],
@@ -159,7 +183,7 @@
   ],
   [
    24.92,
-   "audio/sfx/portazo.mp3",
+   "../../kit/sonidos/portazo.wav",
    0.95,
    1.4
   ],
@@ -195,13 +219,13 @@
   ],
   [
    28.6,
-   "../../kit/sonidos/trompeta-comica.wav",
+   "../../kit/sonidos/silbato-descenso.wav",
    0.5,
    3
   ],
   [
    30.2,
-   "../../kit/sonidos/viento.wav",
+   "../../kit/sonidos/tic-tac.wav",
    0.25,
    3
   ],
@@ -242,6 +266,12 @@
    3
   ],
   [
+   41.83,
+   "../../kit/sonidos/impacto-cine.wav",
+   0.5,
+   3
+  ],
+  [
    41.85,
    "../../kit/sonidos/campana.wav",
    0.55,
@@ -272,9 +302,27 @@
    3
   ],
   [
+   50.3,
+   "../../kit/sonidos/caramelos-lluvia.wav",
+   0.4,
+   3
+  ],
+  [
+   52.45,
+   "../../kit/sonidos/camello-gruñido.wav",
+   0.5,
+   3
+  ],
+  [
    52.53,
    "../../kit/sonidos/trompeta-comica.wav",
    0.55,
+   3
+  ],
+  [
+   53.45,
+   "../../kit/sonidos/papel-desplegar.wav",
+   0.35,
    3
   ],
   [
@@ -290,6 +338,18 @@
    3
   ],
   [
+   56.2,
+   "../../kit/sonidos/cascabeles.wav",
+   0.3,
+   1.5
+  ],
+  [
+   56.25,
+   "../../kit/sonidos/regalo-abrir.wav",
+   0.35,
+   3
+  ],
+  [
    56.3,
    "../../kit/sonidos/aplauso-breve.wav",
    0.3,
@@ -302,12 +362,6 @@
    3
   ],
   [
-   56.2,
-   "audio/sfx/cascabeles.mp3",
-   0.3,
-   2.5
-  ],
-  [
    58.9,
    "../../kit/sonidos/puerta-cruje.wav",
    0.4,
@@ -315,7 +369,7 @@
   ],
   [
    59.82,
-   "audio/sfx/portazo.mp3",
+   "../../kit/sonidos/portazo.wav",
    0.95,
    1.4
   ],

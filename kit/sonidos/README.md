@@ -38,3 +38,48 @@ de pico; en la mezcla bajarlos bajo la voz según el gag.
 
 Regla de la biblia: un efecto en cada corte, impacto y gag, sincronizado con
 la física de la escena. Generados el 2026-12-10.
+
+## Tanda 2 (40 efectos, 2026-12-11)
+
+| Archivo | Duración | Para qué sirve |
+|---|---|---|
+| portazo.wav | 0.8 s | Puerta de madera que se cierra de golpe |
+| llamar-puerta.wav | 1.0 s | Tres golpes de nudillos en madera |
+| cascabeles.wav | 1.5 s | Cascabeles de trineo, sacudida corta |
+| cascabeles-largo.wav | 4.0 s | Cascabeles en bucle, ritmo de galope |
+| tambor-comico.wav | 0.9 s | Ba-dum-tss de remate |
+| silbato-descenso.wav | 0.8 s | Silbido que baja, decepción |
+| silbato-ascenso.wav | 0.6 s | Silbido que sube, sorpresa |
+| gota-sudor.wav | 0.2 s | «Plic» agudo y corto |
+| ojos-parpadeo.wav | 0.1 s | «Blink» muy suave |
+| trago-nervioso.wav | 0.4 s | «Gulp» cartoon |
+| estiramiento-goma.wav | 0.7 s | Algo que se estira |
+| squash.wav | 0.3 s | Aplastamiento blando |
+| grillos.wav | 2.5 s | Silencio incómodo |
+| tic-tac.wav | 3.0 s | Reloj, espera (bucle) |
+| ronquido.wav | 1.5 s | Personaje dormido o aburrido |
+| estrellitas.wav | 0.8 s | Brillo mágico, destello |
+| swoosh-grave.wav | 0.7 s | Barrido lento y pesado |
+| riser-corto.wav | 1.2 s | Subida de tensión antes de un golpe |
+| impacto-cine.wav | 1.0 s | Golpe grave de tráiler, cola corta |
+| pagina-pasar.wav | 0.5 s | Pasar página de libro |
+| papel-desplegar.wav | 0.6 s | Decorado de papel que se levanta |
+| papel-rasgar.wav | 0.4 s | Hoja de calendario que se arranca |
+| espadas-choque.wav | 0.5 s | Dos espadas metálicas |
+| flecha.wav | 0.5 s | Flecha que pasa silbando |
+| caballo-galope.wav | 2.0 s | Galope sobre tierra (bucle) |
+| camello-gruñido.wav | 0.8 s | Gruñido cómico de camello |
+| multitud-murmullo.wav | 3.0 s | Gente de fondo, plaza o mercado (bucle) |
+| multitud-ovacion.wav | 1.5 s | Vítores breves |
+| cañon.wav | 1.2 s | Disparo de cañón cartoon |
+| piedra-arrastre.wav | 1.5 s | Bloque de piedra que se arrastra |
+| cadena-metal.wav | 1.0 s | Cadena que se mueve, puente levadizo o prisión |
+| antorcha.wav | 2.0 s | Fuego que crepita (bucle) |
+| llave-cerradura.wav | 0.7 s | Llave que gira y abre |
+| fanfarria-corta.wav | 1.5 s | Trompetas reales de anuncio |
+| gong.wav | 2.0 s | Gong oriental |
+| tren-silbato.wav | 1.5 s | Silbato de tren antiguo |
+| maquina-escribir.wav | 1.2 s | Tecleo y campanita de fin de línea |
+| radio-antigua.wav | 1.5 s | Interferencia de radio años 30-40 |
+| regalo-abrir.wav | 0.6 s | Papel de regalo rasgándose |
+| caramelos-lluvia.wav | 1.2 s | Caramelos que caen sobre adoquines |
