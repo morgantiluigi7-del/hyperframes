@@ -1,11 +1,12 @@
 // Personajes de papel de Testigo del Pasado (dibujo propio). Cada uno devuelve un recorte {c,w,h,ax,ay}.
 import { cut } from './art.js';
 import { sh, blob, rr, INK } from './paper.js';
+import { cara, EXPR } from './caras.js';
 const TAU = Math.PI * 2;
 function limb(x, pts, lw) { x.beginPath(); x.moveTo(...pts[0]); if (pts.length === 3) x.quadraticCurveTo(...pts[1], ...pts[2]); else x.lineTo(...pts[1]); x.lineWidth = lw; x.strokeStyle = INK; x.lineCap = 'round'; x.stroke(); }
 // El Testigo: cabeza blanca redonda, contorno grueso, miembros de alambre, bombín, pajarita roja, guantes blancos, zapatos
 export function testigo(hm, p = {}) {
-  const { brazoI = 'abajo', brazoD = 'abajo', cara = 'curioso' } = p;
+  const { brazoI = 'abajo', brazoD = 'abajo' } = p;
   return cut(hm * .62, hm, (x, W, H) => {
     const cx = W / 2, r = W * .33, hy = H * .27, lw = W * .035;
     // piernas
@@ -19,10 +20,7 @@ export function testigo(hm, p = {}) {
     for (const [pos, s] of [[brazoI, -1], [brazoD, 1]]) { const m = mano(pos, s); limb(x, [hombro, [cx + s * W * .25, hy + r * 1.7], m], lw); x.beginPath(); x.arc(m[0], m[1], W * .06, 0, TAU); sh(x, '#ffffff', lw * .6); }
     // cabeza
     x.beginPath(); x.arc(cx, hy, r, 0, TAU); sh(x, '#ffffff', lw * 1.3);
-    // ojos y boca
-    const oj = r * .3;
-    if (cara === 'asombro') { for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * oj, hy - r * .05, r * .11, r * .17, 0, 0, TAU); x.fillStyle = INK; x.fill(); } x.beginPath(); x.ellipse(cx, hy + r * .45, r * .13, r * .17, 0, 0, TAU); x.fillStyle = INK; x.fill(); }
-    else { for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * oj + r * .05, hy - r * .05, r * .09, r * .14, 0, 0, TAU); x.fillStyle = INK; x.fill(); } x.beginPath(); x.moveTo(cx - r * .25, hy + r * .38); x.quadraticCurveTo(cx + r * .05, hy + r * .55, cx + r * .3, hy + r * .32); x.lineWidth = lw * .7; x.strokeStyle = INK; x.stroke(); }
+    cara(x, cx, hy + r * .08, r, p.e || EXPR.neutra, { parpadeo: p.parpadeo || 0 });
     // bombín
     x.beginPath(); x.ellipse(cx, hy - r * .78, r * 1.05, r * .17, 0, 0, TAU); sh(x, '#1d1b1a', lw * .5);
     x.beginPath(); x.moveTo(cx - r * .7, hy - r * .8); x.bezierCurveTo(cx - r * .75, hy - r * 1.75, cx + r * .75, hy - r * 1.75, cx + r * .7, hy - r * .8); x.closePath(); sh(x, '#1d1b1a', lw * .5);
@@ -33,7 +31,7 @@ export function testigo(hm, p = {}) {
   }, { border: 12 });
 }
 // Papá Noel genérico con saco al hombro
-export function papaNoel(hm) {
+export function papaNoel(hm, p = {}) {
   return cut(hm * .95, hm, (x, W, H) => {
     const cx = W * .45, lw = W * .02;
     // saco
@@ -49,14 +47,15 @@ export function papaNoel(hm) {
     // cabeza, barba, gorro
     x.beginPath(); x.arc(cx, H * .25, W * .13, 0, TAU); sh(x, '#ffd9b8', lw);
     blob(x, cx, H * .36, W * .16, H * .09, .08, 9); sh(x, '#fffdf7', lw);
-    x.beginPath(); x.arc(cx - W * .05, H * .235, W * .018, 0, TAU); x.arc(cx + W * .05, H * .235, W * .018, 0, TAU); x.fillStyle = INK; x.fill();
-    x.beginPath(); x.arc(cx, H * .275, W * .03, 0, TAU); sh(x, '#f2a48a', lw * .6);
+    cara(x, cx, H * .245, W * .13, p.e || EXPR.neutra, { parpadeo: p.parpadeo || 0, boca: false });
+    x.beginPath(); x.arc(cx, H * .27, W * .028, 0, TAU); sh(x, '#f2a48a', lw * .6);
+    { const e = p.e || EXPR.neutra, mw = W * .05 * e.ancho, mh = W * .06 * e.abre, my = H * .33; x.beginPath(); x.ellipse(cx, my + e.curva * -2, mw, Math.max(mh, W * .008), 0, 0, TAU); x.fillStyle = '#3a1a1a'; x.fill(); }
     x.beginPath(); x.moveTo(cx - W * .14, H * .17); x.quadraticCurveTo(cx - W * .02, H * .02, cx + W * .2, H * .1); x.lineTo(cx + W * .14, H * .17); x.closePath(); sh(x, '#d42a2f', lw);
     rr(x, cx - W * .16, H * .155, W * .32, H * .04, 10); sh(x, '#fff8ee', lw); x.beginPath(); x.arc(cx + W * .21, H * .1, W * .04, 0, TAU); sh(x, '#fff8ee', lw);
   }, { border: 12 });
 }
 // Abuela en el umbral, brazos cruzados, ceño fruncido
-export function abuela(hm) {
+export function abuela(hm, p = {}) {
   return cut(hm * .55, hm, (x, W, H) => {
     const cx = W / 2, lw = W * .03;
     x.beginPath(); x.moveTo(cx - W * .32, H * .97); x.quadraticCurveTo(cx - W * .34, H * .45, cx - W * .18, H * .36); x.lineTo(cx + W * .18, H * .36); x.quadraticCurveTo(cx + W * .34, H * .45, cx + W * .32, H * .97); x.closePath(); sh(x, '#2f2a3a', lw);
@@ -64,8 +63,7 @@ export function abuela(hm) {
     rr(x, cx - W * .28, H * .5, W * .56, H * .09, 18); sh(x, '#2f2a3a', lw);
     x.beginPath(); x.arc(cx, H * .24, W * .2, 0, TAU); sh(x, '#f1cfae', lw);
     x.beginPath(); x.arc(cx, H * .2, W * .21, Math.PI * 1.02, Math.PI * 1.98); sh(x, '#c9c6c2', lw); x.beginPath(); x.arc(cx, H * .055, W * .1, 0, TAU); sh(x, '#c9c6c2', lw);
-    for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx + s * W * .14, H * .2); x.lineTo(cx + s * W * .03, H * .225); x.lineWidth = lw; x.strokeStyle = INK; x.stroke(); x.beginPath(); x.arc(cx + s * W * .08, H * .245, W * .025, 0, TAU); x.fillStyle = INK; x.fill(); }
-    x.beginPath(); x.moveTo(cx - W * .07, H * .31); x.quadraticCurveTo(cx, H * .29, cx + W * .07, H * .31); x.lineWidth = lw * .8; x.stroke();
+    cara(x, cx, H * .25, W * .19, p.e || EXPR.enfado, { parpadeo: p.parpadeo || 0 });
   }, { border: 12 });
 }
 // Fachada madrileña de los años treinta con hueco de puerta y balcón

@@ -1,0 +1,9 @@
+<!doctype html><html><body style="margin:0;background:#efe6d2"><canvas id="c" width="1500" height="1150"></canvas>
+<script type="module">
+import * as P from './personajes.js'; import { EXPR } from './caras.js';
+const c = document.getElementById('c'), x = c.getContext('2d'); x.font = '600 26px sans-serif'; x.fillStyle = '#3a2a24'; x.textAlign = 'center';
+const n = Object.keys(EXPR); 
+n.forEach((k, i) => { const it = P.testigo(.07, { e: EXPR[k], brazoD: k === 'feliz' || k === 'risa' ? 'arriba' : 'abajo' }); const col = i % 5, row = Math.floor(i / 5);
+  x.drawImage(it.c, 40 + col * 290, 20 + row * 410, it.c.width * .95, it.c.height * .95); x.fillText(k, 40 + col * 290 + it.c.width * .47, 405 + row * 410); });
+window.READY = true;
+</script></body></html>
