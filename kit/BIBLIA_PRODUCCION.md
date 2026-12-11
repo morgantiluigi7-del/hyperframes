@@ -165,3 +165,12 @@ Ejemplo de referencia: `projects/especial-reyes/guion_v4_historia.md`.
 - Cámara lenta: UN movimiento suave por plano (dolly-in, dolly-out con subida, travelling lateral, atravesar la escena, POV acompañante). Sin zoom digital, sin temblor, sin órbitas, sin movimientos combinados. La velocidad la dan los cortes y el parallax.
 - Siempre tres capas: objeto grande delante, personaje, fondo 3D completo.
 - Cara exagerada y distinta en cada plano; física con causa visible; nada se transforma en otra cosa.
+
+## Herramienta: Sculta (11-dic-2026 · Luis la está probando)
+Repositorio `morgantiluigi7-del/sculta` (fork). Motor 3D sin GPU para piezas y maquetas geométricas exactas:
+exporta `.glb`, renders PNG de estudio (frente, lado, planta, isométrica) y planos SVG con medidas. **No hace personajes ni animación.**
+Uso previsto en Testigo:
+1. **Maquetas exactas** que la IA dibuja mal: corte del búnker a 15 m, pozos en fila con galería en pendiente, planta de un túnel, un mecanismo (engranajes, puertas). Se modela en Sculta → render isométrico → se usa como **imagen de referencia** en gpt_image para pasarlo a diorama de plastilina con el Testigo. Geometría correcta, coste 0.
+2. **Planos «documento»** (SVG con medidas) para 1-2 planos de estilo plano técnico.
+3. **GLB** para Blender o Three.js si un día hacemos un movimiento de cámara 3D real.
+Condición: es código de terceros → se instala y ejecuta solo con el «sí» de Luis (por npm `sculta-3d` o compilando el repo).
