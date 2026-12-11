@@ -1,0 +1,298 @@
+{
+ "clips": [
+  "c01",
+  "c02",
+  "c03",
+  "c04",
+  "c05",
+  "c06",
+  "c07",
+  "c08",
+  "c09",
+  "c10",
+  "c11",
+  "c12",
+  "c13",
+  "c14"
+ ],
+ "requests": [
+  {
+   "index": 1,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "epic",
+    "medias": [
+     {
+      "value": "6896902c-c575-4fd0-a1f4-cb9ac7cad6ba",
+      "role": "start_image"
+     },
+     {
+      "value": "8165b62c-6bae-4485-9440-d6a0106576a8",
+      "role": "end_image"
+     }
+    ],
+    "prompt": "Cinematic continuous shot: slow drone descent over the clay-tile rooftops at dawn, the camera sinks down past a street and through the ground into the cutaway, revealing the water tunnels; it ends at eye level with El Testigo raising his lantern, amazed. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 2,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "comedy",
+    "medias": [
+     {
+      "value": "c6a97c89-8967-4a0d-a643-6b6f3f278dc0",
+      "role": "start_image"
+     }
+    ],
+    "prompt": "Cinematic eye-level medium shot with a very slow push-in: El Testigo checks his ticket and looks down the tunnel waiting for a train; a water drop falls and plinks on his bowler hat; he blinks and shrugs at the camera. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 3,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "epic",
+    "medias": [
+     {
+      "value": "a4e16b04-afb2-4fdb-beef-60f89e35ff5c",
+      "role": "start_image"
+     }
+    ],
+    "prompt": "Cinematic slow crane up and arc around the hill: tiny workers lift stones, a wooden crane swings a block onto the wall, dust drifts through the sun rays, the stream sparkles below. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 4,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "drama",
+    "medias": [
+     {
+      "value": "6d4a6ec2-bcfc-4b83-8b18-b47f3915ddec",
+      "role": "start_image"
+     }
+    ],
+    "prompt": "Cinematic handheld shaky camera at eye level: El Testigo shakes the empty clay cup, one single drop falls, he looks at the camera with a sad face; heat haze shimmers over the cracked earth. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 5,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "comedy",
+    "medias": [
+     {
+      "value": "7747f515-433e-4581-8149-382e2c5af188",
+      "role": "start_image"
+     }
+    ],
+    "prompt": "Cinematic handheld shaky camera tracking along the queue at eye level: people shuffle forward with their jars, El Testigo gets squeezed and stares worried at the dry spout. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 6,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "drama",
+    "medias": [
+     {
+      "value": "88868ac5-02ea-428a-9889-f690deaa4f4e",
+      "role": "start_image"
+     }
+    ],
+    "prompt": "Cinematic ground-level slow push-in on his face: El Testigo listens with his ear on the cobblestones, then his eyes snap wide open; a ripple crosses the puddle in front of him. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 7,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "epic",
+    "medias": [
+     {
+      "value": "fac0b4f4-c937-49f2-b5f4-c63dcb55899c",
+      "role": "start_image"
+     },
+     {
+      "value": "7d2a2e9a-6984-44f4-81a9-b80d498105af",
+      "role": "end_image"
+     }
+    ],
+    "prompt": "Cinematic continuous shot: the camera glides low over the dry field along the line of stone wells, then cranes down through one well shaft into the sloping gallery, ending at eye level with El Testigo walking with his lantern beside the flowing water. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 8,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "action",
+    "medias": [
+     {
+      "value": "6dc9d06d-deb0-4a91-a817-b3325f5ab719",
+      "role": "start_image"
+     }
+    ],
+    "prompt": "Cinematic dolly forward tracking at eye level: water seeps from the sandy wall and trickles into the channel, lantern light sparkles on the drops, El Testigo taps the wet wall and grins at the camera. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 9,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "comedy",
+    "medias": [
+     {
+      "value": "13ad203e-8fdc-439d-9851-77637f9d92cd",
+      "role": "start_image"
+     }
+    ],
+    "prompt": "Cinematic static eye-level shot with a slight push-in: El Testigo pats the tunnel wall looking for something, gives up, and looks at the camera puzzled, raising one eyebrow, while the water keeps flowing by itself behind him. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 10,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "action",
+    "medias": [
+     {
+      "value": "4e44d1e8-e5a9-4a6d-b4da-2da33ad572e6",
+      "role": "start_image"
+     }
+    ],
+    "prompt": "Cinematic smooth lateral tracking shot from left to right: above, people stroll slowly across the sunny square; below, the water rushes fast along the tunnel; El Testigo points up and winks at the camera. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 11,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "epic",
+    "medias": [
+     {
+      "value": "11ec9cf8-3d7d-4f8d-bad0-66d96b1804c2",
+      "role": "start_image"
+     }
+    ],
+    "prompt": "Cinematic slow dolly forward toward the palace: the king, seen from behind, points at the palace; El Testigo nods and unrolls the plan; water flows through the open hatch toward the palace. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 12,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "comedy",
+    "medias": [
+     {
+      "value": "db387d69-38ac-43a7-8dc1-59dd1f8e0e93",
+      "role": "start_image"
+     }
+    ],
+    "prompt": "Cinematic slow push-in with a warm beam of light: El Testigo gulps water from the clay cup with a big happy face; water carriers fill jars, the donkey flicks its ears, water splashes from the spouts. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 13,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "drama",
+    "medias": [
+     {
+      "value": "f5bb2c29-6f25-407b-ae04-b6e6c17b9f24",
+      "role": "start_image"
+     },
+     {
+      "value": "54da2019-5a49-4405-93ae-1a5ff028b3e3",
+      "role": "end_image"
+     }
+    ],
+    "prompt": "Cinematic continuous shot: in the dark abandoned tunnel, dust floats in a thin beam of light; then warm lights along the floor switch on one by one toward the camera, the tunnel becomes clean and restored, and El Testigo steps in to lead the visitors. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  },
+  {
+   "index": 14,
+   "params": {
+    "model": "seedance_2_0_mini",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "bitrate_mode": "high",
+    "generate_audio": false,
+    "genre": "epic",
+    "medias": [
+     {
+      "value": "0dd55698-e80d-4f10-8014-36e139f0c4fd",
+      "role": "start_image"
+     }
+    ],
+    "prompt": "Cinematic fast push-in to his face: El Testigo at the tunnel exit turns to the camera with a mysterious smile; warm desert wind blows dust; the line of ancient well mounds glows in the sunset. El Testigo stays in place and acts with quick snappy micro-gestures (point, raise one eyebrow, glance at camera). Camera at the character's eye level, smooth motivated movement. Stylized 3D miniature, volumetric light, shallow depth of field."
+   }
+  }
+ ]
+}
