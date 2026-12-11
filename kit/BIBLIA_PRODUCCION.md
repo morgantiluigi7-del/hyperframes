@@ -174,3 +174,11 @@ Uso previsto en Testigo:
 2. **Planos «documento»** (SVG con medidas) para 1-2 planos de estilo plano técnico.
 3. **GLB** para Blender o Three.js si un día hacemos un movimiento de cámara 3D real.
 Condición: es código de terceros → se instala y ejecuta solo con el «sí» de Luis (por npm `sculta-3d` o compilando el repo).
+
+## Sonido en cada acción (11-dic-2026 · decisión de Luis)
+Librería propia en `kit/sonidos/` (28 efectos sintetizados, sin derechos, reutilizables en todos los vídeos; ver su README).
+- Un efecto en **cada acción física y cada corte importante**, sincronizado al fotograma con la física de la escena (portazo, rebote, salto, aparición).
+- **Reyes:** `campana` cuando aparecen o mandan; `trompeta-comica` en sus gags y en los fracasos cómicos.
+- **Gags:** `boing` en saltos y bombines, `rebote` en objetos que botan, `pop` en apariciones, `golpe-seco` en impactos.
+- **Cambios de plano:** `whoosh-rapido` (o `whip-pan`) en cada cambio de escena; no en los reencuadres del mismo clip.
+- En `plan.json`: rutas `../../kit/sonidos/<nombre>.wav`, volumen 0,3-0,55 bajo la voz.

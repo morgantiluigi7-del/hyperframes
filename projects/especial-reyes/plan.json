@@ -62,10 +62,100 @@
    1.4
   ],
   [
+   4.5,
+   "../../kit/sonidos/golpe-seco.wav",
+   0.5,
+   3
+  ],
+  [
+   4.55,
+   "../../kit/sonidos/boing.wav",
+   0.45,
+   3
+  ],
+  [
+   4.7,
+   "../../kit/sonidos/rebote.wav",
+   0.35,
+   3
+  ],
+  [
+   8.7,
+   "../../kit/sonidos/ding-idea.wav",
+   0.3,
+   3
+  ],
+  [
+   11.15,
+   "../../kit/sonidos/pop.wav",
+   0.45,
+   3
+  ],
+  [
+   12.8,
+   "../../kit/sonidos/pop.wav",
+   0.35,
+   3
+  ],
+  [
+   13.7,
+   "../../kit/sonidos/campana.wav",
+   0.45,
+   3
+  ],
+  [
+   13.7,
+   "../../kit/sonidos/pop.wav",
+   0.4,
+   3
+  ],
+  [
+   13.95,
+   "../../kit/sonidos/pop.wav",
+   0.4,
+   3
+  ],
+  [
+   14.2,
+   "../../kit/sonidos/pop.wav",
+   0.4,
+   3
+  ],
+  [
+   17.3,
+   "../../kit/sonidos/latigazo.wav",
+   0.5,
+   3
+  ],
+  [
+   17.4,
+   "../../kit/sonidos/pop.wav",
+   0.4,
+   3
+  ],
+  [
+   18.9,
+   "../../kit/sonidos/crash-zoom.wav",
+   0.45,
+   3
+  ],
+  [
    20.45,
    "audio/sfx/llamar.mp3",
    0.7,
    1.0
+  ],
+  [
+   21.35,
+   "../../kit/sonidos/puerta-cruje.wav",
+   0.45,
+   3
+  ],
+  [
+   22.5,
+   "../../kit/sonidos/redoble-corto.wav",
+   0.3,
+   3
   ],
   [
    24.92,
@@ -74,10 +164,142 @@
    1.4
   ],
   [
-   25.25,
-   "audio/sfx/boing.mp3",
-   0.6,
-   1.0
+   24.99,
+   "../../kit/sonidos/golpe-seco.wav",
+   0.55,
+   3
+  ],
+  [
+   25.04,
+   "../../kit/sonidos/boing.wav",
+   0.5,
+   3
+  ],
+  [
+   25.15,
+   "../../kit/sonidos/rebote.wav",
+   0.4,
+   3
+  ],
+  [
+   26.6,
+   "../../kit/sonidos/whoosh-rapido.wav",
+   0.3,
+   3
+  ],
+  [
+   27.2,
+   "../../kit/sonidos/pop.wav",
+   0.4,
+   3
+  ],
+  [
+   28.6,
+   "../../kit/sonidos/trompeta-comica.wav",
+   0.5,
+   3
+  ],
+  [
+   30.2,
+   "../../kit/sonidos/viento.wav",
+   0.25,
+   3
+  ],
+  [
+   33.09,
+   "../../kit/sonidos/pop.wav",
+   0.45,
+   3
+  ],
+  [
+   34.06,
+   "../../kit/sonidos/pop.wav",
+   0.45,
+   3
+  ],
+  [
+   35.05,
+   "../../kit/sonidos/pop.wav",
+   0.45,
+   3
+  ],
+  [
+   37.6,
+   "../../kit/sonidos/ding-idea.wav",
+   0.35,
+   3
+  ],
+  [
+   38.53,
+   "../../kit/sonidos/boing.wav",
+   0.45,
+   3
+  ],
+  [
+   40.63,
+   "../../kit/sonidos/redoble-corto.wav",
+   0.35,
+   3
+  ],
+  [
+   41.85,
+   "../../kit/sonidos/campana.wav",
+   0.55,
+   3
+  ],
+  [
+   45.9,
+   "../../kit/sonidos/rebote.wav",
+   0.4,
+   3
+  ],
+  [
+   46.04,
+   "../../kit/sonidos/pop.wav",
+   0.4,
+   3
+  ],
+  [
+   49.8,
+   "../../kit/sonidos/campana.wav",
+   0.4,
+   3
+  ],
+  [
+   50.2,
+   "../../kit/sonidos/pop.wav",
+   0.35,
+   3
+  ],
+  [
+   52.53,
+   "../../kit/sonidos/trompeta-comica.wav",
+   0.55,
+   3
+  ],
+  [
+   53.53,
+   "../../kit/sonidos/pop.wav",
+   0.45,
+   3
+  ],
+  [
+   53.73,
+   "../../kit/sonidos/pop.wav",
+   0.45,
+   3
+  ],
+  [
+   56.3,
+   "../../kit/sonidos/aplauso-breve.wav",
+   0.3,
+   3
+  ],
+  [
+   56.5,
+   "../../kit/sonidos/rebote.wav",
+   0.4,
+   3
   ],
   [
    56.2,
@@ -86,15 +308,39 @@
    2.5
   ],
   [
+   58.9,
+   "../../kit/sonidos/puerta-cruje.wav",
+   0.4,
+   3
+  ],
+  [
    59.82,
    "audio/sfx/portazo.mp3",
    0.95,
    1.4
+  ],
+  [
+   59.9,
+   "../../kit/sonidos/golpe-seco.wav",
+   0.55,
+   3
+  ],
+  [
+   60.35,
+   "../../kit/sonidos/trompeta-comica.wav",
+   0.5,
+   3
+  ],
+  [
+   61.3,
+   "../../kit/sonidos/pop.wav",
+   0.4,
+   3
   ]
  ],
  "whoosh": {
-  "archivo": "audio/sfx/whoosh.mp3",
-  "volumen": 0.45
+  "archivo": "../../kit/sonidos/whoosh-rapido.wav",
+  "volumen": 0.35
  },
  "planos": [
   {
@@ -123,7 +369,8 @@
    "inicio": 1.5,
    "encuadre": 1.25,
    "foco_y": 0.45,
-   "entrada": "temblor"
+   "entrada": "temblor",
+   "sfx_whoosh": true
   },
   {
    "desde": 7.0,
@@ -141,7 +388,8 @@
    "inicio": 3.2,
    "encuadre": 1.4,
    "foco_y": 0.45,
-   "entrada": "corte"
+   "entrada": "corte",
+   "sfx_whoosh": true
   },
   {
    "desde": 11.0,
@@ -150,7 +398,8 @@
    "inicio": 0,
    "encuadre": 1.0,
    "foco_y": 0.45,
-   "entrada": "corte"
+   "entrada": "corte",
+   "sfx_whoosh": true
   },
   {
    "desde": 12.4,
@@ -159,7 +408,8 @@
    "inicio": 0,
    "encuadre": 1.0,
    "foco_y": 0.45,
-   "entrada": "corte"
+   "entrada": "corte",
+   "sfx_whoosh": true
   },
   {
    "desde": 14.4,
@@ -177,7 +427,8 @@
    "inicio": 0,
    "encuadre": 1.0,
    "foco_y": 0.45,
-   "entrada": "corte"
+   "entrada": "corte",
+   "sfx_whoosh": true
   },
   {
    "desde": 18.9,
@@ -195,7 +446,8 @@
    "inicio": 0,
    "encuadre": 1.0,
    "foco_y": 0.45,
-   "entrada": "corte"
+   "entrada": "corte",
+   "sfx_whoosh": true
   },
   {
    "desde": 22.9,
@@ -213,7 +465,8 @@
    "inicio": 0,
    "encuadre": 1.0,
    "foco_y": 0.45,
-   "entrada": "corte"
+   "entrada": "corte",
+   "sfx_whoosh": true
   },
   {
    "desde": 28.0,
@@ -231,7 +484,8 @@
    "inicio": 0,
    "encuadre": 1.0,
    "foco_y": 0.45,
-   "entrada": "corte"
+   "entrada": "corte",
+   "sfx_whoosh": true
   },
   {
    "desde": 33.0,
@@ -267,7 +521,8 @@
    "inicio": 0,
    "encuadre": 1.0,
    "foco_y": 0.45,
-   "entrada": "corte"
+   "entrada": "corte",
+   "sfx_whoosh": true
   },
   {
    "desde": 41.83,
@@ -285,7 +540,8 @@
    "inicio": 0,
    "encuadre": 1.0,
    "foco_y": 0.45,
-   "entrada": "corte"
+   "entrada": "corte",
+   "sfx_whoosh": true
   },
   {
    "desde": 47.3,
@@ -321,7 +577,8 @@
    "inicio": 0,
    "encuadre": 1.0,
    "foco_y": 0.45,
-   "entrada": "corte"
+   "entrada": "corte",
+   "sfx_whoosh": true
   },
   {
    "desde": 55.9,
