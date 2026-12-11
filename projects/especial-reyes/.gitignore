@@ -1,0 +1,5 @@
+# Salidas y temporales: se regeneran con python3 montar.py
+tmp/
+salida/*
+!salida/.gitkeep
+audio/sfx/*.mp3

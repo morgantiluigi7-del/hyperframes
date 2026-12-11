@@ -1,0 +1,3 @@
+# Música · prompt para Gemini (Luis)
+Create a 62-second instrumental track for a funny animated Christmas short about Santa Claus arriving in 1935 Madrid and clashing with the Three Wise Men. 0–4 s: magical sleigh bells and celesta, playful. 4 s: sudden stop (door slam), then sneaky pizzicato strings and bassoon, comedic. 20–25 s: tension builds with ticking woodwinds, full stop at 25 s. 30–36 s: slow sad tuba, three soft bumps at 33, 34 and 35 s. 36 s: upbeat swing with brass and bells. 41.8 s: dramatic orchestral hit, epic drums (“this means war”). 45–58 s: bouncy festive parade march with sleigh bells and trumpets. 58–62 s: comic ending sting. No vocals, cartoon orchestral style, punchy and modern for TikTok.
+Guardar como audio/musica.mp3.

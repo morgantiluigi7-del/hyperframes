@@ -1,0 +1,355 @@
+{
+ "titulo": "Reyes vs Papá Noel — especial",
+ "salida": "salida/reyes-vs-papanoel-v1.mp4",
+ "insignia": "ESPECIAL NAVIDAD",
+ "musica": {
+  "archivo": "audio/musica.mp3",
+  "desde": 0,
+  "volumen": 0.2
+ },
+ "impactos": [
+  4.5,
+  24.99,
+  59.9
+ ],
+ "carteles": [
+  [
+   5.0,
+   7.0,
+   "1935",
+   "Madrid",
+   520
+  ]
+ ],
+ "nombres": [
+  "madrid",
+  "papá",
+  "noel",
+  "melchor",
+  "gaspar",
+  "baltasar",
+  "reyes",
+  "nochebuena"
+ ],
+ "clave": [
+  "regalos",
+  "puerta",
+  "abuela",
+  "camello",
+  "enero",
+  "zapatos",
+  "espera",
+  "tele",
+  "guerra",
+  "truco",
+  "cabalgata",
+  "caramelos",
+  "camellos",
+  "doble",
+  "manda"
+ ],
+ "sonidos": [
+  [
+   0.2,
+   "audio/sfx/cascabeles.mp3",
+   0.35,
+   3.6
+  ],
+  [
+   4.42,
+   "audio/sfx/portazo.mp3",
+   0.9,
+   1.4
+  ],
+  [
+   20.45,
+   "audio/sfx/llamar.mp3",
+   0.7,
+   1.0
+  ],
+  [
+   24.92,
+   "audio/sfx/portazo.mp3",
+   0.95,
+   1.4
+  ],
+  [
+   25.25,
+   "audio/sfx/boing.mp3",
+   0.6,
+   1.0
+  ],
+  [
+   56.2,
+   "audio/sfx/cascabeles.mp3",
+   0.3,
+   2.5
+  ],
+  [
+   59.82,
+   "audio/sfx/portazo.mp3",
+   0.95,
+   1.4
+  ]
+ ],
+ "whoosh": {
+  "archivo": "audio/sfx/whoosh.mp3",
+  "volumen": 0.45
+ },
+ "planos": [
+  {
+   "desde": 0,
+   "hasta": 4.0,
+   "fuente": "l1",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte",
+   "continuo": true
+  },
+  {
+   "desde": 4.0,
+   "hasta": 5.0,
+   "fuente": "s02",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 5.0,
+   "hasta": 7.0,
+   "fuente": "l1",
+   "inicio": 1.5,
+   "encuadre": 1.25,
+   "foco_y": 0.45,
+   "entrada": "temblor"
+  },
+  {
+   "desde": 7.0,
+   "hasta": 9.6,
+   "fuente": "s04",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "barrido"
+  },
+  {
+   "desde": 9.6,
+   "hasta": 11.0,
+   "fuente": "l1",
+   "inicio": 3.2,
+   "encuadre": 1.4,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 11.0,
+   "hasta": 12.4,
+   "fuente": "s05",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 12.4,
+   "hasta": 14.4,
+   "fuente": "s06",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 14.4,
+   "hasta": 16.4,
+   "fuente": "s06",
+   "inicio": 2.0,
+   "encuadre": 1.2,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 16.4,
+   "hasta": 18.9,
+   "fuente": "s07",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 18.9,
+   "hasta": 20.25,
+   "fuente": "s08",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "golpe"
+  },
+  {
+   "desde": 20.25,
+   "hasta": 22.9,
+   "fuente": "s09",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 22.9,
+   "hasta": 25.6,
+   "fuente": "s09",
+   "inicio": 2.65,
+   "encuadre": 1.2,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 25.6,
+   "hasta": 28.0,
+   "fuente": "s10",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 28.0,
+   "hasta": 30.13,
+   "fuente": "s10",
+   "inicio": 2.36,
+   "encuadre": 1.2,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 30.13,
+   "hasta": 33.0,
+   "fuente": "s11",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 33.0,
+   "hasta": 36.03,
+   "fuente": "s11",
+   "inicio": 2.87,
+   "encuadre": 1.2,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 36.03,
+   "hasta": 38.4,
+   "fuente": "s12",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "barrido"
+  },
+  {
+   "desde": 38.4,
+   "hasta": 40.63,
+   "fuente": "s12",
+   "inicio": 2.37,
+   "encuadre": 1.2,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 40.63,
+   "hasta": 41.83,
+   "fuente": "s13",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 41.83,
+   "hasta": 44.84,
+   "fuente": "l2",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "golpe"
+  },
+  {
+   "desde": 44.84,
+   "hasta": 47.3,
+   "fuente": "s15",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 47.3,
+   "hasta": 49.78,
+   "fuente": "s15",
+   "inicio": 2.46,
+   "encuadre": 1.2,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 49.78,
+   "hasta": 51.6,
+   "fuente": "s16",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "barrido"
+  },
+  {
+   "desde": 51.6,
+   "hasta": 53.33,
+   "fuente": "s16",
+   "inicio": 1.82,
+   "encuadre": 1.2,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 53.33,
+   "hasta": 55.9,
+   "fuente": "s17",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 55.9,
+   "hasta": 58.4,
+   "fuente": "s17",
+   "inicio": 1.9,
+   "encuadre": 1.2,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 58.4,
+   "hasta": 60.5,
+   "fuente": "s18",
+   "inicio": 0,
+   "encuadre": 1.0,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  },
+  {
+   "desde": 60.5,
+   "hasta": 61.88,
+   "fuente": "s18",
+   "inicio": 2.1,
+   "encuadre": 1.2,
+   "foco_y": 0.45,
+   "entrada": "corte"
+  }
+ ],
+ "grado": "rick"
+}

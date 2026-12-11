@@ -1,0 +1,13 @@
+<!doctype html><html><body style="margin:0;background:#efe6d2"><canvas id="c" width="1500" height="1150"></canvas>
+<script type="module">
+import * as X from './extras.js'; import * as P from './personajes.js'; import { EXPR } from './caras.js';
+const c = document.getElementById('c'), x = c.getContext('2d'); let px = 10, py = 10, rowH = 0;
+const put = (it, s = 1) => { const w = it.c.width * s, h = it.c.height * s; if (px + w > 1500) { px = 10; py += rowH + 10; rowH = 0; } x.drawImage(it.c, px, py, w, h); px += w + 10; rowH = Math.max(rowH, h); };
+X.REYES.forEach((r, i) => put(X.rey(.08, { ...r, e: [EXPR.enfado, EXPR.neutra, EXPR.feliz][i] }), .8));
+put(X.camello(.08, { guino: 1 }), .7); put(X.reno(.06), .8); put(X.trineo(.09), .8);
+put(X.nino(.05, { e: EXPR.asombro }), .8); put(X.nino(.05, { ropa: '#e2557a', coleta: true, e: EXPR.feliz }), .8);
+put(X.tele(.09, (q, a, b, w, h) => { q.fillStyle = '#9fd0e8'; q.fillRect(a, b, w, h); const s = P.papaNoel(.05); q.drawImage(s.c, a + w * .2, b + h * .05, w * .6, h * .9); }), .6);
+put(X.calendario(.05, '24', 'DIC'), .8); put(X.calendario(.05, '6', 'ENE', '#2f7bd6'), .8);
+put(X.zapato(.03), 1); put(X.caramelo(.02, '#e23b3b'), 1); put(X.ventana(.1, .1), .6); put(X.sofa(.12), .5); put(X.nieveMonton(.04), 1); put(X.telarana(.03), 1);
+window.READY = true;
+</script></body></html>
