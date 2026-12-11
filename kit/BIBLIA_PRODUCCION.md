@@ -127,3 +127,41 @@ cada frase deja algo abierto («pero…», «hasta que…», «así que…») ·
 («Arriba, la gente pasea. Abajo… cavan.») · cifras solas en frase corta con cartel · gancho que
 contradice la imagen y remate que vuelve a él. Detalle completo en la skill
 `kit/skills/testigo-receta-cine/SKILL.md`.
+
+## Fórmula de guion Rick's Clips (11-dic-2026 · decisión de Luis · MANDA sobre lo anterior)
+Copiamos la fórmula de guion de Rick's Clips. La gente se queda por una **historia divertida**, no por datos.
+Ejemplo de referencia: `projects/especial-reyes/guion_v4_historia.md`.
+
+**Reglas fijas**
+1. **Una sola fecha** en todo el vídeo (año o época). Ninguna otra cifra salvo que sea el chiste.
+2. **Es un cuento con protagonista y rival**, no un documental: alguien quiere algo, algo se lo impide.
+3. **Gancho = el problema visible en la 1.ª frase** y se entiende sin sonido («llega con un saco lleno de regalos… y nadie le abre la puerta»).
+4. **Cada frase se puede dibujar tal cual.** Si una frase no tiene imagen, se quita.
+5. **Una regla que el protagonista no conoce** («Pero aquí hay una regla…»).
+6. **Burla o rechazo** de un personaje secundario con cara exagerada (la abuela que cierra la puerta).
+7. **Escalada en 3 pasos**, con repetición cómica cuando pasa el tiempo («Y espera. Y espera. Y espera.»).
+8. **Giro hacia el segundo 25-35** («Hasta que…») y **choque** («Esto es la guerra.»).
+9. **«Verás…» en el último tercio (65-94 % del texto)**: explica en 2-3 frases cortas por qué pasa.
+10. **Neutral en temas de debate**: cada bando gana algo; el vídeo no declara ganador.
+11. **Final en bucle**: la penúltima frase vuelve a la imagen del gancho; la última es UNA pregunta para comentarios.
+12. **Un chiste o reacción exagerada cada 10-15 s.** Frases de 3-8 palabras, en presente.
+13. **Verdad y cuento separados**: el marco histórico es verdad y comprobado; los personajes inventados y sus reacciones son exageración cómica, nunca un «dato» que se pueda desmentir.
+14. Longitud: 185-205 palabras (≈ 60-66 s con Enzo tras recortar pausas y `atempo` 1,1).
+
+**Plantilla**
+| Bloque | Qué pasa | Ejemplo (Reyes vs Papá Noel) |
+|---|---|---|
+| Gancho | Protagonista + problema visible | «Este señor llega a Madrid con un saco lleno de regalos… y nadie le abre la puerta.» |
+| Situación | La única fecha, lugar, protagonista seguro de sí | «Madrid, 1935. Papá Noel acaba de aterrizar…» |
+| Regla | Lo que no sabe | «Pero aquí hay una regla…» |
+| Rechazo | Burla del secundario, 2 intentos | Portazo de la abuela; niños dejando zapatos |
+| Espera / escalada | Paso del tiempo cómico | «Y espera. Y espera. Y espera.» |
+| Giro + choque | Cambia todo | «Hasta que los nietos… le ven en la tele.» «Esto es la guerra.» |
+| Verás… | La explicación corta y neutral | «Papá Noel tiene un truco… Pero los Reyes tienen cabalgata.» |
+| Bucle + pregunta | Vuelve al gancho + pregunta | «La abuela sigue sin abrirle la puerta. En tu casa, ¿quién manda?» |
+
+**Cámara y planos de esta fórmula** (del análisis fotograma a fotograma de Luis)
+- Cortes cada 1,5-2,5 s (unos 30 planos); ningún plano pasa de 3 s.
+- Cámara lenta: UN movimiento suave por plano (dolly-in, dolly-out con subida, travelling lateral, atravesar la escena, POV acompañante). Sin zoom digital, sin temblor, sin órbitas, sin movimientos combinados. La velocidad la dan los cortes y el parallax.
+- Siempre tres capas: objeto grande delante, personaje, fondo 3D completo.
+- Cara exagerada y distinta en cada plano; física con causa visible; nada se transforma en otra cosa.

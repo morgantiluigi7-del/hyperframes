@@ -34,7 +34,9 @@ Cada clip de 5 s da 2-3 cortes (inicio distinto + encuadre distinto), así 14 cl
 | 8 | Efectos de sonido (paso fijo, ver abajo) + gráficos gratis | 0 | 10-15 efectos colocados en `plan.json`; ninguno tapa la voz |
 | 9 | Montaje `python3 kit/receta/montar.py projects/<proyecto>` + música, con `"grado": "rick"` en plan.json | 0 | −14 LUFS, revisión de fotogramas, vídeo a Luis; publicar solo con su «sí» |
 
-## Plantilla de guion (185-200 palabras · 60-66 s · frases cortas)
+## Plantilla de guion (185-205 palabras · 60-66 s · frases cortas)
+**Desde el 11-dic-2026 manda la «Fórmula de guion Rick's Clips» de `kit/BIBLIA_PRODUCCION.md`: historia divertida con protagonista y rival, UNA sola fecha, regla que no conoce, rechazo, «Y espera» ×3, giro, «Verás…» en el último tercio, bucle y una pregunta. La tabla de abajo queda para vídeos de lugar (búnker, túneles) y también con una sola fecha.**
+
 | Bloque | Segundos | Frases | Qué cuenta | Cámara (testigo-receta-cine) |
 |---|---|---|---|---|
 | A Gancho | 0-5 | 2 | Lo que se ve contradice lo que hay («Este jardín es precioso. Y debajo… hay un búnker.») | Dron que desciende sobre el lugar, sin el Testigo cayendo |
@@ -77,6 +79,7 @@ Línea de tiempo (año que cuenta): `kit/receta/grafico_linea.py` con un fotogra
 Rechazar y rehacer (0,75 cr) si: hay 2 Testigos o un extra con pajarita roja · el fondo no es el del lugar (p. ej. Gran Vía en El Capricho) · texto legible inventado · cara reconocible de persona real · objeto anacrónico · el Testigo no es 2D plano. Un texto correcto como «15 m» se acepta.
 
 ## Errores ya pagados (no repetir)
+- 2026-12-11 · búnker: pocas visitas; guiones con muchas cifras (fechas, metros, kilos) → Luis fija UNA sola fecha y guion en forma de historia divertida (Biblia, «Fórmula de guion Rick's Clips»).
 - 2026-12-07 · búnker de El Capricho: hoja de personaje con 2 vistas como referencia → Testigos duplicados; usar solo `c7891a5c…` y la frase «Only ONE character…».
 - 2026-12-07: fondo de Gran Vía en un jardín de Alameda de Osuna → describir siempre el entorno real.
 - 2026-12-07: el Testigo cayendo en picado en el plano de dron y zooms pequeños en todos los cortes → rechazados por Luis; prohibidos.
