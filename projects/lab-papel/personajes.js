@@ -21,9 +21,9 @@ export function testigo(hm, p = {}) {
     // cabeza
     x.beginPath(); x.arc(cx, hy, r, 0, TAU); sh(x, '#ffffff', lw * 1.3);
     cara(x, cx, hy + r * .08, r, p.e || EXPR.neutra, { parpadeo: p.parpadeo || 0 });
-    // bombín
+    if (!p.sinSombrero) { // bombín
     x.beginPath(); x.ellipse(cx, hy - r * .78, r * 1.05, r * .17, 0, 0, TAU); sh(x, '#1d1b1a', lw * .5);
-    x.beginPath(); x.moveTo(cx - r * .7, hy - r * .8); x.bezierCurveTo(cx - r * .75, hy - r * 1.75, cx + r * .75, hy - r * 1.75, cx + r * .7, hy - r * .8); x.closePath(); sh(x, '#1d1b1a', lw * .5);
+    x.beginPath(); x.moveTo(cx - r * .7, hy - r * .8); x.bezierCurveTo(cx - r * .75, hy - r * 1.75, cx + r * .75, hy - r * 1.75, cx + r * .7, hy - r * .8); x.closePath(); sh(x, '#1d1b1a', lw * .5); }
     // pajarita
     const by = hy + r * 1.08;
     x.beginPath(); x.moveTo(cx, by); x.lineTo(cx - r * .45, by - r * .22); x.lineTo(cx - r * .45, by + r * .22); x.closePath(); x.moveTo(cx, by); x.lineTo(cx + r * .45, by - r * .22); x.lineTo(cx + r * .45, by + r * .22); x.closePath(); sh(x, '#d62828', lw * .5);
@@ -91,3 +91,10 @@ export function hoja(hm) { // hoja de la puerta, bisagra a la izquierda
     x.beginPath(); x.arc(W * .82, H * .58, 10, 0, TAU); sh(x, '#e0b84a', 4);
   }, { border: 8, ax: 0 });
 }
+
+export function sombrero(wm) { return cut(wm, wm * .6, (x, W, H) => {
+  x.beginPath(); x.ellipse(W / 2, H * .82, W * .48, H * .14, 0, 0, TAU); sh(x, '#1d1b1a', 6);
+  x.beginPath(); x.moveTo(W * .17, H * .8); x.bezierCurveTo(W * .14, -H * .1, W * .86, -H * .1, W * .83, H * .8); x.closePath(); sh(x, '#1d1b1a', 6); }, { border: 10, ay: .5 }); }
+export function regalo(wm, col, cinta) { return cut(wm, wm, (x, W, H) => {
+  rr(x, 0, H * .25, W, H * .75, 6); sh(x, col, 7); x.fillStyle = cinta; x.fillRect(W * .42, H * .25, W * .16, H * .75); x.fillRect(0, H * .52, W, H * .14);
+  for (const s of [-1, 1]) { x.beginPath(); x.ellipse(W / 2 + s * W * .17, H * .16, W * .17, H * .1, s * .5, 0, TAU); sh(x, cinta, 6); } }, { border: 10, ay: .5 }); }
