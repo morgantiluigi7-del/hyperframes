@@ -38,6 +38,15 @@ export const POSES = {
 const PARTES = [['cuerpo', 0, ['alto', 'incl', 'lado', 'giroT', 'hombros', 'pieI', 'pieD', 'pieW', 'squash']], ['brazos', .05, ['manoI', 'manoD', 'formaI', 'formaD', 'codos', 'ola']], ['cabeza', .09, ['cab']]];
 const mez = (a, b, k) => Array.isArray(a) ? a.map((v, i) => lerp(v, b[i], k)) : lerp(a, b, k);
 const res = p => typeof p === 'string' ? POSES[p] : { ...BASE, ...p };
+// muelles por parte: [frecuencia Hz, amortiguación, respuesta]. Cuerpo pesado y asentado; brazos sueltos y que se pasan; cabeza ágil.
+const MUELLE = { cuerpo: [1.7, .8, 0], pies: [2.6, .9, 0], brazos: [2.0, .42, 0], cabeza: [2.4, .5, .3], fijo: [0, 0, 0] };
+const PARTE_DE = { alto: 'cuerpo', incl: 'cuerpo', lado: 'cuerpo', giroT: 'cuerpo', hombros: 'cuerpo', squash: 'cuerpo', pieI: 'pies', pieD: 'pies', pieW: 'pies',
+  manoI: 'brazos', manoD: 'brazos', codos: 'brazos', ola: 'brazos', cab: 'cabeza', formaI: 'fijo', formaD: 'fijo' };
+const CLAVES = Object.keys(BASE), CLAVE_PARTE = [];
+for (const c of CLAVES) { const n = Array.isArray(BASE[c]) ? BASE[c].length : 1; for (let i = 0; i < n; i++) CLAVE_PARTE.push(PARTE_DE[c] || 'cuerpo'); }
+const plano = o => { const out = []; for (const c of CLAVES) Array.isArray(BASE[c]) ? out.push(...o[c]) : out.push(o[c]); return out; };
+const desplano = (y, ref) => { const o = { ...ref }; let i = 0; for (const c of CLAVES) { if (Array.isArray(BASE[c])) { o[c] = y.slice(i, i + BASE[c].length); i += BASE[c].length; } else o[c] = y[i++]; }
+  o.formaI = ref.formaI; o.formaD = ref.formaD; return o; };
 
 // ---------- interpolación monótona (para el avance a lo largo del camino) ----------
 function monotona(xs, ys) {
@@ -80,6 +89,13 @@ export class Esqueleto {
     if (i > 0 && s - cum[i] < r) { const d0 = pts[i].clone().sub(pts[i - 1]).normalize(); dir = d0.lerp(d, ss(.5 + (s - cum[i]) / r / 2)).normalize(); }
     return { p, dir };
   }
+  // fase del paso integrada en el tiempo (en zancadas): no salta cuando cambia la velocidad o la longitud del paso
+  fase(t) { this._fasePrep(); const F = this._F, k = clamp((t - F.t0) / F.dt, 0, F.phi.length - 1), i = Math.floor(k), j = Math.min(i + 1, F.phi.length - 1); return lerp(F.phi[i], F.phi[j], k - i); }
+  sEnFase(ph) { this._fasePrep(); const F = this._F, A = F.phi; if (ph >= A[A.length - 1]) return F.s[A.length - 1]; if (ph <= A[0]) return F.s[0];
+    let lo = 0, hi = A.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (A[m] < ph) lo = m; else hi = m; } const u = (ph - A[lo]) / Math.max(1e-9, A[hi] - A[lo]); return lerp(F.s[lo], F.s[hi], u); }
+  _fasePrep() { if (this._F) return; const dt = 1 / 240, t0 = this.tc[0] - 1, t1 = this.tc[this.tc.length - 1] + 1, phi = [0], sv = [this.sDe(t0)];
+    for (let t = t0 + dt; t <= t1 + 1e-9; t += dt) { const v = Math.max(0, this.velocidad(t)), St = lerp(this.a.paso, this.a.carrera, ss((v - 1.6) / 1.0)) * this.a.escala; phi.push(phi[phi.length - 1] + v / St * dt); sv.push(this.sDe(t)); }
+    this._F = { t0, dt, phi, s: sv }; }
   velocidad(t) { const e = .02; return (this.sDe(t + e) - this.sDe(t - e)) / (2 * e); }
   // pose mezclada a tiempo t, con acción superpuesta por partes
   poseEn(t) {
@@ -92,6 +108,36 @@ export class Esqueleto {
       for (const c of claves) out[c] = mez(prev[c], cur[c], k);
     }
     return out;
+  }
+  // pose con muelles (dinámica de segundo orden): cada parte persigue su pose objetivo con su propia
+  // frecuencia y amortiguación, así llega con retraso, se pasa un poco y se asienta (nada de llegar en seco).
+  // Se integra desde el principio con paso fijo: determinista, sin depender del orden de los fotogramas.
+  poseMuelle(t) {
+    const DT = 1 / 240, t0 = (this.a.poses[0]?.[0] ?? 0) - .5;
+    if (!this._sim) { this._sim = { n: 0, Y: [], V: [], X: null }; }
+    const S = this._sim, objetivo = tt => this.objetivoVivo(tt);
+    const n = Math.max(0, Math.floor((t - t0) / DT));
+    if (S.n === 0) { const x = plano(objetivo(t0)); S.Y = [x.slice()]; S.V = [x.map(() => 0)]; S.X = x; S.n = 1; }
+    while (S.n <= n) {
+      const tt = t0 + S.n * DT, x = plano(objetivo(tt)), y = S.Y[S.n - 1].slice(), v = S.V[S.n - 1].slice(), xp = S.X;
+      for (let i = 0; i < y.length; i++) { const [f, z, r] = MUELLE[CLAVE_PARTE[i]]; if (f === 0) { y[i] = x[i]; v[i] = 0; continue; }
+        const w = TAU * f, k1 = z / (Math.PI * f), k2 = 1 / (w * w), k3 = r * z / w, xd = (x[i] - xp[i]) / DT;
+        const k2s = Math.max(k2, DT * DT / 2 + DT * k1 / 2, DT * k1); y[i] += DT * v[i]; v[i] += DT * (x[i] + k3 * xd - y[i] - k1 * v[i]) / k2s; }
+      S.Y.push(y); S.V.push(v); S.X = x; S.n++;
+    }
+    // mezcla lineal entre los dos pasos que rodean t
+    const i = Math.min(n, S.Y.length - 1), j = Math.min(i + 1, S.Y.length - 1), u = clamp((t - t0) / DT - i, 0, 1);
+    return desplano(S.Y[i].map((y, k) => lerp(y, S.Y[j][k], u)), this.poseEn(t));
+  }
+  // objetivo con «pose viva»: en las esperas el cuerpo nunca está quieto (cambia el peso, los brazos se mecen)
+  objetivoVivo(t) {
+    const o = this.poseEn(t), sm = this.a.semilla, v = this.velocidad(t), quieto = 1 - ss(v / .4);
+    const r = (a, b) => ruido(t * a + sm * b);
+    o.lado = o.lado + (Math.sin(t * TAU / 4.3 + sm) * .025 + r(.23, 5) * .015) * quieto;
+    o.incl = o.incl + r(.19, 11) * .015 * quieto; o.giroT = o.giroT + r(.17, 13) * .04 * quieto;
+    o.manoI = o.manoI.map((c, k) => c + r(.31, 17 + k) * .012 * quieto); o.manoD = o.manoD.map((c, k) => c + r(.29, 23 + k) * .012 * quieto);
+    o.cab = o.cab.map((c, k) => c + r(.37, 29 + k) * .03 * quieto);
+    return o;
   }
   yawEn(t) {
     const s = this.sDe(t), { dir } = this.enCamino(Math.max(s, .001)); let yaw = Math.atan2(dir.x, dir.z);
@@ -110,11 +156,12 @@ export class Esqueleto {
   }
   // pies: zancadas plantadas a lo largo del camino; al parar, juntan los pies
   pie(t, lado, s, v, escala) {
-    const fin = this.cum[this.cum.length - 1], carrera = ss((v - 1.6) / 1.0), St = lerp(this.a.paso, this.a.carrera, carrera) * escala;
-    // apoyo: el pie está plantado mientras el cuerpo pasa por encima (±p·St); al correr el apoyo es corto
-    const off = lado > 0 ? 0 : St, per = 2 * St, ap = lerp(.5, .3, carrera);
-    const n = Math.floor((s + ap * St - off) / per), sj = n * per + off, u = (s + ap * St - off - n * per) / per;
-    let sa = sj, sb = Math.min(sj + per, fin + St * .2), k = 0, alt = 0;
+    const fin = this.cum[this.cum.length - 1], carrera = ss((v - 1.6) / 1.0), ap = lerp(.6, .35, carrera), c = .1, ph = this.fase(t), o = lado > 0 ? 0 : 1;
+    // cada pie se planta en el punto del camino donde el cuerpo estará a mitad de su apoyo y no se mueve hasta despegar
+    // c: desfase para que, parado (fase 0), los dos pies estén apoyados
+    const n = Math.floor((ph + c - o) / 2), u = (ph + c - o) / 2 - n;
+    const sa = this.sEnFase(2 * n + o - c + ap), sb = Math.min(this.sEnFase(2 * n + 2 + o - c + ap), fin);
+    let k = 0, alt = 0;
     if (u >= ap) { k = sst((u - ap) / (1 - ap)); alt = Math.sin(k * Math.PI) * lerp(.07, .15, carrera) * escala; }
     const lat = (lado > 0 ? 1 : -1) * M.anchoCad * escala * 1.1;
     const pa = this.enCamino(Math.max(0, Math.min(sa, fin))), pb = this.enCamino(Math.max(0, Math.min(sb, fin)));
@@ -133,10 +180,10 @@ export class Esqueleto {
 
   // ---------- la pose completa en el mundo ----------
   en(t, ctx = {}) {
-    const a = this.a, E = a.escala, pz = this.poseEn(t), s = this.sDe(t), v = this.velocidad(t);
+    const a = this.a, E = a.escala, pz = this.poseMuelle(t), s = this.sDe(t), v = this.velocidad(t);
     const { p: base } = this.enCamino(s); const yaw = this.yawEn(t), sal = this.saltoEn(t);
     const fwd = V(Math.sin(yaw), 0, Math.cos(yaw)), der = fwd.clone().cross(ARR);
-    const anda = ss(v / .4), carrera = ss((v - 1.6) / 1.0), St = lerp(a.paso, a.carrera, carrera) * E, fase = Math.PI * s / St;
+    const anda = ss(v / .4), carrera = ss((v - 1.6) / 1.0), fase = Math.PI * this.fase(t);
     // respiración y peso
     const resp = Math.sin(t * TAU / 3.4 + a.semilla) * (1 - anda * .7), mic = ruido(t * .35 + a.semilla * 9);
     const sueloEn = typeof a.suelo === 'function' ? a.suelo : () => a.suelo;
@@ -146,12 +193,13 @@ export class Esqueleto {
       const pp = l < 0 ? pz.pieI : pz.pieD, loc = raiz.clone().addScaledVector(der, l * pp[0] * E).addScaledVector(ARR, pp[1] * E).addScaledVector(fwd, pp[2] * E);
       return p.lerp(loc, pz.pieW); });
     // cadera: altura limitada por lo que alcanzan las piernas (eso da el sube y baja natural)
-    let cy = raiz.y + (M.cadera + pz.alto + resp * .004 + sal.sq * .6 * M.cadera) * E - carrera * .04 * E;
-    const lp = (M.muslo + M.tibia) * E * .985;
+    // cadera: sube y baja con el paso (más baja al apoyar, más alta al pasar por encima del pie), con las rodillas algo dobladas al andar
+    const lp = (M.muslo + M.tibia) * E * .99, cont = .5 + .5 * Math.cos(fase * 2 + Math.PI * .2);
+    let cy = raiz.y + (M.cadera + pz.alto + resp * .004 + sal.sq * .6 * M.cadera) * E - anda * (1 - carrera) * (.018 + .028 * cont) * E - carrera * (.05 + .05 * cont) * E;
     const cadXZ = raiz.clone().addScaledVector(fwd, (pz.pieW * -.02 + carrera * .05) * E);
-    for (const p of pies) { const h = Math.hypot(p.x - cadXZ.x, p.z - cadXZ.z); const mx = p.y + Math.sqrt(Math.max(0, lp * lp - h * h)); cy = Math.min(cy, lerp(cy, mx, .92)); }
-    cy += anda * Math.abs(Math.sin(fase)) * .012 * E * (1 - carrera) + carrera * Math.abs(Math.sin(fase)) * .05 * E;
-    const cad = V(cadXZ.x, cy, cadXZ.z);
+    // seguridad: que las piernas alcancen (mínimo suave, sin picos)
+    for (const p of pies) { const h = Math.hypot(p.x - cadXZ.x, p.z - cadXZ.z); const mx = p.y + Math.sqrt(Math.max(0, lp * lp - h * h)), kk = .02 * E; cy = Math.min(cy, mx) - kk * Math.log1p(Math.exp(-Math.abs(cy - mx) / kk)) + kk * Math.LN2 * 0; }
+    const cad = V(cadXZ.x, cy, cadXZ.z).addScaledVector(der, anda * Math.sin(fase) * .018 * E * (1 - carrera));
     const lado = pz.lado + mic * .02 + anda * Math.sin(fase) * .03 * (1 - carrera);
     const incl = pz.incl + carrera * .28 + anda * .04;
     // columna
@@ -167,7 +215,7 @@ export class Esqueleto {
     const hombros = [-1, 1].map(l => pecho.clone().addScaledVector(derT, l * M.hombros * E).addScaledVector(up, (pz.hombros + resp * .004) * E));
     const brazos = [-1, 1].map((l, i) => {
       const m = i ? pz.manoD : pz.manoI; let [o, y, f] = m;
-      const bal = anda * Math.sin(fase + (i ? 0 : Math.PI)) * lerp(.15, .26, carrera) * (1 - Math.min(1, Math.abs(y + .36) * 3)); f += bal;
+      const bal = anda * Math.sin(fase + (i ? 0 : Math.PI)) * lerp(.15, .26, carrera) * (1 - Math.min(1, Math.abs(y + .36) * 3)); f += bal; y += Math.max(0, bal) * .35; o += Math.abs(bal) * .08;
       if (carrera > .01 && Math.abs(y + .36) < .05) { y = lerp(y, -.2, carrera); f += .08 * carrera; }
       if (i && pz.ola > .01) { o += Math.sin(t * TAU * 2.3) * .07 * pz.ola; y += Math.cos(t * TAU * 4.6) * .015 * pz.ola; }
       const mano = hombros[i].clone().addScaledVector(derT, l * o * E).addScaledVector(up, y * E).addScaledVector(fwdT, f * E);
@@ -176,7 +224,7 @@ export class Esqueleto {
     });
     // cabeza: pose + mirar a un punto
     let [cy0, cp0, cr0] = pz.cab;
-    cp0 += ruido(t * .5 + 3) * .025; cy0 += ruido(t * .4 + 7) * .03;
+    cp0 += ruido(t * .5 + 3) * .025 - anda * (.5 - .5 * Math.cos(2 * fase)) * .06 * (1 - carrera); cy0 += ruido(t * .4 + 7) * .03 - giroT * .75;
     const objetivo = this.miraEn(t, ctx);
     let ojos = [0, 0];
     if (objetivo) { const { pto, k } = objetivo, d = pto.clone().sub(cuello); const ly = Math.atan2(d.dot(derT) * -1, d.dot(fwdT)), lp2 = Math.atan2(d.dot(up), Math.hypot(d.dot(derT), d.dot(fwdT)));

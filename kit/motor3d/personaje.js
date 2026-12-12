@@ -98,12 +98,12 @@ export class Personaje {
       g.lineWidth = w; g.strokeStyle = c; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
     // arrastre: manos y codos se quedan un pelín atrás cuando el cuerpo acelera (inercia), las rodillas un poco menos
     const dt = 1 / 30, s1 = this.esq.en(t - dt, { cam }), s2 = this.esq.en(t - 2 * dt, { cam }); this.s1 = s1; this.s2 = s2;
-    const D = (f, gan) => { const a = P(f(s)), b = P(f(s1)), c = P(f(s2)); let ax = (a[0] - 2 * b[0] + c[0]) * .8 + (a[0] - b[0]) * .35, ay = (a[1] - 2 * b[1] + c[1]) * .8 + (a[1] - b[1]) * .35; const m = Math.hypot(ax, ay), mx = r * .5; if (m > mx) { ax *= mx / m; ay *= mx / m; } return [a[0] - ax * gan, a[1] - ay * gan]; };
+    const D = (f, gan) => { const a = P(f(s)), b = P(f(s1)), c = P(f(s2)); let ax = (a[0] - 2 * b[0] + c[0]) * .8, ay = (a[1] - 2 * b[1] + c[1]) * .8; const m = Math.hypot(ax, ay), mx = r * .5; if (m > mx) { ax *= mx / m; ay *= mx / m; } return [a[0] - ax * gan, a[1] - ay * gan]; };
     const z = v => v.clone().applyMatrix4(inv).z; // más negativo = más lejos
     const piezas = [];
     // piernas y zapatos
     for (let i = 0; i < 2; i++) piezas.push([z(s.rodillas[i]) - .001, () => {
-      trazo([P(s.cad), P(s.caderas[i]), D(x => x.rodillas[i], .5), P(s.pies[i])]);
+      trazo([P(s.cad), P(s.caderas[i]), P(s.rodillas[i]), P(s.pies[i])]);
       const pp = P(s.pies[i]), pt = P(s.pies[i].clone().addScaledVector(s.fwd, .12 * s.E)), ang = Math.atan2(pt[1] - pp[1], pt[0] - pp[0]), lz = Math.max(r * .3, Math.hypot(pt[0] - pp[0], pt[1] - pp[1]) * 1.15);
       g.save(); g.translate((pp[0] + pt[0]) / 2, (pp[1] + pt[1]) / 2 - r * .04); g.rotate(ang); g.beginPath(); g.ellipse(0, 0, lz * .62, r * .16, 0, 0, TAU); g.fillStyle = est.zapatos; g.fill();
       g.beginPath(); g.ellipse(-lz * .1 + sd2[0] * lz * .1, -r * .06, lz * .26, r * .04, 0, 0, TAU); g.fillStyle = 'rgba(255,230,200,.4)'; g.fill(); g.restore(); }]);
@@ -113,7 +113,7 @@ export class Personaje {
       trazo([P(s.cad), P(s.pecho), P(s.cuello)]);
     }]);
     // brazos con guantes
-    for (let i = 0; i < 2; i++) { const b = s.brazos[i]; piezas.push([z(b.codo) + (z(b.mano) > z(s.pecho) ? .002 : -.002), () => { const pc = D(x => x.brazos[i].codo, 1.0), pm = D(x => x.brazos[i].mano, 1.8); trazo([P(s.pecho.clone().lerp(s.cuello, .3)), P(b.hombro), pc, pm]); this.mano(g, pc, pm, b.forma, r, lw, sd2); }]); }
+    for (let i = 0; i < 2; i++) { const b = s.brazos[i]; piezas.push([z(b.codo) + (z(b.mano) > z(s.pecho) ? .002 : -.002), () => { const pc = D(x => x.brazos[i].codo, .5), pm = D(x => x.brazos[i].mano, 1.0); trazo([P(s.pecho.clone().lerp(s.cuello, .3)), P(b.hombro), pc, pm]); this.mano(g, pc, pm, b.forma, r, lw, sd2); }]); }
     // cabeza, cara, sombrero, pajarita
     piezas.push([z(s.cabeza) + .001, () => this.cabezaCompleta(g, t, s, P, r, lw, lv, sd2)]);
     piezas.sort((a, b) => a[0] - b[0]).forEach(p => p[1]());
