@@ -19,7 +19,7 @@ renderer.setSize(W, H); renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMappingExposure = .8;
 document.getElementById('stage').appendChild(renderer.domElement);
-const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, .004, 30);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, .02, 30);
 const post = makePost(renderer, scene, cam, W, H); post.bloom.strength = .05;
 
 const hdr = await new RGBELoader().loadAsync('assets/lounge.hdr'); hdr.mapping = THREE.EquirectangularReflectionMapping;
@@ -36,9 +36,9 @@ Object.assign(sun.shadow.camera, { left: -.35, right: .35, top: .35, bottom: -.3
 
 // ---------- páginas (suelo y fondo) ----------
 const R0 = mulberry(7);
-function sueloCalle() { const g = cv(2048, 1396), x = g.getContext('2d'); paperFill(x, 2048, 1396, '#a69c8f', 3, .08);
+function sueloCalle(sinAcera) { const g = cv(2048, 1396), x = g.getContext('2d'); paperFill(x, 2048, 1396, '#a69c8f', 3, .08);
   for (let y = 0; y < 1396; y += 58) for (let k = (y / 58 % 2) * 40; k < 2048; k += 82) { blob(x, k + R0() * 8, y + R0() * 6, 34, 22, .12, Math.floor(R0() * 99)); sh(x, R0() > .5 ? '#9a8f82' : '#b3a99b', 3, '#6f665c'); }
-  x.fillStyle = '#d8ccb6'; x.fillRect(0, 0, 2048, 330); return g; }
+  if (!sinAcera) { x.fillStyle = '#d8ccb6'; x.fillRect(0, 0, 2048, 330); } return g; }
 function fondoNoche(tejados = true) { const s = cv(2048, 1396), x = s.getContext('2d');
   const gr = x.createLinearGradient(0, 0, 0, 1396); gr.addColorStop(0, '#1c2350'); gr.addColorStop(1, '#5a4a7a'); x.fillStyle = gr; x.fillRect(0, 0, 2048, 1396);
   for (let i = 0; i < 70; i++) { x.beginPath(); x.arc(R0() * 2048, R0() * 800, 3 + R0() * 5, 0, 7); x.fillStyle = '#ffeeb0'; x.fill(); }
@@ -56,7 +56,13 @@ function sueloMadera() { const g = cv(2048, 1396), x = g.getContext('2d'); paper
   for (let y = 0; y < 1396; y += 110) { x.fillStyle = '#7b5233'; x.fillRect(0, y, 2048, 6); for (let k = (y / 110 % 2) * 300; k < 2048; k += 600) x.fillRect(k, y, 6, 110); }
   x.fillStyle = '#b8443a'; rr(x, 500, 450, 1050, 650, 40); x.fill(); x.strokeStyle = '#f2c84b'; x.lineWidth = 14; x.stroke(); return g; }
 const PAG = { calle: [sueloCalle, fondoNoche], tejado: [sueloTejado, () => fondoNoche(false)], interior: [sueloMadera, fondoInterior] };
-function pagina(k) { book.groundMat.map = texOf(PAG[k][0]()); book.backMat.map = texOf(PAG[k][1]()); book.groundMat.needsUpdate = book.backMat.needsUpdate = true; }
+// suelo que continúa por delante de la página hasta la cámara: así no se ve el borde del libro ni la mesa
+const extMat = new THREE.MeshStandardMaterial({ roughness: .92, color: '#ffffff' });
+const ext = new THREE.Mesh(new THREE.PlaneGeometry(.8, .9), extMat); ext.rotation.x = -Math.PI / 2; ext.receiveShadow = true;
+function pagina(k) { const c = PAG[k][0](), c2 = PAG[k][0](true); book.groundMat.map = texOf(c); book.backMat.map = texOf(PAG[k][1]());
+  const t = texOf(c2); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(.8 / .434, .9 / .296); extMat.map = t;
+  book.groundMat.needsUpdate = book.backMat.needsUpdate = extMat.needsUpdate = true;
+  if (!ext.parent) { ext.position.set(0, .00025, .294 + .45); book.stage.add(ext); } }
 
 // ---------- ayudas ----------
 const G = book.stage;
@@ -109,6 +115,22 @@ function portazo(r, t, T, abre = -1.25) {
 
 // ---------- planos ----------
 const SHOTS = {
+  s01: { dur: 7.0, build() { pagina('tejado'); book.backMat.map = texOf(fondoNoche(true)); book.backMat.needsUpdate = true; const r = {};
+      r.g = new THREE.Group(); G.add(r.g);
+      r.noel = actor(P.papaNoel, .085, {}, 0, 0); r.noel.m.position.set(-.005, -.004, -.005); r.g.add(r.noel.m);
+      r.trineo = cutMesh(X.trineo(.11)); r.trineo.position.set(0, 0, .005); r.g.add(r.trineo);
+      r.renos = [[.085, -.02], [.125, -.045]].map(([x, z]) => { const m = cutMesh(X.reno(.05)); m.position.set(x, 0, z); r.g.add(m); return m; });
+      r.sombra = blobShadow(.06, .35); r.sombra.position.set(0, .0005, .16); G.add(r.sombra);
+      r.polvo = polvo(-.04, .17, 21); r.dest = destellos(-.065, .072, .16); r.nieve = nieve(160, 8);
+      setCam([[0, [-.015, .085, .92, -.015, .1, .12]], [3.4, [-.015, .08, .88, -.015, .085, .13]], [7, [-.015, .078, .84, -.015, .078, .13]]]); return r; },
+    update(r, t) { const L = 3.2, k = eio(seg(t, 0, L));
+      const x = -.3 + .24 * k, y = t < L ? .16 * (1 - k) * (1 - k) + Math.sin(t * 5) * .004 * (1 - k) : 0;
+      r.g.position.set(x, y + Math.max(0, muelle(t, [[L, .006]], 14, 5)), .15); r.g.rotation.z = t < L ? -.12 * (1 - k) : muelle(t, [[L, -.05]], 16, 4);
+      const sq = muelle(t, [[L, -.1]], 18, 5); r.g.scale.set(1 - sq * .4, 1 + sq, 1);
+      r.renos.forEach((m, i) => { m.position.y = t > L ? Math.abs(Math.sin(t * 6 + i)) * .002 : Math.sin(t * 9 + i) * .004; });
+      r.sombra.position.x = x + .05; const sc = .3 + .7 * k; r.sombra.scale.set(sc, sc, sc); r.sombra.material.opacity = .35 * k;
+      r.polvo(t, L); r.nieve(t + 40); r.dest(t, seg(t, 4.2, 4.5));
+      r.noel.set({ e: exprAt([[0, 'neutra'], [1.0, 'feliz'], [L, 'susto'], [L + .35, 'risa'], [5.4, 'feliz']], t, .15), parpadeo: blink(t, [.6, 2.2, 4.8, 6.3]) }); } },
   s02: { dur: 1.6, build() { const r = calle({ abuela: true, testigo: false }); r.hoja.rotation.y = -1.25; r.polvo = polvo(0, .076); r.reg = regalos(3, 4, .07, .065, .152);
       setCam([[0, [.02, .1, .5, .02, .062, .11]], [1.6, [.02, .095, .44, .02, .06, .11]]]); return r; },
     update(r, t) { const T = .5; portazo(r, t, T); r.polvo(t, T); r.reg(t, T + .05); r.nieve(t + 3);
@@ -119,7 +141,7 @@ const SHOTS = {
       setCam([[0, [.14, .07, .4, .12, .03, .16]], [2.6, [-.03, .085, .4, -.05, .055, .15]]]); return r; },
     update(r, t) { r.nieve(t); r.renos.forEach((m, i) => { m.position.y = Math.abs(Math.sin(t * 6 + i)) * .002; });
       r.noel.set({ e: exprAt([[0, 'neutra'], [1.6, 'feliz']], t), parpadeo: blink(t, [.8]) }); r.dest(t, seg(t, 1.7, 2)); } },
-  s05: { dur: 1.4, build() { const r = calle({}); r.dest = destellos(.035, .08, .16, 6); setCam([[0, [.035, .085, .36, .035, .057, .15]], [1.4, [.035, .085, .33, .035, .058, .15]]]); return r; },
+  s05: { dur: 1.4, build() { const r = calle({}); r.dest = destellos(.035, .08, .16, 6); setCam([[0, [.035, .1, .52, .035, .06, .15]], [1.4, [.035, .098, .48, .035, .06, .15]]]); return r; },
     update(r, t) { r.nieve(t + 6); const s = 1 + .06 * back(seg(t, .15, .5), 2); r.noel.m.scale.set(s * 1.02, s, 1);
       r.noel.set({ e: exprAt([[0, 'neutra'], [.15, 'feliz']], t), parpadeo: blink(t, [1.1]) }); r.dest(t); } },
   s06: { dur: 4.0, build() { const r = calle({ noel: false, testigo: true, tx: -.095 });
@@ -136,7 +158,7 @@ const SHOTS = {
       if (t > T) { r.c24.position.set(p.x, p.y, .1215 + (t - T) * .05); r.c24.rotation.z = p.rot; r.c24.rotation.x = -Math.min(1.2, (t - T) * 3); }
       r.c6.scale.setScalar(1 + .05 * muelle(t, [[T + .05, 1]], 16, 5));
       r.tes.set({ e: exprAt([[0, 'neutra'], [T + .1, 'asombro']], t), parpadeo: blink(t, [.4, 2.1]), brazoI: t > T + .1 ? 'arriba' : 'abajo' }); } },
-  s08: { dur: 1.4, build() { const r = calle({}); setCam([[0, [.035, .075, .32, .035, .06, .15]], [1.4, [.035, .072, .27, .035, .062, .15]]]); return r; },
+  s08: { dur: 1.4, build() { const r = calle({}); setCam([[0, [.035, .095, .46, .035, .062, .15]], [1.4, [.035, .092, .42, .035, .062, .15]]]); return r; },
     update(r, t) { r.nieve(t + 12); r.noel.set({ e: exprAt([[0, 'feliz'], [.25, 'pasmado']], t, .15), parpadeo: blink(t, [.8, 1.05]) }); } },
   s09: { dur: 5.4, build() { const r = calle({ abuela: true, testigo: true }); r.polvo = polvo(0, .076); r.reg = regalos(3, 7, .07, .065, .152);
       setCam([[0, ANCHO], [5.4, [-.03, .155, .7, -.028, .096, .13]]]); return r; },
@@ -151,18 +173,19 @@ const SHOTS = {
       r.tes.set({ e: et, brazoD: t > T + .1 ? 'senala' : 'abajo', parpadeo: blink(t, [.9, 3.0]) }); } },
   s10: { dur: 4.5, build() { pagina('interior'); const r = {};
       r.noche = put(X.ventana(.1, .1), .01, .035, .055); r.noel = actor(P.papaNoel, .085, {}, .09, .04, .02); r.vent = put(X.ventana(.1, .1, true), .01, .05, .055);
-      r.z1 = put(X.zapato(.02), -.015, .052, .0605); r.z2 = put(X.zapato(.02, '#2b3a5a'), .03, .052, .0605);
+      r.z1 = put(X.zapato(.02), -.012, .057, .0605); r.z2 = put(X.zapato(.02, '#2b3a5a'), .032, .057, .0605);
+      const muro = new THREE.Mesh(new THREE.PlaneGeometry(.17, .056), new THREE.MeshStandardMaterial({ color: '#e3c48a', roughness: .9 })); muro.position.set(.01, .028, .046); muro.receiveShadow = true; G.add(muro);
       r.n1 = actor(X.nino, .045, { ropa: '#e2557a', coleta: true }, -.04, .09); r.n2 = actor(X.nino, .05, {}, .05, .095);
       r.z3 = put(X.zapato(.018, '#c8202a'), -.03, .085, .03); sombra(-.04, .09, .015); sombra(.05, .095, .015);
       setCam([[0, [.01, .08, .45, .01, .065, .07]], [4.5, [.01, .08, .4, .01, .066, .07]]]); return r; },
-    update(r, t) { const k = eio(seg(t, .4, 1.6)); r.z3.position.set(-.03 + .01 * k, .03 + .0305 * k, .085 - .033 * k);
+    update(r, t) { const k = eio(seg(t, .4, 1.6)); r.z3.position.set(-.03 - .015 * k, .03 + .0305 * k, .085 - .026 * k);
       r.noel.m.position.x = .09 - .085 * eio(seg(t, .9, 1.8));
       r.noel.set({ e: exprAt([[0, 'feliz'], [3.0, 'triste']], t), parpadeo: blink(t, [2.4, 3.9]) });
       const em = exprAt([[0, 'feliz']], t); em.mira = [0, -.7];
       r.n1.set({ e: em, parpadeo: blink(t, [1.2, 3.3]) }); r.n2.set({ e: { ...em, mira: [-.5, -.6] }, parpadeo: blink(t, [2.2]) }); } },
-  s11: { dur: 5.9, build() { const r = calle({ ny: -.024, nz: .2, nx: .02 }); r.hoja.rotation.y = 0;
-      r.mon = put(X.nieveMonton(.04), .016, .2015, .058); r.mon2 = put(X.nieveMonton(.05), .065, .203, 0); r.tela = put(X.telarana(.03), .06, .2012, .04);
-      setCam([[0, [.03, .09, .56, .03, .05, .17]], [5.9, [.03, .088, .52, .03, .05, .17]]]); return r; },
+  s11: { dur: 5.9, build() { const r = calle({ ny: -.024, nz: .15, nx: .02 }); r.hoja.rotation.y = 0;
+      r.mon = put(X.nieveMonton(.04), .016, .1515, .058); r.mon2 = put(X.nieveMonton(.05), .065, .153, 0); r.tela = put(X.telarana(.03), .06, .1512, .04);
+      setCam([[0, [.03, .1, .64, .03, .05, .14]], [5.9, [.03, .098, .6, .03, .05, .14]]]); return r; },
     update(r, t) { r.nieve(t * (t > 2.96 ? 3 : 1) + 18); const b = [2.96, 3.93, 4.92], n = b.filter(v => t >= v).length;
       r.mon.scale.setScalar([0.001, .3, .45, .6][n]); r.mon2.scale.setScalar([0.001, .35, .55, .75][n]); r.tela.visible = n >= 3;
       sun.intensity = [1.6, 1.1, .7, .45][n]; sun.color.set(['#dfe4ff', '#c8d4ff', '#9fb0ff', '#8090e0'][n]);
@@ -180,11 +203,11 @@ const SHOTS = {
       [r.n1, r.n2].forEach((n, i) => { n.m.position.y = Math.max(0, muelle(t, [[2.5 + i * .1, .012]], 14, 4)); });
       r.abu.set({ e: exprAt([[0, 'neutra'], [2.6, 'enfado']], t), parpadeo: blink(t, [1.9]) }); r.dest(t, seg(t, 2.5, 2.8)); } },
   s13: { dur: 1.2, build() { pagina('calle'); const r = {}; r.k = X.REYES.map((rp, i) => actor(X.rey, .075, rp, -.055 + i * .055, .16 - Math.abs(i - 1) * .01)); r.nieve = nieve(80);
-      setCam([[0, [0, .075, .6, 0, .055, .15]], [1.2, [0, .075, .57, 0, .055, .15]]]); return r; },
+      setCam([[0, [0, .08, .72, 0, .055, .15]], [1.2, [0, .08, .69, 0, .055, .15]]]); return r; },
     update(r, t) { r.nieve(t + 21); const m = [[.8, 0], [t < .6 ? -.8 : .8, 0], [-.8, 0]];
       r.k.forEach((a, i) => { const e = exprAt([[0, 'neutra'], [.35, 'enfado']], t); e.mira = m[i]; a.set({ e, parpadeo: blink(t, [.2 + i * .3]) }); }); } },
   s15: { dur: 5.0, build() { const r = calle({ testigo: true, tx: -.06 }); r.reg = regalos(10, 3, .035, .2, .155); r.c25 = put(X.calendario(.05, '25', 'DIC'), .1, .11);
-      setCam([[0, [-.06, .08, .32, -.06, .06, .2]], [.7, [-.055, .082, .34, -.055, .06, .2]], [1.5, [.0, .12, .6, .01, .075, .15]], [5, [.01, .12, .56, .015, .075, .15]]]); return r; },
+      setCam([[0, [-.06, .09, .46, -.06, .06, .2]], [.7, [-.055, .09, .48, -.055, .06, .2]], [1.5, [.0, .12, .6, .01, .075, .15]], [5, [.01, .12, .56, .015, .075, .15]]]); return r; },
     update(r, t) { r.nieve(t + 24); r.reg(t, 1.0); popup(r.c25, t, 1.2);
       r.tes.set({ e: exprAt([[0, 'picaro'], [1.2, 'neutra'], [2, 'asombro']], t), sinSombrero: true, parpadeo: blink(t, [3.1]) });
       r.noel.set({ e: exprAt([[0, 'neutra'], [1, 'risa']], t), parpadeo: blink(t, [3.6]) }); } },
@@ -197,16 +220,16 @@ const SHOTS = {
       r.reyes.forEach(({ g, c }, i) => { g.position.set(-.3 + .15 * t - i * .11 + .02, Math.abs(Math.sin(t * 7 + i)) * .002, .13 + i * .015); c.set({ guino: i === 0 && t > 2.75 && t < 3.3 ? 1 : 0 }); });
       r.car.forEach((m, i) => { const t0 = .4 + i * .14, src = r.reyes[i % 3].g.position, p = lanzado(t, { t0, x0: src.x, y0: .07, vx: .05 + R() * .12, vy: .3 + R() * .2, g: 1.4, rest: .3, giro: 10 }); m.visible = t > t0; m.position.set(p.x, p.y + .004, src.z + .03 + (i % 3) * .02); m.rotation.z = p.rot; }); } },
   s17: { dur: 4.5, build() { pagina('interior'); const r = {};
-      r.arbol = put(A.pine(.12, '#3e8a4a', '#2e6b39', 4, 4), -.11, .06); r.vent = put(X.ventana(.09, .09), .1, .03, .06); [0, .025].forEach((dx, i) => put(X.zapato(.018, ['#5a3a22', '#c8202a'][i]), .088 + dx, .032, .0655));
+      r.arbol = put(A.pine(.12, '#3e8a4a', '#2e6b39', 4, 4), -.11, .06); r.vent = put(X.ventana(.09, .09), .1, .03, .06); [0, .025].forEach((dx, i) => put(X.zapato(.018, ['#5a3a22', '#c8202a'][i]), .088 + dx, .037, .0655));
       r.noel = actor(P.papaNoel, .085, {}, .045, .15); r.mel = actor(X.rey, .085, X.REYES[0], -.035, .15); r.reg = regalos(12, 5, .01, .2, .17);
       sombra(.045, .15, .03); sombra(-.035, .15, .03);
-      setCam([[0, [.005, .1, .66, .005, .07, .12]], [4.5, [.005, .095, .61, .005, .068, .13]]]); return r; },
+      setCam([[0, [.005, .105, .76, .005, .07, .12]], [4.5, [.005, .1, .71, .005, .068, .13]]]); return r; },
     update(r, t) { popup(r.noel.m, t, .2); popup(r.mel.m, t, .4); r.reg(t, 2.9);
       const eN = exprAt([[0, 'neutra'], [1.2, 'pensativo'], [2.9, 'risa']], t); eN.mira = t < 2.9 ? [-.8, 0] : [0, 0];
       const eM = exprAt([[0, 'neutra'], [1.2, 'pensativo'], [2.9, 'feliz']], t); eM.mira = t < 2.9 ? [.8, 0] : [0, 0];
       r.noel.set({ e: eN, parpadeo: blink(t, [2.2]) }); r.mel.set({ e: eM, parpadeo: blink(t, [1.8, 3.9]) }); } },
   s18: { dur: 4.3, build() { const r = calle({ abuela: true, testigo: true }); r.polvo = polvo(0, .076);
-      setCam([[0, ANCHO], [2.5, [-.03, .15, .7, -.028, .095, .13]], [4.3, [-.08, .085, .4, -.085, .06, .2]]]); return r; },
+      setCam([[0, ANCHO], [2.5, [-.03, .15, .7, -.028, .095, .13]], [4.3, [-.07, .095, .52, -.075, .06, .2]]]); return r; },
     update(r, t) { const T = 1.5; r.nieve(t + 30); if (t < T - .22) r.hoja.rotation.y = -.45 * eio(seg(t, .5, .8)); portazo(r, t, T, -.45); r.polvo(t, T);
       r.abu.set({ e: EXPR.enfado, parpadeo: 0 }); r.noel.set({ e: exprAt([[0, 'feliz'], [T, 'triste']], t, .15), parpadeo: blink(t, [2.4]) });
       const et = exprAt([[0, 'neutra'], [T + .1, 'asombro'], [2.9, 'picaro']], t); et.mira = t < 2.7 ? [.7, 0] : [0, 0];

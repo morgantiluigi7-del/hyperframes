@@ -182,3 +182,9 @@ Librería propia en `kit/sonidos/` (68 efectos en dos tandas; ya no hace falta E
 - **Gags:** `boing` en saltos y bombines, `rebote` en objetos que botan, `pop` en apariciones, `golpe-seco` en impactos.
 - **Cambios de plano:** `whoosh-rapido` (o `whip-pan`) en cada cambio de escena; no en los reencuadres del mismo clip.
 - En `plan.json`: rutas `../../kit/sonidos/<nombre>.wav`, volumen 0,3-0,55 bajo la voz.
+
+## Control de planos del motor de papel (12-dic-2026 · tras la revisión de Luis)
+- **Personajes pequeños en un decorado grande:** ningún personaje ocupa más de un tercio del alto de la pantalla salvo un primer plano pedido por el guion; en el montaje, encuadre como mucho 1,1.
+- **Nadie cortado:** un personaje que asoma por una ventana lleva pared delante; nadie sale por el borde del cuadro.
+- **Mismo personaje en todo el vídeo:** los planos de Higgsfield no sustituyen a un protagonista dibujado con el motor (el gancho se hace en papel).
+- **Sin parpadeos:** dos objetos nunca a la misma profundidad; antes de montar, `python3 kit/receta/analizar_clips.py clips/*.mp4` debe dar «OK» en todos.
