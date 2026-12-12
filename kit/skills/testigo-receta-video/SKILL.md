@@ -5,9 +5,11 @@ description: "Receta fija y paso a paso para producir un Short de Testigo del Pa
 
 # Receta fija de un Short · Testigo del Pasado
 
+**Desde el 12-dic-2026 (decisión de Luis): el camino normal es el motor propio, a 0 créditos** (`kit/ARQUITECTURA_PRODUCCION.md`: `episodio.json` → `film_plan.py check` → prueba del gancho de 3 s → render por planos en `kit/motor3d/` → QC → montaje). Higgsfield y Seedance quedan para **1-2 planos de lujo por vídeo como mucho**, con las puertas de testigo-supervision; el presupuesto y los prompts de abajo se aplican solo a esos planos. Los 9 pasos se mantienen; en los pasos 6-7 «imágenes» y «animación» pasan a ser hojas de prueba y render del motor.
+
 Objetivo: que cada vídeo salga igual de bien y que **ningún error llegue a la fase cara**. Cada paso barato se aprueba antes de pagar el siguiente. Complementa a testigo-receta-cine (cómo contar y cómo mover la cámara), testigo-rigor-historico (datos y anacronismos), testigo-control-calidad y testigo-produccion-higgsfield. Archivos en el repo hyperframes: `kit/receta/` (motor y plantillas) y `kit/personaje/hoja_personaje.png`.
 
-## Presupuesto fijo por Short (créditos Higgsfield)
+## Presupuesto por Short si se usa Higgsfield (solo planos de lujo)
 | Paso | Cantidad | Coste |
 |---|---|---|
 | Imágenes (gpt_image_2_6, 0,75) | 16 planos + hasta 4 repeticiones | ≈ 15 |

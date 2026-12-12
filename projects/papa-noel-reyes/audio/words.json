@@ -1,0 +1,845 @@
+{
+"duracion": 37.964,
+"palabras": [
+{
+"text": "te",
+"raw": "te",
+"start": 0.027,
+"end": 0.03
+},
+{
+"text": "dejan",
+"raw": "dejan",
+"start": 0.103,
+"end": 0.394
+},
+{
+"text": "solo",
+"raw": "solo",
+"start": 0.466,
+"end": 0.685
+},
+{
+"text": "un",
+"raw": "un",
+"start": 0.757,
+"end": 0.83
+},
+{
+"text": "día",
+"raw": "día",
+"start": 0.903,
+"end": 1.048
+},
+{
+"text": "antes",
+"raw": "antes",
+"start": 1.157,
+"end": 1.266
+},
+{
+"text": "del",
+"raw": "del",
+"start": 1.339,
+"end": 1.412
+},
+{
+"text": "cole",
+"raw": "cole.",
+"start": 1.485,
+"end": 1.781
+},
+{
+"text": "Imagina",
+"raw": "Imagina",
+"start": 1.854,
+"end": 2.145
+},
+{
+"text": "que",
+"raw": "que",
+"start": 2.218,
+"end": 2.29
+},
+{
+"text": "viajas",
+"raw": "viajas",
+"start": 2.363,
+"end": 2.581
+},
+{
+"text": "a",
+"raw": "a",
+"start": 2.618,
+"end": 2.654
+},
+{
+"text": "diciembre",
+"raw": "diciembre",
+"start": 2.69,
+"end": 3.018
+},
+{
+"text": "en",
+"raw": "en",
+"start": 3.054,
+"end": 3.09
+},
+{
+"text": "España",
+"raw": "España",
+"start": 3.163,
+"end": 3.599
+},
+{
+"text": "y",
+"raw": "y",
+"start": 3.672,
+"end": 3.709
+},
+{
+"text": "Papá",
+"raw": "Papá",
+"start": 3.745,
+"end": 3.927
+},
+{
+"text": "Noel",
+"raw": "Noel",
+"start": 3.963,
+"end": 4.181
+},
+{
+"text": "te",
+"raw": "te",
+"start": 4.218,
+"end": 4.254
+},
+{
+"text": "convence",
+"raw": "convence",
+"start": 4.327,
+"end": 4.69
+},
+{
+"text": "para",
+"raw": "para",
+"start": 4.763,
+"end": 4.836
+},
+{
+"text": "abrir",
+"raw": "abrir",
+"start": 4.872,
+"end": 5.199
+},
+{
+"text": "todo",
+"raw": "todo",
+"start": 5.309,
+"end": 5.418
+},
+{
+"text": "el",
+"raw": "el",
+"start": 5.454,
+"end": 5.49
+},
+{
+"text": "veinticinco",
+"raw": "veinticinco,",
+"start": 5.563,
+"end": 6.218
+},
+{
+"text": "dejando",
+"raw": "dejando",
+"start": 6.363,
+"end": 6.654
+},
+{
+"text": "los",
+"raw": "los",
+"start": 6.69,
+"end": 6.727
+},
+{
+"text": "zapatos",
+"raw": "zapatos",
+"start": 6.836,
+"end": 7.09
+},
+{
+"text": "de",
+"raw": "de",
+"start": 7.127,
+"end": 7.163
+},
+{
+"text": "los",
+"raw": "los",
+"start": 7.236,
+"end": 7.309
+},
+{
+"text": "Reyes",
+"raw": "Reyes",
+"start": 7.381,
+"end": 7.672
+},
+{
+"text": "muertos",
+"raw": "muertos",
+"start": 7.745,
+"end": 8.109
+},
+{
+"text": "de",
+"raw": "de",
+"start": 8.145,
+"end": 8.181
+},
+{
+"text": "risa",
+"raw": "risa,",
+"start": 8.254,
+"end": 8.666
+},
+{
+"text": "mientras",
+"raw": "mientras",
+"start": 8.763,
+"end": 9.054
+},
+{
+"text": "tú",
+"raw": "tú",
+"start": 9.127,
+"end": 9.236
+},
+{
+"text": "estrenas",
+"raw": "estrenas",
+"start": 9.272,
+"end": 9.636
+},
+{
+"text": "tus",
+"raw": "tus",
+"start": 9.709,
+"end": 9.781
+},
+{
+"text": "regalos",
+"raw": "regalos",
+"start": 9.89,
+"end": 10.218
+},
+{
+"text": "con",
+"raw": "con",
+"start": 10.327,
+"end": 10.436
+},
+{
+"text": "dos",
+"raw": "dos",
+"start": 10.509,
+"end": 10.581
+},
+{
+"text": "semanas",
+"raw": "semanas",
+"start": 10.654,
+"end": 10.945
+},
+{
+"text": "enteras",
+"raw": "enteras",
+"start": 11.018,
+"end": 11.309
+},
+{
+"text": "de",
+"raw": "de",
+"start": 11.345,
+"end": 11.381
+},
+{
+"text": "vacaciones",
+"raw": "vacaciones",
+"start": 11.454,
+"end": 11.89
+},
+{
+"text": "por",
+"raw": "por",
+"start": 11.927,
+"end": 11.963
+},
+{
+"text": "delante",
+"raw": "delante.",
+"start": 12.036,
+"end": 12.443
+},
+{
+"text": "Aquí",
+"raw": "Aquí",
+"start": 12.545,
+"end": 12.836
+},
+{
+"text": "se",
+"raw": "se",
+"start": 12.909,
+"end": 12.981
+},
+{
+"text": "acaba",
+"raw": "acaba",
+"start": 13.054,
+"end": 13.272
+},
+{
+"text": "todo",
+"raw": "todo,",
+"start": 13.345,
+"end": 13.709
+},
+{
+"text": "dice",
+"raw": "dice",
+"start": 13.854,
+"end": 14.0
+},
+{
+"text": "Papá",
+"raw": "Papá",
+"start": 14.072,
+"end": 14.254
+},
+{
+"text": "Noel",
+"raw": "Noel",
+"start": 14.291,
+"end": 14.509
+},
+{
+"text": "con",
+"raw": "con",
+"start": 14.581,
+"end": 14.654
+},
+{
+"text": "una",
+"raw": "una",
+"start": 14.727,
+"end": 14.8
+},
+{
+"text": "sonrisa",
+"raw": "sonrisa.",
+"start": 14.872,
+"end": 15.359
+},
+{
+"text": "Disfruta",
+"raw": "Disfruta",
+"start": 15.491,
+"end": 15.855
+},
+{
+"text": "tus",
+"raw": "tus",
+"start": 15.928,
+"end": 16.0
+},
+{
+"text": "vacaciones",
+"raw": "vacaciones.",
+"start": 16.073,
+"end": 16.69
+},
+{
+"text": "Y",
+"raw": "Y",
+"start": 16.781,
+"end": 16.854
+},
+{
+"text": "tú",
+"raw": "tú",
+"start": 16.927,
+"end": 16.999
+},
+{
+"text": "piensas",
+"raw": "piensas:",
+"start": 17.072,
+"end": 17.618
+},
+{
+"text": "Buah",
+"raw": "Buah,",
+"start": 17.727,
+"end": 18.127
+},
+{
+"text": "esto",
+"raw": "esto",
+"start": 18.309,
+"end": 18.454
+},
+{
+"text": "es",
+"raw": "es",
+"start": 18.527,
+"end": 18.599
+},
+{
+"text": "muchísimo",
+"raw": "muchísimo",
+"start": 18.745,
+"end": 19.109
+},
+{
+"text": "mejor",
+"raw": "mejor",
+"start": 19.181,
+"end": 19.327
+},
+{
+"text": "que",
+"raw": "que",
+"start": 19.399,
+"end": 19.472
+},
+{
+"text": "esperar",
+"raw": "esperar.",
+"start": 19.618,
+"end": 19.938
+},
+{
+"text": "Al",
+"raw": "Al",
+"start": 20.025,
+"end": 20.098
+},
+{
+"text": "principio",
+"raw": "principio,",
+"start": 20.17,
+"end": 20.732
+},
+{
+"text": "es",
+"raw": "es",
+"start": 20.836,
+"end": 20.982
+},
+{
+"text": "el",
+"raw": "el",
+"start": 21.055,
+"end": 21.127
+},
+{
+"text": "paraíso",
+"raw": "paraíso.",
+"start": 21.236,
+"end": 21.629
+},
+{
+"text": "Luego",
+"raw": "Luego",
+"start": 21.752,
+"end": 22.043
+},
+{
+"text": "llega",
+"raw": "llega",
+"start": 22.115,
+"end": 22.297
+},
+{
+"text": "enero",
+"raw": "enero",
+"start": 22.334,
+"end": 22.697
+},
+{
+"text": "y",
+"raw": "y",
+"start": 22.77,
+"end": 22.915
+},
+{
+"text": "todo",
+"raw": "todo",
+"start": 23.024,
+"end": 23.134
+},
+{
+"text": "el",
+"raw": "el",
+"start": 23.17,
+"end": 23.206
+},
+{
+"text": "barrio",
+"raw": "barrio",
+"start": 23.279,
+"end": 23.57
+},
+{
+"text": "sale",
+"raw": "sale",
+"start": 23.643,
+"end": 23.788
+},
+{
+"text": "a",
+"raw": "a",
+"start": 23.824,
+"end": 23.861
+},
+{
+"text": "la",
+"raw": "la",
+"start": 23.897,
+"end": 23.934
+},
+{
+"text": "calle",
+"raw": "calle",
+"start": 24.006,
+"end": 24.224
+},
+{
+"text": "cargado",
+"raw": "cargado",
+"start": 24.297,
+"end": 24.661
+},
+{
+"text": "de",
+"raw": "de",
+"start": 24.734,
+"end": 24.806
+},
+{
+"text": "cajas",
+"raw": "cajas",
+"start": 24.879,
+"end": 25.097
+},
+{
+"text": "gigantes",
+"raw": "gigantes.",
+"start": 25.17,
+"end": 25.742
+},
+{
+"text": "Tú",
+"raw": "Tú",
+"start": 25.791,
+"end": 25.863
+},
+{
+"text": "miras",
+"raw": "miras",
+"start": 25.936,
+"end": 26.154
+},
+{
+"text": "tus",
+"raw": "tus",
+"start": 26.202,
+"end": 26.3
+},
+{
+"text": "zapatos",
+"raw": "zapatos",
+"start": 26.372,
+"end": 26.663
+},
+{
+"text": "con",
+"raw": "con",
+"start": 26.736,
+"end": 26.809
+},
+{
+"text": "lupa",
+"raw": "lupa,",
+"start": 26.845,
+"end": 27.232
+},
+{
+"text": "y",
+"raw": "y",
+"start": 27.268,
+"end": 27.304
+},
+{
+"text": "el",
+"raw": "el",
+"start": 27.341,
+"end": 27.377
+},
+{
+"text": "regalo",
+"raw": "regalo",
+"start": 27.45,
+"end": 27.741
+},
+{
+"text": "estrella",
+"raw": "estrella",
+"start": 27.814,
+"end": 28.104
+},
+{
+"text": "de",
+"raw": "de",
+"start": 28.141,
+"end": 28.177
+},
+{
+"text": "tus",
+"raw": "tus",
+"start": 28.214,
+"end": 28.323
+},
+{
+"text": "padres",
+"raw": "padres",
+"start": 28.395,
+"end": 28.759
+},
+{
+"text": "era",
+"raw": "era",
+"start": 28.904,
+"end": 29.05
+},
+{
+"text": "solo",
+"raw": "solo",
+"start": 29.147,
+"end": 29.341
+},
+{
+"text": "para",
+"raw": "para",
+"start": 29.414,
+"end": 29.486
+},
+{
+"text": "los",
+"raw": "los",
+"start": 29.559,
+"end": 29.632
+},
+{
+"text": "de",
+"raw": "de",
+"start": 29.668,
+"end": 29.704
+},
+{
+"text": "Reyes",
+"raw": "Reyes.",
+"start": 29.777,
+"end": 30.203
+},
+{
+"text": "Cada",
+"raw": "Cada",
+"start": 30.264,
+"end": 30.422
+},
+{
+"text": "año",
+"raw": "año,",
+"start": 30.494,
+"end": 30.858
+},
+{
+"text": "los",
+"raw": "los",
+"start": 30.931,
+"end": 31.003
+},
+{
+"text": "Reyes",
+"raw": "Reyes",
+"start": 31.076,
+"end": 31.294
+},
+{
+"text": "asoman",
+"raw": "asoman",
+"start": 31.367,
+"end": 31.658
+},
+{
+"text": "la",
+"raw": "la",
+"start": 31.694,
+"end": 31.731
+},
+{
+"text": "cabeza",
+"raw": "cabeza",
+"start": 31.803,
+"end": 32.094
+},
+{
+"text": "con",
+"raw": "con",
+"start": 32.167,
+"end": 32.24
+},
+{
+"text": "una",
+"raw": "una",
+"start": 32.313,
+"end": 32.385
+},
+{
+"text": "sonrisa",
+"raw": "sonrisa",
+"start": 32.458,
+"end": 32.894
+},
+{
+"text": "para",
+"raw": "para",
+"start": 32.967,
+"end": 33.04
+},
+{
+"text": "preguntarte",
+"raw": "preguntarte",
+"start": 33.113,
+"end": 33.549
+},
+{
+"text": "qué",
+"raw": "qué",
+"start": 33.694,
+"end": 33.767
+},
+{
+"text": "tal",
+"raw": "tal",
+"start": 33.84,
+"end": 33.985
+},
+{
+"text": "te",
+"raw": "te",
+"start": 34.058,
+"end": 34.131
+},
+{
+"text": "fue",
+"raw": "fue",
+"start": 34.203,
+"end": 34.276
+},
+{
+"text": "con",
+"raw": "con",
+"start": 34.349,
+"end": 34.422
+},
+{
+"text": "el",
+"raw": "el",
+"start": 34.494,
+"end": 34.567
+},
+{
+"text": "gordo",
+"raw": "gordo",
+"start": 34.603,
+"end": 34.858
+},
+{
+"text": "de",
+"raw": "de",
+"start": 34.894,
+"end": 34.931
+},
+{
+"text": "rojo",
+"raw": "rojo.",
+"start": 35.003,
+"end": 35.347
+},
+{
+"text": "Pero",
+"raw": "Pero",
+"start": 35.41,
+"end": 35.565
+},
+{
+"text": "claro",
+"raw": "claro,",
+"start": 35.674,
+"end": 35.972
+},
+{
+"text": "los",
+"raw": "los",
+"start": 36.045,
+"end": 36.118
+},
+{
+"text": "Reyes",
+"raw": "Reyes",
+"start": 36.19,
+"end": 36.481
+},
+{
+"text": "llegan",
+"raw": "llegan",
+"start": 36.518,
+"end": 36.772
+},
+{
+"text": "el",
+"raw": "el",
+"start": 36.845,
+"end": 36.918
+},
+{
+"text": "seis",
+"raw": "seis",
+"start": 36.954,
+"end": 37.063
+},
+{
+"text": "de",
+"raw": "de",
+"start": 37.136,
+"end": 37.172
+},
+{
+"text": "enero",
+"raw": "enero",
+"start": 37.209,
+"end": 37.499
+},
+{
+"text": "y",
+"raw": "y",
+"start": 37.572,
+"end": 37.918
+}
+]
+}

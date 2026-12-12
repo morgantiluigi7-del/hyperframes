@@ -7,7 +7,7 @@ import { clamp, lerp, seg, ss, back, hash, INK, TAU } from './nucleo.js';
 // ceja -1 enfado … +1 pena · cejaAlto · cejaAsim (+ sube la derecha) · cejaCurva arco
 // boca: abre, curva (-1 triste … +1 sonrisa), ancho, asim (+ sube la comisura derecha), dientes, redondo (morritos/«o»), lengua
 // extras: mejilla, rubor, sudor, lagrima, venas, miedo (rayas azules), arruga (entrecejo), guino (-1 izq, +1 der)
-const B = { ojo: 1, parpI: 0, pupila: 1, ceja: 0, cejaAlto: 0, cejaAsim: 0, cejaCurva: .3, abre: 0, curva: .15, ancho: .8, asim: 0, dientes: 0, redondo: 0, lengua: 0, mejilla: 0, rubor: 0, sudor: 0, lagrima: 0, venas: 0, miedo: 0, arruga: 0, guino: 0, mira: [0, 0] };
+const B = { rejilla: 0, ojo: 1, parpI: 0, pupila: 1, ceja: 0, cejaAlto: 0, cejaAsim: 0, cejaCurva: .3, abre: 0, curva: .15, ancho: .8, asim: 0, dientes: 0, redondo: 0, lengua: 0, mejilla: 0, rubor: 0, sudor: 0, lagrima: 0, venas: 0, miedo: 0, arruga: 0, guino: 0, mira: [0, 0] };
 const X = o => ({ ...B, ...o });
 export const EXPR = {
   neutra: X({}),
@@ -33,6 +33,8 @@ export const EXPR = {
   aburrido: X({ ojo: .42, ceja: .15, cejaAlto: -.05, cejaCurva: 0, abre: 0, curva: -.25, ancho: .7, asim: -.3, mira: [.4, .2] }),
   aliviado: X({ ojo: 0, parpI: .25, ceja: .6, cejaAlto: .2, abre: .18, curva: .7, ancho: 1, redondo: .3, sudor: .6 }),
   decidido: X({ ojo: .85, pupila: .9, ceja: -.55, cejaAlto: -.1, abre: 0, curva: .25, asim: .3, ancho: .95, mira: [0, 0] }),
+  // sonrisa de dientes cuadrados en rejilla (Papá Noel y los Reyes)
+  sonrisa_rejilla: X({ ojo: .7, parpI: .35, ceja: .25, cejaAlto: .15, abre: .42, curva: 1, ancho: 1.3, dientes: 1, rejilla: 1, mejilla: .8, rubor: .3 }),
   confundido: X({ ojo: 1.15, pupila: .75, ceja: .45, cejaAsim: -1, abre: .12, curva: -.2, asim: -.7, ancho: .75, mira: [-.3, -.3] }),
 };
 export const NOMBRES = Object.keys(EXPR);
@@ -146,6 +148,10 @@ export function cara(g, cx, cy, r, e, o = {}) {
     g.save(); g.clip(boca);
     if (e.lengua > .05) { g.beginPath(); g.ellipse(mw * .1, abajo - mh * .15, mw * .55, mh * .45 * e.lengua + r * .02, 0, 0, TAU); g.fillStyle = '#e8707a'; g.fill(); }
     if (e.dientes > .05) { g.beginPath(); g.moveTo(-mw * 1.2, arriba - r * .3); g.lineTo(mw * 1.2, arriba - r * .3); g.lineTo(mw * 1.2, arriba + mh * .28 * e.dientes); g.quadraticCurveTo(0, arriba + mh * .42 * e.dientes, -mw * 1.2, arriba + mh * .28 * e.dientes); g.fillStyle = '#ffffff'; g.fill(); }
+    if (e.rejilla > .05) { // dientes cuadrados: toda la boca blanca con una rejilla de tinta
+      g.globalAlpha = e.rejilla; g.fillStyle = '#ffffff'; g.fillRect(-mw * 1.3, arriba - r * .4, mw * 2.6, abajo - arriba + r * .5);
+      g.strokeStyle = tinta; g.lineWidth = lw * .55; const mid = (arriba + abajo) / 2;
+      g.beginPath(); g.moveTo(-mw * 1.3, mid); g.lineTo(mw * 1.3, mid); for (let i = -2; i <= 2; i++) { g.moveTo(i * mw * .36, arriba - r * .4); g.lineTo(i * mw * .36, abajo + r * .1); } g.stroke(); g.globalAlpha = 1; }
     g.restore();
     g.lineWidth = lw * .9; g.strokeStyle = tinta; g.stroke(boca);
   });

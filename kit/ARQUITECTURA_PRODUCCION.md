@@ -274,9 +274,9 @@ De dónde sale cada campo del storyboard (`storyboard.md` se genera; nadie lo es
 
 ---
 
-## 13. Contradicciones que hay que decidir
+## 13. Contradicciones (decididas el 12-dic-2026)
 
-Al cruzar la biblia nueva con las skills que ya existen aparecen tres reglas que chocan. Propuesta entre paréntesis; no se cambia ninguna skill sin el sí de Luis.
+Al cruzar la biblia nueva con las skills que ya existían aparecían tres reglas que chocaban. Luis aprobó las tres propuestas el 12-dic-2026 y ya están aplicadas en `kit/skills/testigo-biblia-visual` y `kit/skills/testigo-receta-video`.
 
 1. **`testigo-biblia-visual` dice «El Testigo nunca enseña la cara»** y la biblia nueva pide 15 expresiones. (Propuesta: esa regla era para la imagen generada con IA; en el motor propio el Testigo enseña la cara siempre.)
 2. **`testigo-biblia-visual` prohíbe «manos que cogen o sueltan cosas» y «cambios fuertes de expresión»** en la animación, y la biblia nueva se basa justo en eso. (Propuesta: limitar esa prohibición a los clips de vídeo generados con IA, donde fallan; en el motor propio son la base.)
