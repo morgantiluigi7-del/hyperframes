@@ -19,7 +19,7 @@ export const POSES = {
   manos_cadera: P({ incl: -.03, manoI: [.15, -.2, -.03], manoD: [.15, -.2, -.03], formaI: 1, formaD: 1, codos: 1, cab: [0, .05, .08] }),
   pensar: P({ incl: .03, lado: .04, manoD: [-.07, .17, .13], formaD: 1, manoI: [-.02, -.16, .1], formaI: 0, cab: [.22, .16, .14] }),
   encogerse: P({ hombros: .055, manoI: [.24, -.13, .14], manoD: [.24, -.13, .14], cab: [0, 0, .22], incl: -.02 }),
-  saludar: P({ manoD: [.18, .3, .04], formaD: 0, ola: 1, cab: [0, .05, -.08] }),
+  saludar: P({ manoD: [.27, .24, .08], formaD: 0, ola: 1, codos: .6, cab: [0, .05, -.1], lado: -.03 }),
   cruzar_brazos: P({ incl: -.05, manoI: [-.1, -.12, .15], manoD: [-.1, -.1, .14], formaI: 1, formaD: 1, codos: .4, cab: [0, .08, 0] }),
   rascarse: P({ manoD: [-.03, .43, .02], formaD: 1, cab: [.1, -.05, -.18], lado: -.03 }),
   presentar: P({ giroT: -.1, manoD: [.32, .02, .2], formaD: 0, cab: [-.3, .02, 0] }),
@@ -39,6 +39,7 @@ const PARTES = [['cuerpo', 0, ['alto', 'incl', 'lado', 'giroT', 'hombros', 'pieI
 const mez = (a, b, k) => Array.isArray(a) ? a.map((v, i) => lerp(v, b[i], k)) : lerp(a, b, k);
 const res = p => typeof p === 'string' ? POSES[p] : { ...BASE, ...p };
 // muelles por parte: [frecuencia Hz, amortiguación, respuesta]. Cuerpo pesado y asentado; brazos sueltos y que se pasan; cabeza ágil.
+let OLA_SESGO = -.15; export const _olaSesgo = v => { OLA_SESGO = v; };
 const MUELLE = { cuerpo: [1.7, .8, 0], pies: [2.6, .9, 0], brazos: [2.0, .42, 0], cabeza: [2.4, .5, .3], fijo: [0, 0, 0] };
 const PARTE_DE = { alto: 'cuerpo', incl: 'cuerpo', lado: 'cuerpo', giroT: 'cuerpo', hombros: 'cuerpo', squash: 'cuerpo', pieI: 'pies', pieD: 'pies', pieW: 'pies',
   manoI: 'brazos', manoD: 'brazos', codos: 'brazos', ola: 'brazos', cab: 'cabeza', formaI: 'fijo', formaD: 'fijo' };
@@ -200,7 +201,8 @@ export class Esqueleto {
     // seguridad: que las piernas alcancen (mínimo suave, sin picos)
     for (const p of pies) { const h = Math.hypot(p.x - cadXZ.x, p.z - cadXZ.z); const mx = p.y + Math.sqrt(Math.max(0, lp * lp - h * h)), kk = .02 * E; cy = Math.min(cy, mx) - kk * Math.log1p(Math.exp(-Math.abs(cy - mx) / kk)) + kk * Math.LN2 * 0; }
     const cad = V(cadXZ.x, cy, cadXZ.z).addScaledVector(der, anda * Math.sin(fase) * .018 * E * (1 - carrera));
-    const lado = pz.lado + mic * .02 + anda * Math.sin(fase) * .03 * (1 - carrera);
+    const wOla = t * TAU * 2.0 + Math.sin(t * 2.7) * .35; // ritmo del saludo, algo irregular
+    const lado = pz.lado + pz.ola * Math.sin(wOla - 1.3) * .03 + mic * .02 + anda * Math.sin(fase) * .03 * (1 - carrera);
     const incl = pz.incl + carrera * .28 + anda * .04;
     // columna
     const q = new THREE.Quaternion().setFromAxisAngle(der, -incl).multiply(new THREE.Quaternion().setFromAxisAngle(fwd, lado));
@@ -212,18 +214,26 @@ export class Esqueleto {
     const caderas = [-1, 1].map(l => cad.clone().addScaledVector(der, l * M.anchoCad * E));
     const rodillas = pies.map((p, i) => ik(caderas[i], p, M.muslo * E, M.tibia * E, fwd.clone().add(der.clone().multiplyScalar((i ? 1 : -1) * .05))));
     // brazos
-    const hombros = [-1, 1].map(l => pecho.clone().addScaledVector(derT, l * M.hombros * E).addScaledVector(up, (pz.hombros + resp * .004) * E));
+    const hombros = [-1, 1].map(l => pecho.clone().addScaledVector(derT, l * M.hombros * E).addScaledVector(up, (pz.hombros + resp * .004 + (l > 0 ? pz.ola * (.02 + .008 * Math.sin(wOla + .4)) : 0)) * E));
     const brazos = [-1, 1].map((l, i) => {
       const m = i ? pz.manoD : pz.manoI; let [o, y, f] = m;
       const bal = anda * Math.sin(fase + (i ? 0 : Math.PI)) * lerp(.15, .26, carrera) * (1 - Math.min(1, Math.abs(y + .36) * 3)); f += bal; y += Math.max(0, bal) * .35; o += Math.abs(bal) * .08;
       if (carrera > .01 && Math.abs(y + .36) < .05) { y = lerp(y, -.2, carrera); f += .08 * carrera; }
-      if (i && pz.ola > .01) { o += Math.sin(t * TAU * 2.3) * .07 * pz.ola; y += Math.cos(t * TAU * 4.6) * .015 * pz.ola; }
       const mano = hombros[i].clone().addScaledVector(derT, l * o * E).addScaledVector(up, y * E).addScaledVector(fwdT, f * E);
       const pista = fwdT.clone().multiplyScalar(-.7).addScaledVector(derT, l * (.45 + pz.codos * 1.2)).addScaledVector(up, -.25);
-      return { hombro: hombros[i], codo: ik(hombros[i], mano, M.brazo * E, M.antebrazo * E, pista), mano, forma: i ? pz.formaD : pz.formaI };
+      let codo = ik(hombros[i], mano, M.brazo * E, M.antebrazo * E, pista), manoF = mano;
+      // saludo: el antebrazo pivota en el codo (arco, no deslizamiento); el brazo entero acompaña un poco antes (acción superpuesta)
+      if (i && pz.ola > .01) {
+        const th = pz.ola * (OLA_SESGO + (.42 + .1 * ruido(t * .9 + 5)) * Math.sin(wOla)), thU = pz.ola * .14 * Math.sin(wOla + .9);
+        const qU = new THREE.Quaternion().setFromAxisAngle(fwdT, -thU), qF = new THREE.Quaternion().setFromAxisAngle(fwdT, -th);
+        codo = hombros[i].clone().add(codo.clone().sub(hombros[i]).applyQuaternion(qU));
+        const ant = manoF.clone().sub(hombros[i]).applyQuaternion(qU).add(hombros[i]).sub(codo);
+        manoF = codo.clone().add(ant.setLength(M.antebrazo * E).applyQuaternion(qF));
+      }
+      return { hombro: hombros[i], codo, mano: manoF, forma: i ? pz.formaD : pz.formaI };
     });
     // cabeza: pose + mirar a un punto
-    let [cy0, cp0, cr0] = pz.cab;
+    let [cy0, cp0, cr0] = pz.cab; cr0 += pz.ola * Math.sin(wOla - 2.0) * .08; cp0 += pz.ola * Math.abs(Math.sin(wOla - 1.0)) * .03;
     cp0 += ruido(t * .5 + 3) * .025 - anda * (.5 - .5 * Math.cos(2 * fase)) * .06 * (1 - carrera); cy0 += ruido(t * .4 + 7) * .03 - giroT * .75;
     const objetivo = this.miraEn(t, ctx);
     let ojos = [0, 0];
