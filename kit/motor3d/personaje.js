@@ -91,12 +91,19 @@ export class Personaje {
   dibuja(g, t, s, P, r, pxm) {
     const est = this.est, lw = Math.max(2.2, .028 * s.E * pxm) * est.grosor, cam = this.cam, inv = cam.matrixWorldInverse;
     const lv = this.luzVista(s.cabeza), sd2 = [lv.dir.x, -lv.dir.y]; { const l = Math.hypot(...sd2) || 1; sd2[0] /= l; sd2[1] /= l; }
-    const trazo = (pts, w = lw, c = INK) => { g.beginPath(); g.moveTo(...pts[0]); if (pts.length === 3) g.quadraticCurveTo(...pts[1], ...pts[2]); else for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = w; g.strokeStyle = c; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
+    // trazo suave que pasa por todas las articulaciones (Catmull-Rom): extremidades de goma, sin esquinas
+    const trazo = (pts, w = lw, c = INK) => { g.beginPath(); g.moveTo(...pts[0]);
+      for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)], k = .5 / 3;
+        g.bezierCurveTo(p1[0] + (p2[0] - p0[0]) * k, p1[1] + (p2[1] - p0[1]) * k, p2[0] - (p3[0] - p1[0]) * k, p2[1] - (p3[1] - p1[1]) * k, p2[0], p2[1]); }
+      g.lineWidth = w; g.strokeStyle = c; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
+    // arrastre: manos y codos se quedan un pelín atrás cuando el cuerpo acelera (inercia), las rodillas un poco menos
+    const dt = 1 / 30, s1 = this.esq.en(t - dt, { cam }), s2 = this.esq.en(t - 2 * dt, { cam }); this.s1 = s1; this.s2 = s2;
+    const D = (f, gan) => { const a = P(f(s)), b = P(f(s1)), c = P(f(s2)); let ax = (a[0] - 2 * b[0] + c[0]) * .8 + (a[0] - b[0]) * .35, ay = (a[1] - 2 * b[1] + c[1]) * .8 + (a[1] - b[1]) * .35; const m = Math.hypot(ax, ay), mx = r * .5; if (m > mx) { ax *= mx / m; ay *= mx / m; } return [a[0] - ax * gan, a[1] - ay * gan]; };
     const z = v => v.clone().applyMatrix4(inv).z; // más negativo = más lejos
     const piezas = [];
     // piernas y zapatos
     for (let i = 0; i < 2; i++) piezas.push([z(s.rodillas[i]) - .001, () => {
-      trazo([P(s.caderas[i]), P(s.rodillas[i]), P(s.pies[i])]);
+      trazo([P(s.cad), P(s.caderas[i]), D(x => x.rodillas[i], .5), P(s.pies[i])]);
       const pp = P(s.pies[i]), pt = P(s.pies[i].clone().addScaledVector(s.fwd, .12 * s.E)), ang = Math.atan2(pt[1] - pp[1], pt[0] - pp[0]), lz = Math.max(r * .3, Math.hypot(pt[0] - pp[0], pt[1] - pp[1]) * 1.15);
       g.save(); g.translate((pp[0] + pt[0]) / 2, (pp[1] + pt[1]) / 2 - r * .04); g.rotate(ang); g.beginPath(); g.ellipse(0, 0, lz * .62, r * .16, 0, 0, TAU); g.fillStyle = est.zapatos; g.fill();
       g.beginPath(); g.ellipse(-lz * .1 + sd2[0] * lz * .1, -r * .06, lz * .26, r * .04, 0, 0, TAU); g.fillStyle = 'rgba(255,230,200,.4)'; g.fill(); g.restore(); }]);
@@ -106,7 +113,7 @@ export class Personaje {
       trazo([P(s.cad), P(s.pecho), P(s.cuello)]);
     }]);
     // brazos con guantes
-    for (let i = 0; i < 2; i++) { const b = s.brazos[i]; piezas.push([z(b.codo) + (z(b.mano) > z(s.pecho) ? .002 : -.002), () => { trazo([P(b.hombro), P(b.codo), P(b.mano)]); this.mano(g, P(b.codo), P(b.mano), b.forma, r, lw, sd2); }]); }
+    for (let i = 0; i < 2; i++) { const b = s.brazos[i]; piezas.push([z(b.codo) + (z(b.mano) > z(s.pecho) ? .002 : -.002), () => { const pc = D(x => x.brazos[i].codo, 1.0), pm = D(x => x.brazos[i].mano, 1.8); trazo([P(s.pecho.clone().lerp(s.cuello, .3)), P(b.hombro), pc, pm]); this.mano(g, pc, pm, b.forma, r, lw, sd2); }]); }
     // cabeza, cara, sombrero, pajarita
     piezas.push([z(s.cabeza) + .001, () => this.cabezaCompleta(g, t, s, P, r, lw, lv, sd2)]);
     piezas.sort((a, b) => a[0] - b[0]).forEach(p => p[1]());
@@ -138,7 +145,7 @@ export class Personaje {
     const rot = Math.atan2(upV.x, upV.y), yaw = Math.atan2(fwV.x, fwV.z), pitch = Math.asin(clamp(fwV.y, -1, 1));
     const sq = 1 + clamp(s.squash, -.3, .3) * 1.4, sy = sq, sx = 1 / Math.sqrt(sq);
     // sombrero que se queda atrás un poquito (inercia) y salta en los sustos
-    const dt = 1 / 30, p1 = P(this.esq.en(t - dt, { cam }).cabeza), p2 = P(this.esq.en(t - 2 * dt, { cam }).cabeza);
+    const p1 = P(this.s1.cabeza), p2 = P(this.s2.cabeza);
     const acc = [hx - 2 * p1[0] + p2[0], hy - 2 * p1[1] + p2[1]];
     let salto = 0, giroS = 0; for (const ts of this.a.sombreroSalta || []) { const u = seg(t, ts, ts + .5); if (u > 0 && u < 1) { salto += Math.sin(u * Math.PI) * r * 1.1; giroS += Math.sin(u * TAU) * .5; } }
     // cuerpo de la cabeza

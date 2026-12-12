@@ -2,7 +2,7 @@
 // saltos con anticipación y aterrizaje, giros, mirar a un punto, respiración. Todo función de t.
 import { THREE, V, clamp, lerp, seg, ss, sst, EASE, muelle, ruido, TAU } from './nucleo.js';
 
-export const M = { cadera: .46, muslo: .25, tibia: .25, columna: .32, cuello: .08, cabeza: .2, brazo: .19, antebrazo: .19, hombros: .1, anchoCad: .075 };
+export const M = { cadera: .46, muslo: .25, tibia: .25, columna: .32, cuello: .08, cabeza: .2, brazo: .19, antebrazo: .19, hombros: .085, anchoCad: .055 };
 const ARR = V(0, 1, 0);
 // ---------- biblioteca de poses ----------
 // Unidades en metros, marco del cuerpo. mano: [fuera, arriba, delante] desde el hombro. pie: [fuera, arriba, delante] desde la raíz.
@@ -29,7 +29,7 @@ export const POSES = {
   agachado: P({ alto: -.2, incl: .4, manoI: [.07, -.26, .2], manoD: [.07, -.26, .2], pieI: [.12, 0, .04], pieD: [.12, 0, .04], pieW: 1, cab: [0, .35, 0] }),
   sentado: P({ alto: -.07, incl: -.04, manoI: [.1, -.27, .14], manoD: [.1, -.27, .14], pieI: [.1, 0, .25], pieD: [.1, 0, .25], pieW: 1 }),
   mirar_lejos: P({ incl: .08, manoD: [-.06, .3, .14], formaD: 0, cab: [0, .04, 0], manoI: [.06, -.34, 0] }),
-  asustado: P({ alto: -.04, incl: -.12, hombros: .05, manoI: [-.03, .17, .14], manoD: [-.03, .17, .14], formaI: 0, formaD: 0, cab: [0, -.05, 0], squash: -.06 }),
+  asustado: P({ alto: -.04, incl: -.12, hombros: .05, manoI: [.08, .02, .17], manoD: [.08, .02, .17], formaI: 0, formaD: 0, cab: [0, -.05, 0], squash: -.06 }),
   hablar: P({ manoI: [.1, -.24, .16], manoD: [.12, -.2, .18], cab: [0, .03, 0] }),
   orgulloso: P({ incl: -.1, manoI: [.15, -.2, -.03], manoD: [.15, -.2, -.03], formaI: 1, formaD: 1, codos: 1, cab: [0, .2, 0] }),
   aburrido: P({ alto: -.01, incl: .06, lado: .05, hombros: -.02, manoI: [.03, -.37, .02], manoD: [.03, -.37, .02], cab: [.1, -.12, .2] }),
@@ -65,7 +65,7 @@ export function ik(a, b, l1, l2, pista) {
 // anim = { poses: [[t, pose, dur?, ease?]], camino: [[t, x, z]], giros: [[t, yaw]], mira: [[t, V|fn|null]], saltos: [[t, alto, dur?]], suelo, escala }
 export class Esqueleto {
   constructor(anim = {}) {
-    this.a = { poses: [[0, 'de_pie']], camino: null, giros: [], mira: [], saltos: [], suelo: 0, escala: 1, paso: .46, carrera: .85, semilla: 1, ...anim };
+    this.a = { poses: [[0, 'de_pie']], camino: null, giros: [], mira: [], saltos: [], suelo: 0, escala: 1, paso: .4, carrera: .8, semilla: 1, ...anim };
     const c = this.a.camino || [[0, 0, 0]];
     this.pts = c.map(k => V(k[1], 0, k[2])); this.cum = [0]; for (let i = 1; i < this.pts.length; i++) this.cum.push(this.cum[i - 1] + this.pts[i].distanceTo(this.pts[i - 1]));
     this.sDe = monotona(c.map(k => k[0]), this.cum); this.tc = c.map(k => k[0]);
@@ -86,8 +86,9 @@ export class Esqueleto {
     const L = this.a.poses, out = {};
     for (const [parte, ret, claves] of PARTES) {
       const tt = t - ret; let i = 0; while (i + 1 < L.length && L[i + 1][0] <= tt) i++;
-      const [t1, p1, dur = .38, ease = 'suave'] = L[i], prev = res(L[Math.max(0, i - 1)][1]), cur = res(p1);
-      const k = i === 0 ? 1 : (EASE[ease] || EASE.suave)(seg(tt, t1, t1 + dur));
+      const [t1, p1, dur = .45, ease = 'suave'] = L[i], prev = res(L[Math.max(0, i - 1)][1]), cur = res(p1);
+      const u = seg(tt, t1, t1 + dur), porDefecto = { cuerpo: sst, brazos: k => EASE.rebote(k, 1.1), cabeza: k => EASE.rebote(k, .9) }[parte];
+      const k = i === 0 ? 1 : ease === 'suave' ? porDefecto(u) : (EASE[ease] || EASE.suave)(u);
       for (const c of claves) out[c] = mez(prev[c], cur[c], k);
     }
     return out;
