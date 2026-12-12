@@ -1,0 +1,7 @@
+{
+  "name": "testigo-motor3d",
+  "private": true,
+  "type": "module",
+  "description": "Motor 3D de Testigo del Pasado: esqueleto, expresiones, cámara, escenario y luz.",
+  "dependencies": { "three": "0.170.0", "playwright-core": "1.63.0" }
+}

@@ -188,3 +188,12 @@ Librería propia en `kit/sonidos/` (68 efectos en dos tandas; ya no hace falta E
 - **Nadie cortado:** un personaje que asoma por una ventana lleva pared delante; nadie sale por el borde del cuadro.
 - **Mismo personaje en todo el vídeo:** los planos de Higgsfield no sustituyen a un protagonista dibujado con el motor (el gancho se hace en papel).
 - **Sin parpadeos:** dos objetos nunca a la misma profundidad; antes de montar, `python3 kit/receta/analizar_clips.py clips/*.mp4` debe dar «OK» en todos.
+
+## Motor 3D propio (12-dic · kits en `kit/motor3d/`)
+Método para hacer los planos con código y sin créditos (la técnica de Rick's Clips: mundo 3D en cel shading y personaje plano de tinta sobre un esqueleto 3D). Ver `kit/motor3d/README.md`.
+- **Esqueleto:** 23 poses; mezcla con acción superpuesta (cadera primero, brazos +0,05 s, cabeza +0,09 s); pies plantados al andar y correr; giros en el sitio con pasitos; saltos con anticipación y rebote; mirar a cámara; respiración. Para hablar sentado: `combina('sentado', 'hablar')`.
+- **Expresiones:** 24 caras; cambio escalonado cejas → ojos → boca en ~10 fotogramas; parpadeo que esconde el cambio; boca sincronizada con `words.json`.
+- **Cámara:** dolly, empuje, seguir, grúa, órbita, vértigo, cenital; cortes o barridos con desenfoque real; temblor de mano suave e impactos. Un movimiento por plano.
+- **Escenario:** calle de Madrid por piezas con semilla; farolas, bancos, árboles, castañero, carro, fuente; nieve, humo y ventanas que se encienden.
+- **Luz:** la hora mueve el sol; la cara se ilumina con la luz real de la escena (sol, cielo, farolas, sombra del ala del sombrero).
+- **Reglas:** el personaje es una lámina a su profundidad (lo tapan los objetos de delante); revisar fotogramas sueltos (`render.mjs demo f.png 30 1 "t=…"`) antes de renderizar entero; tras girar o sentarse, comprobar que las piernas no se cruzan.
