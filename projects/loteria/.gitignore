@@ -1,0 +1,4 @@
+output/
+tmp/
+audio/*.wav
+audio/*.mp3
