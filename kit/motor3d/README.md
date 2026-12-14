@@ -22,3 +22,11 @@ node render.mjs demo foto.png 30 1 "t=12.5"   # un fotograma suelto para revisar
 Un plano nuevo es un módulo como `demo.js`: crea `Luz`, `Escenario`, uno o varios `Personaje` con su `anim` (camino, poses, expr, voz, giros, mira, saltos) y una `Camara` con su lista de planos; define `window.DUR` y `window.render(t)`.
 
 Render en este servidor (sin tarjeta gráfica): ~0,5-1 s por fotograma y navegador; con 3 en paralelo, un Short de 60 s tarda unos 15-20 min.
+
+## Para llevarlo a otro proyecto
+- Necesita Node 18+, `ffmpeg` en el PATH y un Chromium. Con `npm install` se instala `playwright-core`; el navegador se instala con `npx playwright install chromium` o se indica con la variable `CHROMIUM_PATH=/ruta/a/chrome`.
+- Con tarjeta gráfica real se puede quitar `--use-angle=swiftshader` de `render.mjs` y `hoja.mjs`: va mucho más rápido.
+- `hoja.mjs` saca hojas de contactos: `node hoja.mjs episodios/loteria_gancho hoja.jpg 0.5,1,2,3`.
+- Los episodios de `episodios/` son ejemplos completos (guion con tiempos de voz, cámaras, transiciones, subtítulos). `loteria_gancho.js` es el más corto y el mejor punto de partida.
+- La fuente `fuentes/Montserrat-Black.woff2` es de código abierto (licencia OFL incluida). three.js es MIT.
+- Para un episodio nuevo: copia `episodios/loteria_gancho.js`, cambia el escenario, el reparto y los tiempos de las palabras (`PAL`).

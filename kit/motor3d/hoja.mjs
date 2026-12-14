@@ -1,8 +1,8 @@
 // node hoja.mjs <modulo> <salida.jpg> t1,t2,...  → hoja de contactos con un fotograma por instante (6 por fila)
-import { chromium } from 'playwright-core'; import { serve } from './serve.mjs'; import { execFileSync } from 'child_process'; import fs from 'fs'; import path from 'path';
+import { chromium } from 'playwright-core'; import { serve } from './serve.mjs'; import { execFileSync } from 'child_process'; import fs from 'fs'; import os from 'os'; import path from 'path';
 const [mod, out, lista] = process.argv.slice(2); const ts = lista.split(',').map(Number);
 const root = path.dirname(new URL(import.meta.url).pathname), { server, port } = await serve(root);
-const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (m.type() === 'error') console.log('[err]', m.text().slice(0, 300)); });
 await p.goto(`http://127.0.0.1:${port}/pagina.html?m=${mod}`); await p.waitForFunction(() => window.READY || document.title.startsWith('ERR'), null, { timeout: 300000 });
 if ((await p.title()).startsWith('ERR')) { console.log(await p.title()); process.exit(1); }
