@@ -48,8 +48,8 @@ for (let i = 0; i < 18; i++) { const a = i * 2.4, b = i * 1.3; jaula.add(esfera(
 const manivela = new THREE.Group(); manivela.position.set(.78, 0, 0); bombo.add(manivela);
 manivela.add(cilindro(.02, .02, .3, '#d9a21b', 0, .15, 0, .008, 8)); manivela.add(esfera(.045, '#d7263d', 0, .31, 0, .008));
 // canaleta por la que sale la bola
-const canal = caja(.16, .03, .62, '#c98a2b', BX, MESA_Y + .02, .5, .012); scene.add(canal);
-for (const sx of [-1, 1]) scene.add(caja(.02, .05, .62, '#c98a2b', BX + sx * .09, MESA_Y + .045, .5, .008));
+const canal = caja(.22, .03, .62, '#c98a2b', BX, MESA_Y + .02, .5, .012); scene.add(canal);
+for (const sx of [-1, 1]) scene.add(caja(.02, .06, .62, '#c98a2b', BX + sx * .12, MESA_Y + .05, .5, .008));
 
 // ---------- cartel «400.000 €» en el frente de la mesa (aparece con «cuatrocientos») ----------
 const cartelTex = textura(1024, 320, (c, w, h) => { c.fillStyle = '#ffd23f'; c.fillRect(0, 0, w, h); c.lineWidth = 22; c.strokeStyle = INK; c.strokeRect(11, 11, w - 22, h - 22);
@@ -58,13 +58,18 @@ const cartelMat = new THREE.MeshBasicMaterial({ map: cartelTex, toneMapped: fals
 const cartel = new THREE.Mesh(new THREE.BoxGeometry(1.0, .31, .04), [lado, lado, lado, lado, lado, cartelMat]); cartel.position.set(-.05, MESA_Y - .3, .115); conTinta(cartel, .012); scene.add(cartel);
 
 // ---------- la bola de madera: «?» en cuatro caras, rueda por la canaleta ----------
-const R = .06;
-const bolaTex = textura(512, 256, (c, w, h) => { c.fillStyle = '#e0aa5e'; c.fillRect(0, 0, w, h); c.fillStyle = '#b97a34'; c.fillRect(0, h * .42, w, h * .16);
-  c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 210px MontserratBlack'; for (let i = 0; i < 2; i++) c.fillText('?', (i + .5) * w / 2, h / 2 + 10); });
-const bola = new THREE.Mesh(new THREE.SphereGeometry(R, 24, 16), toon('#ffffff', { map: bolaTex })); bola.castShadow = true; conTinta(bola, .006); scene.add(bola);
-const Z0 = .62, Z1 = .22, BY = MESA_Y + .02 + .015 + R;      // sale por el hueco del bombo y rueda hacia el público
+const R = .085;
+const bolaTex = textura(512, 256, (c, w, h) => { c.fillStyle = '#e0aa5e'; c.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { c.strokeStyle = i % 3 ? 'rgba(150,90,35,.35)' : 'rgba(255,225,160,.3)'; c.lineWidth = 1 + (i % 4); c.beginPath(); const y0 = i * h / 60; c.moveTo(0, y0); for (let x = 0; x <= w; x += 32) c.lineTo(x, y0 + Math.sin(x * .03 + i) * 5); c.stroke(); }
+  c.fillStyle = '#b97a34'; c.fillRect(0, h * .42, w, h * .16);
+  for (let i = 0; i < 2; i++) { const cx = (i + .5) * w / 2; c.fillStyle = '#fff1cf'; c.beginPath(); c.ellipse(cx, h / 2, 78, 78, 0, 0, TAU); c.fill(); c.lineWidth = 7; c.strokeStyle = INK; c.stroke(); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 118px MontserratBlack'; c.fillText('?', cx, h / 2 + 8); } });
+const bola = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 32), new THREE.MeshStandardMaterial({ map: bolaTex, roughness: .32, metalness: .08, bumpMap: bolaTex, bumpScale: .6 })); bola.castShadow = true; bola.receiveShadow = true; conTinta(bola, .008); scene.add(bola);
+// luz propia de la bola: cálida desde arriba y delante, y un contraluz dorado que marca el borde
+const luzBola = new THREE.PointLight('#ffe2b0', 1.1, 3.0, 1.6); scene.add(luzBola);
+const contra = new THREE.PointLight('#ffb84a', .8, 2.5, 1.6); scene.add(contra);
+const Z0 = .62, Z1 = .22, BY = MESA_Y + .035 + R;      // sale por el hueco del bombo y rueda hacia el público
 const bolaMesa = t => V(BX, BY, lerp(Z0, Z1, eo(seg(t, 0, 1.25))));
 
+const bolaEn = t => t < TOMA - .02 ? bolaMesa(t) : bolaMesa(TOMA - .02).lerp(pj.nino.pose(t).brazos[1].mano.clone().add(V(0, .03, 0)), ss(seg(t, TOMA - .02, TOMA + .1)));
 // ---------- reparto: el Testigo y el niño que canta ----------
 const pj = {};
 pj.tes = new Personaje(scene, cam, luz, { suelo: () => 0, semilla: 3, yaw0: Math.PI + .25, camino: [[0, -.85, .35]],
@@ -82,10 +87,10 @@ pj.nino = new Personaje(scene, cam, luz, { suelo: () => 0, semilla: 9, escala: .
 
 // ---------- cámara: 4 planos, ninguno quieto ----------
 const planos = [
-  { desde: 0, mov: MOV.dolly({ desde: [.2, .93, -.12], hasta: [.22, .9, -.4], mira: x => bolaMesa(x), fov: 38, t0: 0, t1: CORTES[1] }) },
+  { desde: 0, mov: MOV.orbita({ objetivo: x => bolaMesa(x), radio: .62, alto: .16, ang0: Math.PI + .75, ang1: Math.PI - .15, fov: 38, t0: 0, t1: CORTES[1], ease: 'sale' }) },
   { desde: CORTES[1], mov: MOV.dolly({ desde: [.32, .98, -.1], hasta: [.15, 1.65, -3.9], mira: x => bolaMesa(x).lerp(V(.1, 1.0, 1.0), ss(seg(x, 1.2, 2.4))), fov: 40, fov2: 48, t0: CORTES[1], t1: CORTES[2], ease: 'suave' }) },
   { desde: CORTES[2], mov: MOV.dolly({ desde: [-.2, 1.4, -1.9], hasta: [-.55, 1.45, -1.3], mira: x => pj.tes.pose(x).cabeza.add(V(0, -.05, 0)), fov: 38, t0: CORTES[2], t1: CORTES[3] + .1 }) },
-  { desde: CORTES[3], mov: MOV.dolly({ desde: [.1, 1.1, -2.3], hasta: [.55, 1.15, -1.45], mira: x => pj.nino.pose(x).cabeza.lerp(pj.nino.pose(x).brazos[1].mano, .55), fov: 46, t0: CORTES[3], t1: DUR, ease: 'suave' }) },
+  { desde: CORTES[3], mov: MOV.orbita({ objetivo: x => bolaEn(x), radio: 1.0, alto: .1, ang0: Math.PI + .6, ang1: Math.PI - .4, fov: 36, t0: CORTES[3], t1: DUR, ease: 'suave' }) },
 ];
 const camara = new Camara(cam, planos.map(p => ({ ...p, mano: .1 })), { impactos: [[2.56, 1]] });
 
@@ -99,8 +104,9 @@ function escena(t) {
   const k = back(seg(t, pal('cuatrocientos') - .05, pal('cuatrocientos') + .3)); cartel.scale.setScalar(Math.max(.001, k)); cartel.visible = t >= pal('cuatrocientos') - .06;
   // bola: rueda hasta que el niño la coge, entonces sigue su mano
   const mano = pj.nino.pose(Math.max(t, TOMA - .02)).brazos[1].mano;
-  if (t < TOMA - .02) { const p = bolaMesa(t); bola.position.copy(p); bola.rotation.x = -(Z0 - p.z) / R; bola.rotation.y = 0; }
-  else { const u = ss(seg(t, TOMA - .02, TOMA + .1)); bola.position.copy(bolaMesa(TOMA - .02)).lerp(pj.nino.pose(t).brazos[1].mano.clone().add(V(0, .03, 0)), u); bola.rotation.y = t * 1.5; }
+  if (t < TOMA - .02) { const p = bolaMesa(t); bola.position.copy(p); bola.rotation.x = (p.z - Z1) / R; bola.rotation.y = 0; }
+  else { const u = ss(seg(t, TOMA - .02, TOMA + .1)); bola.position.copy(bolaMesa(TOMA - .02)).lerp(pj.nino.pose(t).brazos[1].mano.clone().add(V(0, .03, 0)), u); bola.rotation.x = 0; bola.rotation.y = Math.sin(t * 2.2) * .7; }
+  luzBola.position.copy(bola.position).add(V(-.25, .45, -.5)); contra.position.copy(bola.position).add(V(.3, .25, .55));
   const foco = pj.tes.pose(t); luz.enfoca(foco.cad, cam);
   for (const n in pj) pj[n].actualiza(t);
   renderer.render(scene, cam);
