@@ -197,3 +197,6 @@ Método para hacer los planos con código y sin créditos (la técnica de Rick's
 - **Escenario:** calle de Madrid por piezas con semilla; farolas, bancos, árboles, castañero, carro, fuente; nieve, humo y ventanas que se encienden.
 - **Luz:** la hora mueve el sol; la cara se ilumina con la luz real de la escena (sol, cielo, farolas, sombra del ala del sombrero).
 - **Reglas:** el personaje es una lámina a su profundidad (lo tapan los objetos de delante); revisar fotogramas sueltos (`render.mjs demo f.png 30 1 "t=…"`) antes de renderizar entero; tras girar o sentarse, comprobar que las piernas no se cruzan.
+
+## Cierre del vídeo (16-dic-2026 · estudio «Finales de Ricks Clips» · MANDA sobre el final de la fórmula del 11-dic)
+Ricks cierra con el **pago físico sobre el rival** y una frase-imagen que llama al gancho; corte seco 0,05-0,5 s tras la última palabra. **No** hay pregunta de debate ni CTA en la voz, ni analogía obligatoria, ni explicación larga después del desastre. La explicación (si hace falta) va antes del pago, en 2-3 frases. El final visitable va **dentro** de la última frase; el debate («¿perfecto o con grumos?») va al comentario fijado y a la descripción. Plantillas guardadas en `kit/plantillas-ricks/`.
