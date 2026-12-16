@@ -36,8 +36,8 @@ export function crearLienzo(el = document.getElementById('w')) {
   // pinta(fn) dibuja un fotograma: fn(t) debe hacer renderer.render y dibujar en g. Con sub>1 promedia subfotogramas (desenfoque real).
   function pinta(fn, t, sub = 1, abre = 1 / 60) {
     f.globalCompositeOperation = 'source-over'; f.globalAlpha = 1;
-    if (sub <= 1) { g.clearRect(0, 0, W, H); fn(t); f.drawImage(renderer.domElement, 0, 0); f.drawImage(capa, 0, 0); return; }
-    for (let i = 0; i < sub; i++) { g.clearRect(0, 0, W, H); fn(t - abre * (1 - i / (sub - 1))); f.globalAlpha = 1 / (i + 1); f.drawImage(renderer.domElement, 0, 0); f.drawImage(capa, 0, 0); }
+    if (sub <= 1) { g.clearRect(0, 0, W, H); fn(t, 0, 1); f.drawImage(renderer.domElement, 0, 0); f.drawImage(capa, 0, 0); return; }
+    for (let i = 0; i < sub; i++) { g.clearRect(0, 0, W, H); fn(t - abre * (1 - i / (sub - 1)), i, sub); f.globalAlpha = 1 / (i + 1); f.drawImage(renderer.domElement, 0, 0); f.drawImage(capa, 0, 0); }
     f.globalAlpha = 1;
   }
   return { renderer, g, capa, final, f, pinta };
