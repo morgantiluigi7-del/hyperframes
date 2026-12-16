@@ -200,3 +200,6 @@ Método para hacer los planos con código y sin créditos (la técnica de Rick's
 
 ## Cierre del vídeo (16-dic-2026 · estudio «Finales de Ricks Clips» · MANDA sobre el final de la fórmula del 11-dic)
 Ricks cierra con el **pago físico sobre el rival** y una frase-imagen que llama al gancho; corte seco 0,05-0,5 s tras la última palabra. **No** hay pregunta de debate ni CTA en la voz, ni analogía obligatoria, ni explicación larga después del desastre. La explicación (si hace falta) va antes del pago, en 2-3 frases. El final visitable va **dentro** de la última frase; el debate («¿perfecto o con grumos?») va al comentario fijado y a la descripción. Plantillas guardadas en `kit/plantillas-ricks/`.
+
+## Higgsfield solo anima; las imágenes salen de nuestro motor (16-dic-2026 · decisión de Luis)
+Cuando un plano se haga con Higgsfield, **la imagen de partida (y la final, si hay) la renderiza nuestro motor**, nunca la genera Higgsfield. Así colores, formas, personaje y escenario son idénticos a los planos del motor. Se usa `start_image` (+ `end_image` para controlar el destino) en el modelo mini; coste solo del clip (5 créditos), sin gastar en la imagen. Cada clip se revisa contra el fotograma de partida antes de aceptarlo.

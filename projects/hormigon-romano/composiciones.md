@@ -31,3 +31,6 @@ Tiempos aproximados (≈2,3 s cada una); los definitivos salen de `words.json` t
 | 28 | «…a propósito. Y aún puedes bañarte» | Misma pala y humo de cal → fundido en movimiento a la presa de Proserpina hoy, gente bañándose. **Corte seco** | Humo, agua | 🔧 escenario de hoy |
 
 **Resumen honesto:** de las 28, unas 8 se resuelven con lo que ya tenemos; las otras 20 necesitan construir piezas (manos que agarran, agua, grietas, carteles con texto, multitud, escenario romano y presas, macros). Es el orden 2-6 de `kit/ARQUITECTURA_PRODUCCION.md`.
+
+## Planos con Higgsfield (decisión de Luis, 16-dic)
+Solo el 21 (inmersión en el bloque) y, si hace falta, el 26 (grieta en el bloque liso). **Fotograma inicial y final renderizados por nuestro motor** (bloque en corte transversal: grumo, grieta, agua; y el mismo corte con la grieta cosida por cristales) → Higgsfield los anima (`start_image` + `end_image`). Coste: 5 créditos por clip, sin imágenes.
